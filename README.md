@@ -55,6 +55,23 @@ If you want to customise any of the settings, the place to start is [tex/classic
 
 I tried to follow the UCD guidelines as closely as possible. If you have any improvements or suggestions for this template, feel free to contact me: [aonghus.lawlor@ucd.ie](mailto:aonghus.lawlor@ucd.ie). 
 
+## Building the thesis
+
+You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` and `biber`. From the top-level folder:
+
+| Command | What it does |
+|---|---|
+| `make` | builds `UCDThesis.pdf` with the default engine, LuaLaTeX |
+| `make pdflatex`, `make lualatex`, `make xelatex` | builds with that engine |
+| `make all-engines` | builds with all three engines, one after another |
+| `make watch` | rebuilds automatically whenever you save a file |
+| `make clean` | removes the auxiliary files and keeps the PDF |
+| `make distclean` | removes the auxiliary files and the PDF |
+
+Each engine builds in its own `build/<engine>/` folder, and the finished PDF is copied to `UCDThesis.pdf`. You can also run `latexmk` directly: the settings are in [`.latexmkrc`](.latexmkrc), and `latexmk -pdf`, `latexmk -pdflua` or `latexmk -pdfxe` selects the engine. Editors such as VS Code (LaTeX Workshop) and TeXShop can use latexmk in the same way.
+
+The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The body text is Libertinus Sans in every case.
+
 ## Example Title Page
 
 
@@ -64,11 +81,11 @@ I tried to follow the UCD guidelines as closely as possible. If you have any imp
 
 ## FAQ 
 
-**Compilation fails with: `Latexmk: Couldn't find aux file 'out/FrontBackmatter/Titlepage.aux'`**
-> The output of a latex compile is placed in the `out` directory, which is created the first time you run `make`. Just run `make` again and it should compile fine.
+**Which LaTeX engine should I use?**
+> The template builds without errors with pdfLaTeX, LuaLaTeX and XeLaTeX, and all three produce the same fonts and layout. LuaLaTeX is the default. On Overleaf, pick the engine under *Menu → Compiler*.
 
-**The default latex engine is `lualatex`. Can I change it to `pdflatex`?**
-> Yes, you can change it and it should work, except for the title page. There are a few fonts on the title page and it's a lot easier to switch fonts with `fontspec` which is not supported by `pdflatex`. Fixes should be straightforward- happy to accept contributions!
+**Compilation fails with: `Latexmk: Couldn't find aux file 'out/FrontBackmatter/Titlepage.aux'`**
+> This came from older versions of the build files. Run `make distclean` and then `make`.
 
 **I have a problem with special characters, the compilation fails as soon as there is a special character in my file**
 > For best cross-platform compatibility, the template is configured for "UTF-8" input encoding instead of platform specific encodings (such as "Western-Latin for Mac").

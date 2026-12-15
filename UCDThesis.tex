@@ -31,9 +31,14 @@
 \RequirePackage[log]{snapshot}
 
 \RequirePackage{silence} % :-\
+    % Known, harmless warnings caused by classicthesis using titlesec/tocloft
+    % with a KOMA-Script class, and by lineno after setspace.
     \WarningFilter{scrreprt}{Usage of package `titlesec'}
+    \WarningFilter{scrreprt}{Usage of package `tocloft'}
     %\WarningFilter{scrreprt}{Activating an ugly workaround}
-    \WarningFilter{titlesec}{Non standard sectioning command detected}
+    \WarningFilter{titlesec}{Non standard sectioning command}
+    \WarningFilter{microtype}{Unable to apply patch `footnote'}
+    \WarningFilter{latex}{Command \@parboxrestore  has changed}
     \PassOptionsToPackage{dvipsnames}{xcolor}
 
 \documentclass[ twoside,openright,titlepage,numbers=noenddot,%1headlines,
@@ -88,7 +93,7 @@
 \cleardoublepage\include{FrontBackmatter/Publications}
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Dedication}
-\cleardoublepage\include{FrontBackmatter/Foreword}
+%\cleardoublepage\include{FrontBackmatter/Foreword}
 %********************************************************************
 % Mainmatter
 %*******************************************************

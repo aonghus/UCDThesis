@@ -16,11 +16,17 @@
 % äöüßáéçèê∂åëæƒÏ€ then change the encoding setting in your editor, not the line below. If your editor
 % does not support utf8 use another editor!
 % ****************************************************************************************************
-\PassOptionsToPackage{utf8}{inputenc}
-\usepackage{inputenc}
+% With pdfLaTeX, UTF-8 is the default input encoding since 2018, so inputenc is no longer needed.
+% LuaLaTeX and XeLaTeX read UTF-8 natively and use fontspec (TU encoding) instead of fontenc,
+% so T1 is only selected for pdfLaTeX. The engine is detected with iftex.
+\RequirePackage{iftex}
+\ifPDFTeX
+	\usepackage[T1]{fontenc} % T2A for cyrillics
+\fi
 
-\PassOptionsToPackage{T1}{fontenc} % T2A for cyrillics
-\usepackage{fontenc}
+% xcolor is needed early: colours are defined below, before classicthesis would load it
+% (dvipsnames is passed in the main file)
+\usepackage{xcolor}
 
 
 % ****************************************************************************************************
@@ -254,8 +260,12 @@
 % Her Majesty herself
 % ********************************************************************
 \usepackage{classicthesis}
+% classicthesis sets \cftpartaftersnum to \spacedlowsmallcaps, which then letterspaces the
+% \hfil after the part number in the table of contents. Under LuaLaTeX this adds a stray
+% kern and an overfull box for every part; the number is still letterspaced by \cftpartfont.
+\renewcommand{\cftpartaftersnum}{}
 
-\clearscrheadfoot
+\clearpairofpagestyles
 \ohead[]{\headmark}
 \rofoot[\pagemark]{\pagemark}
 \lefoot[\pagemark]{\pagemark}
@@ -279,7 +289,6 @@
 	pdfauthor={\textcopyright\ \myName, \myUni, \myFaculty},%
 	pdfsubject={},%
 	pdfkeywords={},%
-	pdfcreator={pdfLaTeX},%
 	pdfproducer={LaTeX with hyperref and classicthesis}%
 }
 
@@ -367,45 +376,54 @@
 \renewcommand\linenumberfont{\normalfont\fontsize{6}{0}\selectfont\color{Gray}}
 
 
-\ifthenelse{\boolean{xetex}\OR\boolean{luatex}}
-{
-	% have to use sans serif fonts
-	\RequirePackage{fontspec}
-	\usepackage[varqu,varl]{zi4}% inconsolata typewriter
-	\usepackage{amsmath,amsthm}
-	\usepackage{libertinus}
+% Fonts. The body text is Libertinus Sans (UCD recommends a sans serif font), with Libertinus
+% math and Fira Mono for code. The title page also uses Cabin (university name), EB Garamond
+% and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
+%
+% The title page uses three font switches, defined here for every engine:
+%   \universityfont, \titlepagefont, \thesistitlefont
+% and matching text commands \textuniversityfont{...} etc.
+\usepackage{amsthm}
+\ifPDFTeX
+	% pdfLaTeX: Type 1 fonts
+	\usepackage{libertinus}       % Libertinus Serif/Sans text
+	\usepackage{libertinust1math} % matching maths
+	\usepackage[scale=0.85]{FiraMono}
+	\newcommand{\universityfont}{\fontfamily{Cabin-TLF}\selectfont}
+	\newcommand{\titlepagefont}{\fontfamily{EBGaramond-TLF}\selectfont}
+	\newcommand{\thesistitlefont}{\fontfamily{lmss}\selectfont}
+\else
+	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis),
+	% referenced by file name so they are found on any TeX Live installation
+	\usepackage{libertinus}       % Libertinus Serif/Sans text, Libertinus Math via unicode-math
+	% upright letters and operator names in maths (\mathrm, \mathbf, \log, ...) in
+	% Libertinus Sans, as libertinust1math does with pdfLaTeX
+	\setmathrm{LibertinusSans}[Extension=.otf,
+		UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	\setmonofont{FiraMono}[Scale=0.85, Extension=.otf,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
+	\newfontfamily\universityfont{Cabin}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+	\newfontfamily\titlepagefont{EBGaramond}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+	% the 17pt optical size, as pdfLaTeX picks for the \Huge thesis title
+	\newfontfamily\thesistitlefont{lmsans}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*17-regular, ItalicFont=*17-oblique,
+		BoldFont=*10-bold, BoldItalicFont=*10-boldoblique]
+\fi
+\DeclareTextFontCommand{\textuniversityfont}{\universityfont}
+\DeclareTextFontCommand{\texttitlepagefont}{\titlepagefont}
+\DeclareTextFontCommand{\textthesistitlefont}{\thesistitlefont}
+\renewcommand*{\familydefault}{\sfdefault} % sans serif body text
 
-	\newfontfamily\universityfont{Cabin}
-	\newfontfamily\textuniversityfont{Cabin}
-	\newfontfamily\texttitlepagefont{EB Garamond}
-	\newfontfamily\textthesistitlefont{Latin Modern Sans}
 
-	\setmainfont[Mapping=tex-text]{Libertinus Sans}
-  \setmonofont{Fira Mono}
-	\renewcommand{\familydefault}{\sfdefault}
-}
-{ % use Type 1 fonts with pdflatex
-	\usepackage{librecaslon}
-	\usepackage[T1]{fontenc}
-	\usepackage{ebgaramond-maths}
-	\usepackage{cabin}
-	\usepackage{libertinus}
-	\usepackage[varqu]{zi4}
-	\usepackage{libertinust1math}
-
-	\renewcommand*\familydefault{\sfdefault}  %% Only if the base font of the document is to be sans serif
-
-	\DeclareTextFontCommand{\textuniversityfont}{
-		\fontfamily{Cabin-TLF}\selectfont
-	}
-
-	\DeclareTextFontCommand{\texttitlepagefont}{
-		\fontfamily{EBGaramond-TLF}\selectfont
-	}
-}
-
-
-\usepackage[left=3.2cm, right=3.2cm, top=2cm, bottom=2.5cm, includehead, includefoot]{geometry}
+% headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)
+\usepackage[left=3.2cm, right=3.2cm, top=2cm, bottom=2.5cm, includehead, includefoot,
+	headheight=21pt]{geometry}
+\setlength{\footheight}{21pt}
 
 \usepackage{algorithm}
 \usepackage{algorithmicx}

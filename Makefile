@@ -1,18 +1,58 @@
-#SUBDIRS := $(wildcard [0-9][0-9]_*/. [0-9][0-9]a_*/.)
-#SUBDIRS := $(wildcard 12_*/.)
+# Build the thesis with latexmk (settings in .latexmkrc).
+#
+#   make               build UCDThesis.pdf with the default engine (lualatex)
+#   make pdflatex      build with pdfLaTeX
+#   make lualatex      build with LuaLaTeX
+#   make xelatex       build with XeLaTeX
+#   make ENGINE=xelatex      same as `make xelatex`
+#   make all-engines   build with all three engines, one after another
+#   make watch         rebuild automatically whenever a source file changes
+#   make clean         remove auxiliary files (keeps the PDF)
+#   make distclean     remove auxiliary files and the PDF
+#
+# Each engine builds in its own build/<engine> directory, so switching engines
+# never mixes incompatible auxiliary files and always produces a fresh PDF.
+# The finished PDF is then copied to UCDThesis.pdf next to the sources.
 
-#$(error    SUBDIRS is $(SUBDIRS))
+PROJ    := UCDThesis
+ENGINE  ?= lualatex
+LATEXMK ?= latexmk
 
-PROJ=UCDThesis
-.PHONY: $(PROJ).pdf all clean
+ENGINES := pdflatex lualatex xelatex
+flag_pdflatex := -pdf
+flag_lualatex := -pdflua
+flag_xelatex  := -pdfxe
 
-# run latexmk from the top level dir, and it reads the .latexmkrc 
-# file in this directory. All auxiliary files are dumped 
-# in /tmp (we could put these somewhere else, maybe a build dir?)
-# In the .latexmkrc I use lualatex because it handles fonts better.
-$(PROJ).pdf: $(PROJ).tex
-	latexmk -quiet -f -g -pdf -output-directory=. -aux-directory=out  $<
-# mv out/$(PROJ).pdf .
+ifeq ($(filter $(ENGINE),$(ENGINES)),)
+$(error ENGINE must be one of: $(ENGINES))
+endif
+
+BUILD_DIR     = build/$(ENGINE)
+LATEXMK_OPTS  = $(flag_$(ENGINE)) -auxdir=$(BUILD_DIR) -outdir=$(BUILD_DIR)
+
+.PHONY: pdf all $(ENGINES) all-engines watch clean distclean
+
+all: pdf
+
+# latexmk works out itself whether anything needs rebuilding,
+# so this target always hands over to it.
+pdf:
+	$(LATEXMK) $(LATEXMK_OPTS) $(PROJ).tex
+	cp $(BUILD_DIR)/$(PROJ).pdf $(PROJ).pdf
+
+$(ENGINES):
+	$(MAKE) pdf ENGINE=$@
+
+all-engines:
+	@for e in $(ENGINES); do $(MAKE) pdf ENGINE=$$e || exit 1; done
+
+watch:
+	$(LATEXMK) $(LATEXMK_OPTS) -pvc -view=none \
+		-e '$$success_cmd = "cp $(BUILD_DIR)/$(PROJ).pdf $(PROJ).pdf"' $(PROJ).tex
 
 clean:
-	latexmk -c -quiet -f -g -pdf -output-directory=. -aux-directory=out
+	-$(LATEXMK) -c $(PROJ).tex >/dev/null 2>&1
+	rm -rf build out
+
+distclean: clean
+	rm -f $(PROJ).pdf

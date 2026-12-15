@@ -18,3 +18,12 @@
 **/*.run.xml
 **/*.fdb_latexmk
 **/*-blx.bib
+**/*.bcf
+**/*.dep
+**/*.synctex.gz
+**/*.xdv
+**/*.bcf-SAVE-ERROR
+
+## Build directories used by latexmk / make
+build/
+out/
