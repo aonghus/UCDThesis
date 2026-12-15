@@ -6,7 +6,7 @@
 
 **This template has not been reviewed or approved in any way by either UCD or the School of Computer Science**
 
-A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with the title page, front matter and layout that the UCD guidelines ask for. You don't need to be a LaTeX expert to use it: you mostly fill in one file of details and write your chapters.
+A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with the title page, front matter and layout that the UCD guidelines ask for. You don't need to be a LaTeX expert to use it: the structure is laid out in a clear way and you mostly just need to add your text to the relevant files.
 
 ## Sample pages
 
