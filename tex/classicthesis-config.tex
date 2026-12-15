@@ -274,8 +274,9 @@
 
 \clearpairofpagestyles
 \ohead[]{\headmark}
+% UCD: page numbers right-justified at the bottom of every page
 \rofoot[\pagemark]{\pagemark}
-\lefoot[\pagemark]{\pagemark}
+\refoot[\pagemark]{\pagemark}
 
 % ********************************************************************
 % Fine-tune hyperreferences (hyperref should be called last)
@@ -378,7 +379,8 @@
 %\PassOptionsToPackage{doublespacing}{setspace}
 \PassOptionsToPackage{onehalfspacing}{setspace}
 \usepackage{setspace}
-\setstretch{1.5}
+% UCD asks for one-and-a-half spacing: onehalfspacing sets the baseline to 1.5 x the font
+% size. (\setstretch{1.5} would give about 1.85 x, which is looser than required.)
 
 \PassOptionsToPackage{switch}{lineno}
 \usepackage{lineno}
@@ -430,7 +432,9 @@
 
 
 % headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)
-\usepackage[left=3.2cm, right=3.2cm, top=2cm, bottom=2.5cm, includehead, includefoot,
+% UCD: at least 30mm at the binding edge and 20mm elsewhere. The 130mm text block keeps
+% lines to about 80 characters at 12pt, which is easier to read than a full-width line.
+\usepackage[inner=35mm, outer=45mm, top=22mm, bottom=25mm, includehead, includefoot,
 	headheight=21pt]{geometry}
 \setlength{\footheight}{21pt}
 

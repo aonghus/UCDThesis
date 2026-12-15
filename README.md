@@ -121,6 +121,10 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 ![Title page designs: navyband, classic, contemporary, original](gfx/titlepage-styles.png)
 ---
 
+## Page layout
+
+The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\linenumbers` in `UCDThesis.tex`.
+
 ## Chapter headings
 
 `\myChapterStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) sets the look of chapter and section headings:

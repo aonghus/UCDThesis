@@ -7,4 +7,11 @@
 %   original      the earlier design of this template
 % Each design lists the items in the order UCD's guidelines require.
 %*******************************************************
-\input{FrontBackmatter/Titlepage-\myTitlepageStyle}
+% The new designs use a wider, centred text block than the body pages.
+\ifdefstring{\myTitlepageStyle}{original}{%
+	\input{FrontBackmatter/Titlepage-original}%
+}{%
+	\newgeometry{left=30mm, right=30mm, top=25mm, bottom=25mm}%
+	\input{FrontBackmatter/Titlepage-\myTitlepageStyle}%
+	\restoregeometry
+}

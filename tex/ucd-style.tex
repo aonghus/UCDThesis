@@ -10,6 +10,11 @@
 % ********************************************************************
 \newif\ifPrintVersion
 \ifdefstring{\myOutput}{print}{\PrintVersiontrue}{}
+% On screen, links, citations, URLs and part titles share one colour, UCD navy.
+\colorlet{CTlink}{UCDDarkBlue}
+\colorlet{CTcitation}{UCDDarkBlue}
+\colorlet{CTurl}{UCDDarkBlue}
+\colorlet{CTtitle}{UCDDarkBlue}
 \ifPrintVersion
 	\selectcolormodel{gray}
 	\colorlet{CTlink}{black}
