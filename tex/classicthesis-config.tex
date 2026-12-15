@@ -16,11 +16,17 @@
 % äöüßáéçèê∂åëæƒÏ€ then change the encoding setting in your editor, not the line below. If your editor
 % does not support utf8 use another editor!
 % ****************************************************************************************************
-\PassOptionsToPackage{utf8}{inputenc}
-\usepackage{inputenc}
+% With pdfLaTeX, UTF-8 is the default input encoding since 2018, so inputenc is no longer needed.
+% LuaLaTeX and XeLaTeX read UTF-8 natively and use fontspec (TU encoding) instead of fontenc,
+% so T1 is only selected for pdfLaTeX. The engine is detected with iftex.
+\RequirePackage{iftex}
+\ifPDFTeX
+	\usepackage[T1]{fontenc} % T2A for cyrillics
+\fi
 
-\PassOptionsToPackage{T1}{fontenc} % T2A for cyrillics
-\usepackage{fontenc}
+% xcolor is needed early: colours are defined below, before classicthesis would load it
+% (dvipsnames is passed in the main file)
+\usepackage{xcolor}
 
 
 % ****************************************************************************************************
@@ -64,7 +70,14 @@
 %\newcommand{\myFaculty}{Put data here\xspace}
 \newcommand{\myUni}{University College Dublin\xspace}
 \newcommand{\myLocation}{University College Dublin\xspace}
-\newcommand{\myTime}{January, 2024\xspace}
+\newcommand{\myTime}{January 2024\xspace}
+% Title page design: navyband, classic, contemporary or original
+% (see FrontBackmatter/Titlepage.tex)
+\providecommand{\myTitlepageStyle}{navyband}
+% Chapter and section headings: modern, block or classic (see tex/ucd-style.tex)
+\providecommand{\myChapterStyle}{modern}
+% Output: screen (colour links) or print (black and white, for printing)
+\providecommand{\myOutput}{screen}
 \newcommand{\myVersion}{version 1.0\xspace}
 
 
@@ -254,18 +267,23 @@
 % Her Majesty herself
 % ********************************************************************
 \usepackage{classicthesis}
+% classicthesis sets \cftpartaftersnum to \spacedlowsmallcaps, which then letterspaces the
+% \hfil after the part number in the table of contents. Under LuaLaTeX this adds a stray
+% kern and an overfull box for every part; the number is still letterspaced by \cftpartfont.
+\renewcommand{\cftpartaftersnum}{}
 
-\clearscrheadfoot
+\clearpairofpagestyles
 \ohead[]{\headmark}
+% UCD: page numbers right-justified at the bottom of every page
 \rofoot[\pagemark]{\pagemark}
-\lefoot[\pagemark]{\pagemark}
+\refoot[\pagemark]{\pagemark}
 
 % ********************************************************************
 % Fine-tune hyperreferences (hyperref should be called last)
 % ********************************************************************
 \hypersetup{%
 	%draft, % hyperref's draft mode, for printing see below
-	colorlinks=true, linktocpage=true, pdfstartpage=3, pdfstartview=FitV,%
+	colorlinks=true, linktocpage=true, pdfstartpage=3, pdfstartview={FitV null},%
 	% uncomment the following line if you want to have black links (e.g., for printing)
 	%colorlinks=false, linktocpage=false, pdfstartpage=3, pdfstartview=FitV, pdfborder={0 0 0},%
 	breaklinks=true, pageanchor=true,%
@@ -279,7 +297,6 @@
 	pdfauthor={\textcopyright\ \myName, \myUni, \myFaculty},%
 	pdfsubject={},%
 	pdfkeywords={},%
-	pdfcreator={pdfLaTeX},%
 	pdfproducer={LaTeX with hyperref and classicthesis}%
 }
 
@@ -329,8 +346,10 @@
 %
 %
 %
+% glossaries is not used by the template and adds noticeably to every compile;
+% uncomment it (and \makeglossaries in UCDThesis.tex) if you need a glossary.
 %\PassOptionsToPackage{}{glossaries}
-\usepackage{glossaries}
+%\usepackage{glossaries}
 
 % ********************************************************************
 % Development Stuff
@@ -360,53 +379,70 @@
 %\PassOptionsToPackage{doublespacing}{setspace}
 \PassOptionsToPackage{onehalfspacing}{setspace}
 \usepackage{setspace}
-\setstretch{1.5}
+% UCD asks for one-and-a-half spacing: onehalfspacing sets the baseline to 1.5 x the font
+% size. (\setstretch{1.5} would give about 1.85 x, which is looser than required.)
 
 \PassOptionsToPackage{switch}{lineno}
 \usepackage{lineno}
 \renewcommand\linenumberfont{\normalfont\fontsize{6}{0}\selectfont\color{Gray}}
 
 
-\ifthenelse{\boolean{xetex}\OR\boolean{luatex}}
-{
-	% have to use sans serif fonts
-	\RequirePackage{fontspec}
-	\usepackage[varqu,varl]{zi4}% inconsolata typewriter
-	\usepackage{amsmath,amsthm}
-	\usepackage{libertinus}
+% Fonts. The body text is Libertinus Sans (UCD recommends a sans serif font), with Libertinus
+% math and Fira Mono for code. The title page also uses Cabin (university name), EB Garamond
+% and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
+%
+% The title page uses three font switches, defined here for every engine:
+%   \universityfont, \titlepagefont, \thesistitlefont
+% and matching text commands \textuniversityfont{...} etc.
+\usepackage{amsthm}
+\ifPDFTeX
+	% pdfLaTeX: Type 1 fonts
+	\usepackage{libertinus}       % Libertinus Serif/Sans text
+	\usepackage{libertinust1math} % matching maths
+	\usepackage[scale=0.85]{FiraMono}
+	\newcommand{\universityfont}{\fontfamily{Cabin-TLF}\selectfont}
+	\newcommand{\titlepagefont}{\fontfamily{EBGaramond-TLF}\selectfont}
+	\newcommand{\thesistitlefont}{\fontfamily{lmss}\selectfont}
+\else
+	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis),
+	% referenced by file name so they are found on any TeX Live installation
+	\usepackage{libertinus}       % Libertinus Serif/Sans text, Libertinus Math via unicode-math
+	% upright letters and operator names in maths (\mathrm, \mathbf, \log, ...) in
+	% Libertinus Sans, as libertinust1math does with pdfLaTeX
+	\setmathrm{LibertinusSans}[Extension=.otf,
+		UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	\setmonofont{FiraMono}[Scale=0.85, Extension=.otf,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
+	\newfontfamily\universityfont{Cabin}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+	\newfontfamily\titlepagefont{EBGaramond}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*-Regular, BoldFont=*-Bold,
+		ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+	% the 17pt optical size, as pdfLaTeX picks for the \Huge thesis title
+	\newfontfamily\thesistitlefont{lmsans}[Extension=.otf, Ligatures=TeX,
+		UprightFont=*17-regular, ItalicFont=*17-oblique,
+		BoldFont=*10-bold, BoldItalicFont=*10-boldoblique]
+\fi
+\DeclareTextFontCommand{\textuniversityfont}{\universityfont}
+\DeclareTextFontCommand{\texttitlepagefont}{\titlepagefont}
+\DeclareTextFontCommand{\textthesistitlefont}{\thesistitlefont}
+\renewcommand*{\familydefault}{\sfdefault} % sans serif body text
 
-	\newfontfamily\universityfont{Cabin}
-	\newfontfamily\textuniversityfont{Cabin}
-	\newfontfamily\texttitlepagefont{EB Garamond}
-	\newfontfamily\textthesistitlefont{Latin Modern Sans}
 
-	\setmainfont[Mapping=tex-text]{Libertinus Sans}
-  \setmonofont{Fira Mono}
-	\renewcommand{\familydefault}{\sfdefault}
-}
-{ % use Type 1 fonts with pdflatex
-	\usepackage{librecaslon}
-	\usepackage[T1]{fontenc}
-	\usepackage{ebgaramond-maths}
-	\usepackage{cabin}
-	\usepackage{libertinus}
-	\usepackage[varqu]{zi4}
-	\usepackage{libertinust1math}
-
-	\renewcommand*\familydefault{\sfdefault}  %% Only if the base font of the document is to be sans serif
-
-	\DeclareTextFontCommand{\textuniversityfont}{
-		\fontfamily{Cabin-TLF}\selectfont
-	}
-
-	\DeclareTextFontCommand{\texttitlepagefont}{
-		\fontfamily{EBGaramond-TLF}\selectfont
-	}
-}
-
-
-\usepackage[left=3.2cm, right=3.2cm, top=2cm, bottom=2.5cm, includehead, includefoot]{geometry}
+% headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)
+% UCD: at least 30mm at the binding edge and 20mm elsewhere. The 130mm text block keeps
+% lines to about 80 characters at 12pt, which is easier to read than a full-width line.
+\usepackage[inner=35mm, outer=45mm, top=22mm, bottom=25mm, includehead, includefoot,
+	headheight=21pt]{geometry}
+\setlength{\footheight}{21pt}
 
 \usepackage{algorithm}
 \usepackage{algorithmicx}
 \usepackage{algpseudocode}
+
+% Chapter and section headings, and the print version
+\makeatletter
+\input{tex/ucd-style}
+\makeatother

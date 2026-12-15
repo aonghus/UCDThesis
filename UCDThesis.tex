@@ -28,17 +28,21 @@
 % PLEASE SEE ALSO THE AUTHORS' NOTE REGARDING THIS LICENSE
 % IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
 % **************************************************************************************************************
-\RequirePackage[log]{snapshot}
 
 \RequirePackage{silence} % :-\
+    % Known, harmless warnings caused by classicthesis using titlesec/tocloft
+    % with a KOMA-Script class, and by lineno after setspace.
     \WarningFilter{scrreprt}{Usage of package `titlesec'}
+    \WarningFilter{scrreprt}{Usage of package `tocloft'}
     %\WarningFilter{scrreprt}{Activating an ugly workaround}
-    \WarningFilter{titlesec}{Non standard sectioning command detected}
+    \WarningFilter{titlesec}{Non standard sectioning command}
+    \WarningFilter{microtype}{Unable to apply patch `footnote'}
+    \WarningFilter{latex}{Command \@parboxrestore  has changed}
     \PassOptionsToPackage{dvipsnames}{xcolor}
 
 \documentclass[ twoside,openright,titlepage,numbers=noenddot,%1headlines,
                 headinclude,footinclude,cleardoublepage=empty,abstract=on,
-                BCOR=5mm,paper=a4,fontsize=11pt,
+                BCOR=5mm,paper=a4,fontsize=12pt,
                 eulerchapternumbers=false,
                 drafting=false
                 ]{scrreprt}
@@ -65,6 +69,13 @@
 %\hyphenation{put special hyphenation here}
 
 % ********************************************************************
+% Faster compiles while writing: build only the chapters you are working on.
+% Every other chapter is skipped, but its page numbers, cross-references and
+% citations are kept from the last full build. Comment out for the final PDF.
+%*******************************************************
+%\includeonly{Chapters/MainTopicA}
+
+% ********************************************************************
 % GO!GO!GO! MOVE IT!
 %*******************************************************
 \begin{document}
@@ -88,7 +99,7 @@
 \cleardoublepage\include{FrontBackmatter/Publications}
 \cleardoublepage\include{FrontBackmatter/Acknowledgments}
 \cleardoublepage\include{FrontBackmatter/Dedication}
-\cleardoublepage\include{FrontBackmatter/Foreword}
+%\cleardoublepage\include{FrontBackmatter/Foreword}
 %********************************************************************
 % Mainmatter
 %*******************************************************
@@ -97,7 +108,7 @@
 \pagenumbering{arabic}
 %\setcounter{page}{90}
 
-\linenumbers
+%\linenumbers % line numbers, handy for drafts and supervisor comments
 \cleartooddpage\include{Chapters/Introduction}
 \cleartooddpage\include{Chapters/Background} 
 \part{Part I}\label{pt:manual}

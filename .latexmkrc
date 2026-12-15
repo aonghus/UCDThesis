@@ -1,13 +1,66 @@
-$pdflatex = 'lualatex %O -interaction=batchmode -halt-on-error -shell-escape %S';
-$pdf_mode = 1;
-$clean_ext = 'crumbs';
-$cleanup_includes_generated = 1;
-push @generated_exts, 'synctex.gz';
-push @generated_exts, 'vrb';
-push @generated_exts, 'snm';
-push @generated_exts, 'nav';
-push @generated_exts, 'fdb_latexmk';
-push @generated_exts, "_minted-";
-$clean_ext = "_minted-%R/* _minted-%R";
+# latexmk configuration for the UCD thesis template.
+#
+# Build with the default engine (pdfLaTeX):   latexmk
+# Choose another engine on the command line:  latexmk -pdf      (pdfLaTeX)
+#                                             latexmk -pdflua   (LuaLaTeX)
+#                                             latexmk -pdfxe    (XeLaTeX)
+# Command-line options take precedence over the settings below, so these
+# defaults also work with editors and Overleaf, which pass their own options
+# (on Overleaf the engine is chosen in Menu > Compiler).
+# The Makefile wraps all of this: `make`, `make lualatex`, `make xelatex`, ...
 
-$success_cmd = '';
+# Main file, so a plain `latexmk` builds the thesis
+@default_files = ('UCDThesis.tex');
+
+# Default engine: 1 = pdflatex, 4 = lualatex, 5 = xelatex.
+# pdfLaTeX is the fastest of the three (about twice as fast as LuaLaTeX) and
+# produces the same fonts and layout with this template.
+$pdf_mode = 1;
+$dvi_mode = 0;
+$postscript_mode = 0;
+
+# Options for every engine. %O carries latexmk's own options (e.g. -recorder),
+# and comes last so options from editors or Overleaf win.
+# Shell escape is not needed by the template; add -shell-escape here if you
+# use packages that need it, such as minted or tikz externalisation.
+foreach my $engine ('pdflatex', 'lualatex', 'xelatex') {
+    ${$engine} = "internal tex_with_aux_subdirs $engine -interaction=nonstopmode -synctex=1 %O %S";
+}
+
+# Auxiliary files go into build/, the PDF is written next to UCDThesis.tex.
+$aux_dir = 'build';
+
+# \include{Chapters/...} writes Chapters/....aux inside the aux directory, and TeX
+# cannot create that folder itself. Without it the run aborts, latexmk creates
+# the folder and runs again, wasting a pass per folder. So before each run, mirror
+# every source folder that holds .tex files inside the aux directory.
+use File::Find;
+use File::Path qw(make_path);
+sub tex_with_aux_subdirs {
+    my $dir = $aux_dir;
+    if ($dir ne '' && $dir ne '.') {
+        my %seen;
+        find({ no_chdir => 1, wanted => sub {
+            if (-d $_ && $_ =~ m{^\./(\.|build$|out$)}) { $File::Find::prune = 1; return; }
+            $seen{$File::Find::dir} = 1 if /\.tex$/;
+        }}, '.');
+        foreach my $sub (keys %seen) {
+            next if $sub eq '.';
+            $sub =~ s{^\./}{};
+            make_path("$dir/$sub") unless -d "$dir/$sub";
+        }
+    }
+    return system(@_);
+}
+
+# biblatex uses biber; latexmk detects this and runs biber when needed.
+# 2 = also remove the regenerable .bbl file on clean-up.
+$bibtex_use = 2;
+
+# Allow for a few passes while biber, back-references and the table of
+# contents settle (latexmk's default limit is 5).
+$max_repeat = 8;
+
+# Extra generated files to remove on `latexmk -c`
+push @generated_exts, qw(synctex.gz run.xml bcf dep lol nav snm vrb xdv);
+$clean_ext = '_minted-%R/* _minted-%R';

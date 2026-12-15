@@ -55,20 +55,97 @@ If you want to customise any of the settings, the place to start is [tex/classic
 
 I tried to follow the UCD guidelines as closely as possible. If you have any improvements or suggestions for this template, feel free to contact me: [aonghus.lawlor@ucd.ie](mailto:aonghus.lawlor@ucd.ie). 
 
-## Example Title Page
+## Building the thesis
 
+You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` and `biber`. From the top-level folder:
+
+| Command | What it does |
+|---|---|
+| `make` | builds `UCDThesis.pdf` with the default engine, pdfLaTeX |
+| `make pdflatex`, `make lualatex`, `make xelatex` | builds with that engine |
+| `make all-engines` | builds with all three engines, one after another |
+| `make watch` | rebuilds automatically whenever you save a file |
+| `make clean` | removes the auxiliary files and keeps the PDF |
+| `make distclean` | removes the auxiliary files and the PDF |
+
+Each engine builds in its own `build/<engine>/` folder, and the finished PDF is copied to `UCDThesis.pdf`. You can also run `latexmk` directly: the settings are in [`.latexmkrc`](.latexmkrc), and `latexmk -pdf`, `latexmk -pdflua` or `latexmk -pdfxe` selects the engine. Editors such as VS Code (LaTeX Workshop) and TeXShop can use latexmk in the same way.
+
+The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The body text is Libertinus Sans in every case.
+
+## Choosing an engine: pdfLaTeX, LuaLaTeX or XeLaTeX
+
+All three engines build this template without errors and give the same fonts, layout and page count, so the choice is mostly about speed and what you need for your own content. Timings below are for the template on a recent Mac laptop. Overleaf's servers may be slower.
+
+| | pdfLaTeX (default) | LuaLaTeX | XeLaTeX |
+|---|---|---|---|
+| One pass | ~2.9 s | ~6.1 s | ~5.4 s |
+| Typical edit (2 passes) | ~6 s | ~13 s | ~11 s |
+| Full build from scratch | ~13 s | ~27 s | ~24 s |
+| Fits Overleaf's free 10 s limit for normal edits | Yes | No | No |
+| Fonts | Type 1 fonts packaged for LaTeX | Any OpenType/TrueType font via `fontspec` | Any OpenType/TrueType font via `fontspec` |
+| Unicode input | UTF-8, but only for scripts with LaTeX font support | Full Unicode | Full Unicode |
+| Make | `make` or `make pdflatex` | `make lualatex` | `make xelatex` |
+
+**pdfLaTeX** is the fastest and the most widely used engine, and it's Overleaf's default. Every package works with it. Its limits are fonts and scripts: you can only use fonts that have LaTeX support files, and non-Latin scripts (Chinese, Arabic, ...) need extra work.
+
+**LuaLaTeX** is the modern choice for OpenType fonts, including your system fonts, and it handles full Unicode and complex scripts. It also has Lua scripting and is the engine LaTeX development is focusing on. The cost is speed: font loading makes it about twice as slow as pdfLaTeX, and the very first run on a new machine builds a font cache, which takes longer still.
+
+**XeLaTeX** also uses OpenType/system fonts and full Unicode, and it is a little faster than LuaLaTeX. It sees less active development, and a few packages (for example microtype's font expansion) only partly support it.
+
+**In short:** use pdfLaTeX unless you need a font or script that it cannot handle. Then pick LuaLaTeX, and on Overleaf consider a premium plan or `\includeonly` to stay within the compile time limit.
+
+## Compiling quickly (and on Overleaf)
+
+Overleaf's free plan stops any compile that takes longer than 10 seconds, so speed matters there (see the timings above). An edit usually needs two passes, and a first build from scratch needs four passes plus biber.
+
+- **Use pdfLaTeX on Overleaf** (*Menu → Compiler → pdfLaTeX*, which is Overleaf's default). With LuaLaTeX a normal edit can already take over 10 seconds.
+- **Compile only what you are working on** with `\includeonly{Chapters/MainTopicA}` in `UCDThesis.tex`. The other chapters keep their page numbers and references from the last full build. Remove it for the final PDF.
+- On Overleaf, *Stop on first error* and *Skip images (draft mode)* in the menu next to *Recompile* also help when a compile is slow.
+- Don't clear Overleaf's cache unless you need to: the cached auxiliary files are what make later compiles fast.
+- Large images slow every pass. Prefer PDF for plots and diagrams, and resize photos before adding them.
+
+## Title page
+
+The template comes with four title page designs. Choose one with `\myTitlepageStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex):
+
+| Style | Look |
+|---|---|
+| `navyband` (default) | the title in white on a UCD navy band, with the crest below |
+| `classic` | centred, EB Garamond, letterspaced capitals and hairline rules |
+| `contemporary` | flush left in the body font, with a UCD blue accent |
+| `original` | the earlier design of this template |
+
+Every design lists the items in the order the UCD guidelines require. The navy band runs to the edge of the paper, so print the title page edge to edge (or have it trimmed); a home printer will leave a thin white border.
 
 ---
-![Sample Title Page](UCDThesis.png)
+![Title page designs: navyband, classic, contemporary, original](gfx/titlepage-styles.png)
 ---
+
+## Page layout
+
+The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\linenumbers` in `UCDThesis.tex`.
+
+## Chapter headings
+
+`\myChapterStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) sets the look of chapter and section headings:
+
+| Style | Look |
+|---|---|
+| `modern` (default) | "Chapter 2" in small letterspaced capitals above a large title, sections in bold UCD navy |
+| `block` | the chapter number in white on a UCD navy square beside the title, sections as in `modern` |
+| `classic` | the original classicthesis look, with a large grey numeral in the margin |
+
+## Printing in black and white
+
+Set `\myOutput` to `print` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) to make a version for a black-and-white printer: every colour becomes grey, and links, citations and URLs are black. On the `navyband` title page the band is left white, with black type and a rule beneath it. Photographs and the UCD crest keep their colours. Leave it at `screen` for the PDF you submit online.
 
 ## FAQ 
 
-**Compilation fails with: `Latexmk: Couldn't find aux file 'out/FrontBackmatter/Titlepage.aux'`**
-> The output of a latex compile is placed in the `out` directory, which is created the first time you run `make`. Just run `make` again and it should compile fine.
+**Which LaTeX engine should I use?**
+> The template builds without errors with pdfLaTeX, LuaLaTeX and XeLaTeX, and all three produce the same fonts and layout. pdfLaTeX is the default because it is about twice as fast. Use LuaLaTeX or XeLaTeX if you need OpenType/system fonts or a lot of non-Latin script.
 
-**The default latex engine is `lualatex`. Can I change it to `pdflatex`?**
-> Yes, you can change it and it should work, except for the title page. There are a few fonts on the title page and it's a lot easier to switch fonts with `fontspec` which is not supported by `pdflatex`. Fixes should be straightforward- happy to accept contributions!
+**Compilation fails with: `Latexmk: Couldn't find aux file 'out/FrontBackmatter/Titlepage.aux'`**
+> This came from older versions of the build files. Run `make distclean` and then `make`.
 
 **I have a problem with special characters, the compilation fails as soon as there is a special character in my file**
 > For best cross-platform compatibility, the template is configured for "UTF-8" input encoding instead of platform specific encodings (such as "Western-Latin for Mac").
