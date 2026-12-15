@@ -1,303 +1,190 @@
 % ****************************************************************************************************
 % Chapters/Introduction.tex
 %
-% This chapter is a guide to the template, written as a thesis chapter. It explains how the
-% template is organised and shows, by example, how to write figures, tables, equations, citations,
-% cross-references, acronyms and code. Read this file side by side with the PDF.
+% An example introduction, for the sample thesis title in thesis-details.tex. It is written like a
+% real introduction, and along the way it uses the things most chapters need: citations,
+% acronyms, a figure, a table, equations, lists, a footnote, an algorithm and cross-references.
+% The comments explain each one. Chapter 2 (Chapters/UsingTheTemplate.tex) explains the template
+% itself.
 %
-% When you start writing, replace this chapter with your own introduction. You may want to keep a
-% copy of it until then, for reference.
+% Replace this chapter with your own introduction.
 % ****************************************************************************************************
-
-% File names are written with \path{...}, which can break a long name across lines after a / or .
-% \cs{name} prints a command name such as \chapter in typewriter type. It is only used in this
-% chapter, to talk about LaTeX commands; you won't need it in your own thesis.
-\providecommand{\cs}[1]{\texttt{\textbackslash #1}}
 
 % Every chapter starts with \chapter{Title} and a \label, so other chapters can refer to it with
 % \autoref{ch:introduction}. Labels never appear in the PDF. By convention they start with
-% ch:, sec:, fig:, tab: or eq:, so you can tell them apart.
+% ch:, sec:, fig:, tab:, eq: or alg:, so you can tell them apart.
 \chapter{Introduction}\label{ch:introduction}
 
-This chapter is a guide to the \ac{UCD} thesis template. It explains how the template is
-organised, what you can change and where, and it shows, by example, how to write the parts of a
-thesis that LaTeX looks after for you: figures, tables, equations, citations, cross-references,
-acronyms and code. Open \path{Chapters/Introduction.tex} next to this PDF to see how each part
-is written. When you are ready, replace this chapter with your own introduction.
-
-The template is based on \texttt{classicthesis}, a LaTeX style inspired by a classic book on
-typography \autocite{bringhurst:2002}. It adds what the \ac{UCD} guidelines for research theses
-ask for: the title page, the order of the
-front matter, a sans-serif font, one-and-a-half line spacing, wide margins and Roman page numbers
-for the front matter.
+% \ac{ML} writes "machine learning (ML)" the first time and "ML" after that. The acronyms are
+% defined in the list in FrontBackmatter/Contents.tex.
+Over the past decade, \ac{ML} has moved from a specialist tool to a technology that shapes how
+images are recognised, text is translated and scientific data are analysed. Much of this progress
+has come from deep neural networks: models with millions or billions of parameters, trained by
+simple gradient methods on large datasets. Their success in practice has run well ahead of our
+understanding of why they work. This thesis develops a theoretical framework that helps close that
+gap, by explaining when and why heavily overparameterised models generalise well to data they have
+not seen.
 
 % ----------------------------------------------------------------------------------------------------
-\section{How the template is organised}\label{sec:intro-files}
+\section{Motivation}\label{sec:intro-motivation}
 % ----------------------------------------------------------------------------------------------------
-% A table made with tabularx. Columns are separated by & and rows end with \\. The X column
-% stretches to fill the width of the page; l, c and r columns are left-aligned, centred and
-% right-aligned. \toprule, \midrule and \bottomrule draw the horizontal lines.
+% Citations: \autocite{key} gives "(Author, year)", and \textcite{key} gives "Author (year)" for
+% when the authors are part of the sentence. Several keys go in one citation, separated by commas.
+% The keys are those of the entries in FrontBackmatter/Bibliography.bib.
 
-The thesis is split into small files, so you rarely need to look at more than one at a time.
-\autoref{tab:intro-files} lists them. Most students only ever edit the first three rows.
+Classical statistical learning theory \autocite{vapnik:1998,shalev:2014} offers a clear account
+of generalisation. In this account, a model chosen by \ac{ERM} generalises when its capacity is
+small compared with the amount of training data, and a model rich enough to fit any labelling of
+its training set should be expected to overfit. Modern practice contradicts this picture.
+\textcite{zhang:2017} showed that standard image classifiers can fit training sets whose labels
+have been replaced by random noise, yet the same networks generalise well when trained on the true
+labels. The capacity of the model alone cannot explain the difference.
 
-\begin{table}[tbp]
+A second puzzle concerns the shape of the test error itself. The classical bias--variance trade-off
+predicts a U-shaped curve: test error falls as a model grows, then rises again as it begins to
+overfit. \textcite{belkin:2019} observed that, once a model is large enough to interpolate its
+training data, the test error can fall a second time, a pattern they called \emph{double descent}.
+It has since been found across a wide range of models and datasets
+\autocite{nakkiran:2020}. \autoref{fig:intro-double-descent} reproduces it in a small experiment.
+
+% A figure. The image is a PDF in the gfx folder: PDF keeps plots sharp at any size, while PNG or
+% JPG suit photographs. The extension can be left out. [htbp] lets LaTeX put the figure here if
+% it fits, or else at the top or bottom of a page: figures "float", so they may not appear exactly
+% where they are in the source. The text in [square brackets] is the short caption, for the list
+% of figures. The \label goes after the \caption.
+\begin{figure}[htbp]
 	\centering
-	\caption[Where to change what]{The files of the template, and what each one is for.}
-	\label{tab:intro-files}
-	\begin{tabularx}{\textwidth}{lX}
+	\includegraphics[width=0.85\linewidth]{gfx/double-descent}
+	\caption[Double descent in random-features regression]{Double descent in random-features
+		regression. The test error of the minimum-norm fit peaks when the number of features $p$
+		equals the number of training points $n$, and falls again beyond it. The code that produced
+		this figure is shown in \autoref{lst:using-python}.}
+	\label{fig:intro-double-descent}
+\end{figure}
+
+These observations suggest that the training algorithm, and not only the model class, decides which
+of the many functions that fit the data is learned. Gradient descent appears to carry an
+\emph{implicit bias} towards solutions that generalise
+\autocite{soudry:2018}, and in some regimes the training of a very wide network can be described
+exactly by a fixed kernel, the \ac{NTK} \autocite{jacot:2018}. Overfitting can even be
+\emph{benign}: a model can interpolate noisy data and still predict
+well \autocite{bartlett:2020}. Each of these results explains part of the picture. What is missing
+is a framework that connects them.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Research questions}\label{sec:intro-questions}
+% ----------------------------------------------------------------------------------------------------
+% A numbered list. Use itemize for bullet points and enumerate for numbers; \label on an \item
+% lets you refer to it, though here the questions are simply named in the text.
+
+This thesis addresses three questions:
+\begin{enumerate}
+	\item When does a model that interpolates its training data generalise, and how does the answer
+	depend on the number of parameters and the amount of noise in the data?
+	\item How does the choice of optimiser, and in particular the implicit bias of gradient descent,
+	determine which interpolating solution is found?
+	\item Can the behaviour of wide neural networks during training be predicted from a simpler
+	model, and where does that prediction break down?
+\end{enumerate}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Setting and notation}\label{sec:intro-notation}
+% ----------------------------------------------------------------------------------------------------
+% Inline maths goes between $ signs. A displayed, numbered equation goes in an equation
+% environment, with a \label inside it so you can refer to it. Use equation* for a display
+% without a number.
+
+We consider supervised learning from $n$ training examples $(x_i, y_i)$, drawn independently from
+an unknown distribution $\mathcal{D}$. A model $f_\theta$ with parameters $\theta \in \mathbb{R}^p$
+is judged by its \emph{risk}, the expected loss on a new example, but it can only be trained on the
+\emph{empirical risk}:
+\begin{equation}
+	R(\theta) = \mathbb{E}_{(x,y) \sim \mathcal{D}} \bigl[ \ell(f_\theta(x), y) \bigr],
+	\qquad
+	\hat{R}_n(\theta) = \frac{1}{n} \sum_{i=1}^{n} \ell(f_\theta(x_i), y_i).
+	\label{eq:intro-risk}
+\end{equation}
+The \emph{generalisation gap} $R(\theta) - \hat{R}_n(\theta)$ measures how far the second
+quantity in \autoref{eq:intro-risk} can be trusted as an estimate of the first. Most of the models
+in this thesis are trained by gradient descent with step size $\eta$, as in
+\autoref{alg:intro-gd}.\footnote{In practice, the full gradient is usually replaced by an
+estimate on a small random batch of examples. This is \ac{SGD}. We return to the difference in
+\autoref{ch:maintopicb}.}
+
+% An algorithm, written in pseudocode with the algpseudocode package. \State starts a line,
+% \For ... \EndFor makes a loop, and \Comment adds a comment on the right.
+\begin{algorithm}[htbp]
+	\caption{Gradient descent on the empirical risk}\label{alg:intro-gd}
+	\begin{algorithmic}[1]
+		\Require training data $(x_i, y_i)_{i=1}^n$, step size $\eta$, number of steps $T$
+		\State $\theta_0 \gets$ random initialisation
+		\For{$t = 0, \dots, T-1$}
+		\State $\theta_{t+1} \gets \theta_t - \eta \, \nabla \hat{R}_n(\theta_t)$
+		\Comment{one step down the gradient}
+		\EndFor
+		\State \Return $\theta_T$
+	\end{algorithmic}
+\end{algorithm}
+
+When the model is linear in its parameters, $f_\theta(x) = \phi(x)^\top \theta$ for a fixed feature
+map $\phi$, and the loss is the squared error, gradient descent started from $\theta_0 = 0$ converges
+to the minimum-norm solution. With $p > n$ features this is the interpolating solution
+% align lines up several equations at the & sign. Each line gets a number; put \nonumber on a
+% line that shouldn't have one.
+\begin{align}
+	\hat{\theta} & = \operatorname*{arg\,min}_{\theta} \bigl\{ \lVert \theta \rVert_2 :
+	\Phi \theta = y \bigr\}                       \nonumber \\
+	             & = \Phi^\top (\Phi \Phi^\top)^{-1} y,
+	\label{eq:intro-minnorm}
+\end{align}
+where $\Phi \in \mathbb{R}^{n \times p}$ stacks the feature vectors of the training points. This is
+the estimator behind \autoref{fig:intro-double-descent}. \autoref{tab:intro-notation} collects the
+notation used throughout the thesis.
+
+% A table. Columns are separated by & and rows end with \\. In tabularx, the X column stretches to
+% fill the width given (here \linewidth); l, c and r columns are left-aligned, centred and
+% right-aligned. \toprule, \midrule and \bottomrule draw the lines; avoid vertical lines.
+% A table caption goes above the table. [htbp] keeps it close to this paragraph where possible.
+\begin{table}[htbp]
+	\centering
+	\caption[Notation]{Notation used throughout the thesis.}
+	\label{tab:intro-notation}
+	\begin{tabularx}{\linewidth}{lX}
 		\toprule
-		File or folder              & What it holds                                                              \\
+		Symbol                     & Meaning                                                   \\
 		\midrule
-		\path{thesis-details.tex} & your name, title, degree, School, supervisors and submission date          \\
-		\path{Chapters/}          & one file per chapter and appendix                                          \\
-		\path{FrontBackmatter/}   & abstract, declaration, acknowledgements and the other front and back pages \\
-		\path{UCDThesis.tex}      & the order of the chapters, and the settings described in
-		\autoref{sec:intro-settings}                                                                             \\
-		\path{gfx/}               & images                                                                     \\
-		\path{tex/}               & fonts, layout and packages; you shouldn't need to change these             \\
+		$n$, $p$                   & number of training examples; number of parameters         \\
+		$\mathcal{D}$              & the distribution the data are drawn from                  \\
+		$f_\theta$                 & the model, with parameters $\theta \in \mathbb{R}^p$      \\
+		$\ell$                     & the loss function, e.g.\ the squared error                \\
+		$R$, $\hat{R}_n$           & the risk and the empirical risk, \autoref{eq:intro-risk} \\
+		$\eta$, $T$                & step size and number of steps of gradient descent         \\
+		$\Phi$                     & the $n \times p$ matrix of features of the training data  \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
 
-\paragraph{Your details.} Edit \path{thesis-details.tex} first: the title page is filled
-in from it. Fields marked optional, such as a co-supervisor or a resubmission date, can be left empty, and
-the matching line is left off the title page. The sentence ``This thesis is submitted to
-University College Dublin in fulfilment of the requirements for the degree of\ldots'' is built
-from the degree you give there, and the declaration is dated with the month of submission.
-
-\paragraph{Adding a chapter.} Copy a chapter file in \path{Chapters/} to a new name, change its
-\cs{chapter} title and \cs{label}, and add an \cs{include} line for it in \path{UCDThesis.tex},
-where it should appear. Each chapter starts on a right-hand page by itself. Appendices work the
-same way, but their \cs{include} lines go after \cs{appendix}, and they are numbered A, B, C.
-
 % ----------------------------------------------------------------------------------------------------
-\section{Settings}\label{sec:intro-settings}
+\section{Contributions}\label{sec:intro-contributions}
 % ----------------------------------------------------------------------------------------------------
-% A short piece of code goes in an lstlisting environment. Listings are numbered, and the caption
-% and label go in the square brackets. float=tbp lets the listing float like a figure, so it is
-% not split across two pages.
+% \autoref{ch:...} writes "Chapter 4" with a link, and stays right if you reorder the chapters.
 
-A few settings at the top of \path{UCDThesis.tex} change how the whole thesis looks. They are
-shown in \autoref{lst:intro-settings}, with their default values.
-
-\begin{lstlisting}[float=tbp,caption={The settings at the top of \texttt{UCDThesis.tex}.},label=lst:intro-settings]
-% draft: \thesisdrafttrue numbers the lines in the margin
-\newif\ifthesisdraft
-\thesisdraftfalse
-% navyband, classic, contemporary or original
-\newcommand{\myTitlepageStyle}{navyband}
-% modern, block or classic
-\newcommand{\myChapterStyle}{modern}
-% screen or print
-\newcommand{\myOutput}{screen}
-\end{lstlisting}
-
-% A description list: each \item[label] starts with a bold label.
-\begin{description}
-	\item[Draft or final.] In a draft, the lines are numbered in the margin, so your supervisor
-	can point to a line in their comments. Turn this on with \cs{thesisdrafttrue}, and off again
-	with \cs{thesisdraftfalse} for the version you submit.
-	\item[Title page.] There are four designs, shown in \autoref{fig:intro-titlepages}. Each one
-	lists the items in the order the \ac{UCD} guidelines require.
-	\item[Chapter headings.] \texttt{modern} puts ``Chapter 1'' in small capitals above a large
-	title, as in this chapter. \texttt{block} sets the chapter number in a navy square, and
-	\texttt{classic} is the original \texttt{classicthesis} look.
-	\item[Screen or print.] \texttt{print} makes a black-and-white version for printing: every
-	colour becomes grey, and links are black. Keep \texttt{screen} for the \ac{PDF} you submit
-	online.
-\end{description}
-
-% A figure. Image files go in the gfx folder; the extension can be left out. PDF is best for plots
-% and diagrams, because it stays sharp at any size.
-% [tbp] lets LaTeX place the figure at the top or bottom of a page, or on a page of its own:
-% figures "float", so they won't always appear exactly where they are in the text.
-% The caption in [square brackets] is the short version, for the list of figures.
-% The label goes after the caption.
-\begin{figure}[tbp]
-	\centering
-	\includegraphics[width=\linewidth]{gfx/titlepage-styles}
-	\caption[The four title page designs]{The four title page designs, from left to right:
-		\texttt{navyband}, \texttt{classic}, \texttt{contemporary} and \texttt{original}.}
-	\label{fig:intro-titlepages}
-\end{figure}
-
-\paragraph{Fonts and layout.} The fonts, margins and citation style are set in
-\path{tex/classicthesis-config.tex}. The body is set in Libertinus Sans at 12\,pt, which meets
-the \ac{UCD} recommendation of a sans-serif font of at least 11\,pt. Change these only if you are
-comfortable with LaTeX, and check the result against the guidelines.
-
-% ----------------------------------------------------------------------------------------------------
-\section{Building the thesis}\label{sec:intro-building}
-% ----------------------------------------------------------------------------------------------------
-% \footnote{...} adds a numbered footnote at the bottom of the page.
-
-The template builds with each of the three LaTeX engines, and they give the same fonts, layout
-and page count:
+The main contributions of this thesis are as follows.
 \begin{itemize}
-	\item \textbf{pdfLaTeX} is the default, and the fastest: about twice as fast as the other two.
-	Use it on Overleaf, whose free plan stops a compile after ten
-	seconds.\footnote{On Overleaf, choose the engine under \emph{Menu}, \emph{Compiler}.}
-	\item \textbf{LuaLaTeX} and \textbf{XeLaTeX} can use any OpenType or system font, and handle
-	non-Latin scripts more easily.
+	\item In \autoref{ch:maintopica}, a unified analysis of generalisation for interpolating models,
+	which recovers the double descent curve and benign overfitting as special cases.
+	\item In \autoref{ch:maintopicb}, a characterisation of the implicit bias of gradient descent and
+	its stochastic variants for a broad class of overparameterised models.
+	\item In \autoref{ch:maintopicc}, bounds on how far a finite-width network departs from its
+	kernel approximation during training, with experiments that test where the approximation holds.
 \end{itemize}
-On your own computer, run \texttt{make} in the top folder to build \path{UCDThesis.pdf}. Then
-\texttt{make lualatex} or \texttt{make xelatex} builds with another engine, \texttt{make watch}
-rebuilds whenever you save a file, and \texttt{make clean} removes the auxiliary files. While you
-write, \cs{includeonly} in \path{UCDThesis.tex} builds only the chapter you are working on, and
-keeps the page numbers and references of the others from the last full build.
-
-% ----------------------------------------------------------------------------------------------------
-\section{Writing your thesis}\label{sec:intro-writing}
-% ----------------------------------------------------------------------------------------------------
-
-The rest of this chapter shows how to write the parts of a thesis that LaTeX numbers, lists and
-links for you.
-
-% ....................................................................................................
-\subsection{Cross-references}\label{sec:intro-refs}
-% ....................................................................................................
-% Put \label{...} after a \chapter, \section, \caption or inside an equation, and refer to it with
-% \autoref{...}. Run LaTeX again (latexmk and Overleaf do this for you) to update the numbers.
-
-Refer to anything with a \cs{label} by that label: \autoref{sec:intro-settings} describes the
-settings, \autoref{tab:intro-files} lists the files, and \autoref{eq:intro-adjacency} is an
-equation. \cs{autoref} writes the word (Chapter, Section, Figure\ldots) and the number, and makes
-a link. The numbers update by themselves when you add or move a chapter.
-
-% ....................................................................................................
-\subsection{Citations}\label{sec:intro-citations}
-% ....................................................................................................
-% Each reference is an entry in FrontBackmatter/Bibliography.bib, such as
-%   @Book{knuth:1974, author = {Donald E. Knuth}, title = {...}, year = {1974}, ...}
-% and you cite it by its key, here knuth:1974. Reference managers such as Zotero, Mendeley and
-% JabRef can export a .bib file. Only the references you cite appear in the bibliography.
-% The citation style (APA by default) is set in tex/classicthesis-config.tex.
-
-Each reference in \path{FrontBackmatter/Bibliography.bib} has a key, and you cite it by that key.
-Use \cs{autocite} for a citation in brackets \autocite{knuth:1974}, and \cs{textcite} when the
-authors are part of the sentence: \textcite{cormen:2001} describe many algorithms. To cite
-several references at once, separate their keys with commas \autocite{bentley:1999,bringhurst:2002}.
-The bibliography at the end of the thesis is made for you, from the references you cite.
-
-% ....................................................................................................
-\subsection{Acronyms}\label{sec:intro-acronyms}
-% ....................................................................................................
-% Acronyms are defined in the list in FrontBackmatter/Contents.tex, e.g.
-%   \acro{RSP}{Research Studies Panel}
-% \ac{RSP} writes the full form the first time and the short form after that.
-
-Define each acronym once, in the list in \path{FrontBackmatter/Contents.tex}. The first time you
-use one, \cs{ac} writes it out in full: \ac{RSP}. After that it writes only the short form: \ac{RSP}.
-Only the acronyms you use appear in the list of acronyms at the front of the thesis.
-
-% ....................................................................................................
-\subsection{Equations}\label{sec:intro-equations}
-% ....................................................................................................
-% Inline maths goes between $ signs. A numbered equation goes in an equation environment, with a
-% label so you can refer to it. equation* gives an unnumbered equation, and align lines several
-% equations up at the & sign.
-
-Inline maths goes between dollar signs, as in $E = mc^2$. A displayed equation is numbered, and
-you refer to it as \autoref{eq:intro-adjacency}:
-\begin{equation}
-	\mathbf{A} =
-	\begin{bmatrix}
-		\mathbf{0}   & \mathbf{R} \\
-		\mathbf{R}^T & \mathbf{0}
-	\end{bmatrix}.
-	\label{eq:intro-adjacency}
-\end{equation}
-Use \texttt{equation*} for a display without a number, and \texttt{align} for several lines lined
-up at the \texttt{\&} sign:
-\begin{align}
-	f(x) & = (x+1)^2       \\
-	     & = x^2 + 2x + 1.
-\end{align}
-
-% ....................................................................................................
-\subsection{Figures}\label{sec:intro-figures}
-% ....................................................................................................
-% \subfloat[caption]{image} makes sub-figures (a), (b), ..., each with its own caption.
-% Give a sub-figure a label inside its caption to refer to it on its own.
-
-\autoref{fig:intro-titlepages} is a single image. \autoref{fig:intro-grid} is a grid of four
-sub-figures, each with its own caption, and you can refer to one of them on its own, as in
-\autoref{fig:intro-grid-b}.
-
-\begin{figure}[tbp]
-	\centering
-	\subfloat[First image.]{\includegraphics[width=.45\linewidth]{gfx/example_1}}
-	\quad
-	\subfloat[Second image.\label{fig:intro-grid-b}]{\includegraphics[width=.45\linewidth]{gfx/example_2}}
-	\\
-	\subfloat[Third image.]{\includegraphics[width=.45\linewidth]{gfx/example_3}}
-	\quad
-	\subfloat[Fourth image.]{\includegraphics[width=.45\linewidth]{gfx/example_4}}
-	\caption[A grid of sub-figures]{A grid of sub-figures, each with its own caption.}
-	\label{fig:intro-grid}
-\end{figure}
-
-% ....................................................................................................
-\subsection{Tables}\label{sec:intro-tables}
-% ....................................................................................................
-% Captions of tables go above the table. Avoid vertical lines: \toprule, \midrule and
-% \bottomrule are all you need. r columns line numbers up on the right.
-
-\autoref{tab:intro-files} has a column that stretches to fill the page.
-\autoref{tab:intro-results} is a narrower table of results, with its numbers aligned on the right.
-
-\begin{table}[tbp]
-	\centering
-	\caption[An example table of results]{An example table of results. Captions of tables go
-		above them.}
-	\label{tab:intro-results}
-	\begin{tabular}{lrr}
-		\toprule
-		Method            & Accuracy & Time (s) \\
-		\midrule
-		Baseline          & 0.71     & 12       \\
-		Our method        & 0.84     & 15       \\
-		Our method, tuned & 0.86     & 41       \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
-% ....................................................................................................
-\subsection{Code and algorithms}\label{sec:intro-code}
-% ....................................................................................................
-% \lstinputlisting includes a source file as it is. The python style is defined in
-% tex/classicthesis-config.tex. Algorithms are written in pseudocode with algpseudocode.
-
-\autoref{lst:intro-settings} above was typed into the chapter. A longer program is better kept in
-its own file and included, as in \autoref{lst:intro-python}. \autoref{alg:intro-mergesort} is an
-algorithm written in pseudocode.
-
-\lstinputlisting[float=tbp, language=Python, style=python, caption={A Python function, read from a file.},
-	label=lst:intro-python]{source.py}
-
-\begin{algorithm}[tbp]
-	\caption{Merge sort}\label{alg:intro-mergesort}
-	\begin{algorithmic}[1]
-		\Function{MergeSort}{$A, i, j$}
-		\If{$j - i \leq 1$} \Comment{length $0$ or $1$, so already sorted}
-		\State \Return
-		\EndIf
-		\State $mid \gets \lfloor (i + j)/2 \rfloor$
-		\State \Call{MergeSort}{$A, i, mid$} \Comment{sort the left half}
-		\State \Call{MergeSort}{$A, mid, j$} \Comment{sort the right half}
-		\State \Call{Merge}{$A, i, mid, j$}
-		\EndFunction
-	\end{algorithmic}
-\end{algorithm}
 
 % ----------------------------------------------------------------------------------------------------
 \section{Structure of this thesis}\label{sec:intro-structure}
 % ----------------------------------------------------------------------------------------------------
-% Most introductions end with an outline of the chapters that follow. \autoref keeps the chapter
-% numbers right when you reorder them.
 
-The remaining chapters hold placeholder text, to show how a full thesis looks.
-\autoref{ch:background} stands for the background and literature review, \autoref{ch:maintopica},
-\autoref{ch:maintopicb} and \autoref{ch:maintopicc} for the main contributions, and
-\autoref{ch:conclusion} for the conclusion. \autoref{ch:appendix} shows an appendix.
+\autoref{ch:using} describes how this document was prepared. \autoref{ch:background} reviews the
+background in statistical learning theory and optimisation on which the rest of the thesis builds.
+\autoref{ch:maintopica}, \autoref{ch:maintopicb} and \autoref{ch:maintopicc} present the three
+contributions above, and \autoref{ch:conclusion} summarises the findings and outlines directions for
+future work. \autoref{ch:appendix} contains supplementary proofs.
