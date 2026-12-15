@@ -109,10 +109,16 @@ You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` an
 | `make pdflatex`, `make lualatex`, `make xelatex` | builds with that engine |
 | `make all-engines` | builds with all three engines, one after another |
 | `make watch` | rebuilds automatically whenever you save a file |
-| `make clean` | removes the auxiliary files and keeps the PDF |
-| `make distclean` | removes the auxiliary files and the PDF |
+| `make compress` | builds, then writes a smaller `UCDThesis-compressed.pdf` (needs Ghostscript) |
+| `make clean` | removes the auxiliary files and keeps the PDFs |
+| `make distclean` | removes the auxiliary files and the PDFs |
+| `make help` | lists all targets and options, your current thesis settings, and whether Ghostscript was found |
+
+The terminal only shows a short summary (page count, number of warnings, and the first errors if the build fails). The full output goes to `build/<engine>/build.log`, and the TeX log is `build/<engine>/UCDThesis.log`. Run `make VERBOSE=1` to see the full output as well.
 
 Each engine builds in its own `build/<engine>/` folder, and the finished PDF is copied to `UCDThesis.pdf`. You can also run `latexmk` directly: the settings are in [`.latexmkrc`](.latexmkrc), and `latexmk -pdf`, `latexmk -pdflua` or `latexmk -pdfxe` selects the engine. Editors such as VS Code (LaTeX Workshop) and TeXShop can use latexmk in the same way.
+
+**Smaller PDF.** If [Ghostscript](https://www.ghostscript.com/) (`gs`) is installed, every `make` also writes `UCDThesis-compressed.pdf`, a copy with images downsampled to 120 dpi. Fonts stay embedded, and the text, links and bookmarks are kept. `UCDThesis.pdf` itself is never changed. For the template this takes the PDF from about 1 MB to about 400 KB in under a second; theses with many photos or high-resolution figures save much more. Use `make COMPRESS=0` to skip it, or `make COMPRESS_DPI=150` for a different resolution. 120 dpi is fine on screen but can look soft in print, so submit the full-quality `UCDThesis.pdf` if images matter. Without Ghostscript the step is skipped with a note (install it with `brew install ghostscript` on macOS or `sudo apt install ghostscript` on Debian/Ubuntu).
 
 The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The body text is Libertinus Sans in every case.
 
