@@ -205,7 +205,7 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 ## Fonts
 
-`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Every option is sans serif (or, for the Euler maths, close to it), as UCD recommends, and has maths that matches it, so a symbol such as *x* looks the same in a sentence and in an equation:
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation. UCD recommends a sans serif font, so the first five options are sans serif. The serif options are there in case your School accepts them.
 
 | Option | Text | Maths |
 |---|---|---|
@@ -213,8 +213,16 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 | `libertinus` | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
 | `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
 | `noto` | Noto Sans | letters in Noto Sans (`notomath` with pdfLaTeX; with LuaLaTeX and XeLaTeX the other symbols come from TeX Gyre DejaVu Math) |
+| `gillsans` | Gillius ADF No2, a free font in the style of Gill Sans | letters in Gillius, symbols from `newtxsf` (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX) |
+| `bembo` (serif) | fbb, a free font in the style of Bembo | the Libertine maths of `newtxmath`, which fbb's author recommends (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX) |
+| `crimson` (serif) | Cochineal, a refinement of Crimson | the Cochineal maths of `newtxmath` (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX) |
+| `times` (serif) | STIX Two, in the style of Times | STIX Two Math |
+| `cm` (serif) | Latin Modern, the standard LaTeX font (Computer Modern) | Computer Modern / Latin Modern Math |
 
-All of them come with TeX Live and Overleaf, and work with all three engines. Code is in Fira Mono with every option. Fira Sans is a little wider than the others, so the same text takes a few more lines.
+Bembo, Gill Sans and Times New Roman are commercial fonts that don't come with LaTeX, so `bembo`, `gillsans` and `times` use free fonts in the same style. All of the fonts come with TeX Live and Overleaf, and each option works with all three engines. Code is in Fira Mono with every option. A few notes on particular fonts:
+- Fira Sans is a little wider than the others, so the same text takes a few more lines.
+- Gillius has no small capitals, so running heads are in lower case.
+- Gillius also lacks a few accented letters, such as ć.
 
 ![The same page of maths in each of the four font options](docs/images/fonts.png)
 
