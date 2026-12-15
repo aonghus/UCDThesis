@@ -11,7 +11,7 @@ A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with t
 1. On this GitHub page, click **Code → Download ZIP**.
 2. In Overleaf, click **New Project → Upload Project** and choose the ZIP file.
 3. Open `thesis-details.tex` and fill in your name, title, degree, School, supervisors and date. Click **Recompile**: the title page now shows your details.
-4. Read `Chapters/UsingTheTemplate.tex` next to the PDF. It shows how to add figures, tables, equations, citations and acronyms.
+4. Read the Introduction chapter in the PDF, with `Chapters/Introduction.tex` open beside it. It explains how the template works and shows how to add figures, tables, equations, citations, acronyms and code.
 5. Write your chapters in the `Chapters` folder, and put your references in `FrontBackmatter/Bibliography.bib`.
 
 **On your own computer**
@@ -25,7 +25,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | set my name, title, degree, School, supervisors, submission date | [`thesis-details.tex`](thesis-details.tex) |
 | write a chapter | the files in [`Chapters/`](Chapters) |
 | add, remove or reorder chapters | the `\include` lines in [`UCDThesis.tex`](UCDThesis.tex) (steps are in the comments there) |
-| see how to add figures, tables, equations, citations, code | [`Chapters/UsingTheTemplate.tex`](Chapters/UsingTheTemplate.tex) |
+| see how to add figures, tables, equations, citations, code | [`Chapters/Introduction.tex`](Chapters/Introduction.tex), a guide to the template written as the first chapter |
 | add images | put them in [`gfx/`](gfx) and use `\includegraphics` |
 | add references | [`FrontBackmatter/Bibliography.bib`](FrontBackmatter/Bibliography.bib) (Zotero, Mendeley and JabRef can export this) |
 | list my own publications | [`FrontBackmatter/MyPublications.bib`](FrontBackmatter/MyPublications.bib) |
@@ -40,7 +40,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 
 - [ ] Check `UCDThesis.tex` has `\thesisdraftfalse` (no line numbers) and `\myOutput` set to `screen`, and that there is no `\includeonly` line left in use.
 - [ ] Check every field in `thesis-details.tex`: the degree, the School(s), the Head of School, all supervisors, and the month and year of submission (also used on the declaration). Add the resubmission date if you are resubmitting.
-- [ ] Remove the `\include{Chapters/UsingTheTemplate}` line, and any example text left in the chapters and front matter (the dedication and acknowledgements in particular).
+- [ ] Replace the example Introduction and any placeholder text left in the chapters and front matter (the dedication and acknowledgements in particular).
 - [ ] Leave out the collaborations and publications pages if they don't apply to you.
 - [ ] Check the abstract is about 300 words.
 - [ ] Check the log has no undefined references or citations: they show as **??** or a citation key in bold in the PDF.

@@ -1,22 +1,303 @@
-% The introduction. The text below is an example: replace it with your own.
-% It uses citations (\autocite), acronyms (\ac) and cross-references (\autoref), which are
-% explained in Chapters/UsingTheTemplate.tex.
+% ****************************************************************************************************
+% Chapters/Introduction.tex
+%
+% This chapter is a guide to the template, written as a thesis chapter. It explains how the
+% template is organised and shows, by example, how to write figures, tables, equations, citations,
+% cross-references, acronyms and code. Read this file side by side with the PDF.
+%
+% When you start writing, replace this chapter with your own introduction. You may want to keep a
+% copy of it until then, for reference.
+% ****************************************************************************************************
+
+% File names are written with \path{...}, which can break a long name across lines after a / or .
+% \cs{name} prints a command name such as \chapter in typewriter type. It is only used in this
+% chapter, to talk about LaTeX commands; you won't need it in your own thesis.
+\providecommand{\cs}[1]{\texttt{\textbackslash #1}}
+
+% Every chapter starts with \chapter{Title} and a \label, so other chapters can refer to it with
+% \autoref{ch:introduction}. Labels never appear in the PDF. By convention they start with
+% ch:, sec:, fig:, tab: or eq:, so you can tell them apart.
 \chapter{Introduction}\label{ch:introduction}
 
-In an era marked by an exponential growth of information and digital content, \ac{RS} have emerged as pivotal tools in helping users navigate through the vast sea of choices. These systems are integral to numerous applications, from online shopping and streaming services to social media and personalized news feeds. By leveraging advanced algorithms and data-driven techniques, recommender systems aim to predict user preferences and deliver highly relevant content, thereby enhancing user experience and engagement \autocite{seneca}.
+This chapter is a guide to the \ac{UCD} thesis template. It explains how the template is
+organised, what you can change and where, and it shows, by example, how to write the parts of a
+thesis that LaTeX looks after for you: figures, tables, equations, citations, cross-references,
+acronyms and code. Open \path{Chapters/Introduction.tex} next to this PDF to see how each part
+is written. When you are ready, replace this chapter with your own introduction.
 
-The inception of recommender systems can be traced back to the early days of \ac{CF}, which relied on user and item similarities to generate recommendations. Since then, the field has witnessed substantial advancements, incorporating sophisticated models such as matrix factorization, neural networks, and hybrid approaches that blend multiple recommendation strategies. These developments have significantly improved the accuracy and efficiency of recommendations, catering to diverse user needs and preferences \autocite{taleb:2010}.
+The template is based on \texttt{classicthesis}, a LaTeX style inspired by a classic book on
+typography \autocite{bringhurst:2002}. It adds what the \ac{UCD} guidelines for research theses
+ask for: the title page, the order of the
+front matter, a sans-serif font, one-and-a-half line spacing, wide margins and Roman page numbers
+for the front matter.
 
-The original matrix factorisation algorithm proposed by Simon Funk in his blog post factorized the user-item rating matrix as the product of two lower dimensional matrices, the first one has a row for each user, while the second has a column for each item. The row or column associated to a specific user or item is referred to as latent factors. The predicted ratings can be computed as $\tilde{R}=H W$, $\tilde{R} \in \mathbb{R}^{\text {users } \times \text { items }}$ is the user-item rating matrix, $H \in \mathbb{R}^{\text {users } \times \text { latent factors }}$ contains the user's latent factors and  $W \in \mathbb{R}^{\text {latent factors } \times \text { items }}$ the item's latent factors. Specifically, the predicted rating user $u$ will give to item $i$ is computed as:
+% ----------------------------------------------------------------------------------------------------
+\section{How the template is organised}\label{sec:intro-files}
+% ----------------------------------------------------------------------------------------------------
+% A table made with tabularx. Columns are separated by & and rows end with \\. The X column
+% stretches to fill the width of the page; l, c and r columns are left-aligned, centred and
+% right-aligned. \toprule, \midrule and \bottomrule draw the horizontal lines.
 
+The thesis is split into small files, so you rarely need to look at more than one at a time.
+\autoref{tab:intro-files} lists them. Most students only ever edit the first three rows.
+
+\begin{table}[tbp]
+	\centering
+	\caption[Where to change what]{The files of the template, and what each one is for.}
+	\label{tab:intro-files}
+	\begin{tabularx}{\textwidth}{lX}
+		\toprule
+		File or folder              & What it holds                                                              \\
+		\midrule
+		\path{thesis-details.tex} & your name, title, degree, School, supervisors and submission date          \\
+		\path{Chapters/}          & one file per chapter and appendix                                          \\
+		\path{FrontBackmatter/}   & abstract, declaration, acknowledgements and the other front and back pages \\
+		\path{UCDThesis.tex}      & the order of the chapters, and the settings described in
+		\autoref{sec:intro-settings}                                                                             \\
+		\path{gfx/}               & images                                                                     \\
+		\path{tex/}               & fonts, layout and packages; you shouldn't need to change these             \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\paragraph{Your details.} Edit \path{thesis-details.tex} first: the title page is filled
+in from it. Fields marked optional, such as a co-supervisor or a resubmission date, can be left empty, and
+the matching line is left off the title page. The sentence ``This thesis is submitted to
+University College Dublin in fulfilment of the requirements for the degree of\ldots'' is built
+from the degree you give there, and the declaration is dated with the month of submission.
+
+\paragraph{Adding a chapter.} Copy a chapter file in \path{Chapters/} to a new name, change its
+\cs{chapter} title and \cs{label}, and add an \cs{include} line for it in \path{UCDThesis.tex},
+where it should appear. Each chapter starts on a right-hand page by itself. Appendices work the
+same way, but their \cs{include} lines go after \cs{appendix}, and they are numbered A, B, C.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Settings}\label{sec:intro-settings}
+% ----------------------------------------------------------------------------------------------------
+% A short piece of code goes in an lstlisting environment. Listings are numbered, and the caption
+% and label go in the square brackets. float=tbp lets the listing float like a figure, so it is
+% not split across two pages.
+
+A few settings at the top of \path{UCDThesis.tex} change how the whole thesis looks. They are
+shown in \autoref{lst:intro-settings}, with their default values.
+
+\begin{lstlisting}[float=tbp,caption={The settings at the top of \texttt{UCDThesis.tex}.},label=lst:intro-settings]
+% draft: \thesisdrafttrue numbers the lines in the margin
+\newif\ifthesisdraft
+\thesisdraftfalse
+% navyband, classic, contemporary or original
+\newcommand{\myTitlepageStyle}{navyband}
+% modern, block or classic
+\newcommand{\myChapterStyle}{modern}
+% screen or print
+\newcommand{\myOutput}{screen}
+\end{lstlisting}
+
+% A description list: each \item[label] starts with a bold label.
+\begin{description}
+	\item[Draft or final.] In a draft, the lines are numbered in the margin, so your supervisor
+	can point to a line in their comments. Turn this on with \cs{thesisdrafttrue}, and off again
+	with \cs{thesisdraftfalse} for the version you submit.
+	\item[Title page.] There are four designs, shown in \autoref{fig:intro-titlepages}. Each one
+	lists the items in the order the \ac{UCD} guidelines require.
+	\item[Chapter headings.] \texttt{modern} puts ``Chapter 1'' in small capitals above a large
+	title, as in this chapter. \texttt{block} sets the chapter number in a navy square, and
+	\texttt{classic} is the original \texttt{classicthesis} look.
+	\item[Screen or print.] \texttt{print} makes a black-and-white version for printing: every
+	colour becomes grey, and links are black. Keep \texttt{screen} for the \ac{PDF} you submit
+	online.
+\end{description}
+
+% A figure. Image files go in the gfx folder; the extension can be left out. PDF is best for plots
+% and diagrams, because it stays sharp at any size.
+% [tbp] lets LaTeX place the figure at the top or bottom of a page, or on a page of its own:
+% figures "float", so they won't always appear exactly where they are in the text.
+% The caption in [square brackets] is the short version, for the list of figures.
+% The label goes after the caption.
+\begin{figure}[tbp]
+	\centering
+	\includegraphics[width=\linewidth]{gfx/titlepage-styles}
+	\caption[The four title page designs]{The four title page designs, from left to right:
+		\texttt{navyband}, \texttt{classic}, \texttt{contemporary} and \texttt{original}.}
+	\label{fig:intro-titlepages}
+\end{figure}
+
+\paragraph{Fonts and layout.} The fonts, margins and citation style are set in
+\path{tex/classicthesis-config.tex}. The body is set in Libertinus Sans at 12\,pt, which meets
+the \ac{UCD} recommendation of a sans-serif font of at least 11\,pt. Change these only if you are
+comfortable with LaTeX, and check the result against the guidelines.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Building the thesis}\label{sec:intro-building}
+% ----------------------------------------------------------------------------------------------------
+% \footnote{...} adds a numbered footnote at the bottom of the page.
+
+The template builds with each of the three LaTeX engines, and they give the same fonts, layout
+and page count:
+\begin{itemize}
+	\item \textbf{pdfLaTeX} is the default, and the fastest: about twice as fast as the other two.
+	Use it on Overleaf, whose free plan stops a compile after ten
+	seconds.\footnote{On Overleaf, choose the engine under \emph{Menu}, \emph{Compiler}.}
+	\item \textbf{LuaLaTeX} and \textbf{XeLaTeX} can use any OpenType or system font, and handle
+	non-Latin scripts more easily.
+\end{itemize}
+On your own computer, run \texttt{make} in the top folder to build \path{UCDThesis.pdf}. Then
+\texttt{make lualatex} or \texttt{make xelatex} builds with another engine, \texttt{make watch}
+rebuilds whenever you save a file, and \texttt{make clean} removes the auxiliary files. While you
+write, \cs{includeonly} in \path{UCDThesis.tex} builds only the chapter you are working on, and
+keeps the page numbers and references of the others from the last full build.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Writing your thesis}\label{sec:intro-writing}
+% ----------------------------------------------------------------------------------------------------
+
+The rest of this chapter shows how to write the parts of a thesis that LaTeX numbers, lists and
+links for you.
+
+% ....................................................................................................
+\subsection{Cross-references}\label{sec:intro-refs}
+% ....................................................................................................
+% Put \label{...} after a \chapter, \section, \caption or inside an equation, and refer to it with
+% \autoref{...}. Run LaTeX again (latexmk and Overleaf do this for you) to update the numbers.
+
+Refer to anything with a \cs{label} by that label: \autoref{sec:intro-settings} describes the
+settings, \autoref{tab:intro-files} lists the files, and \autoref{eq:intro-adjacency} is an
+equation. \cs{autoref} writes the word (Chapter, Section, Figure\ldots) and the number, and makes
+a link. The numbers update by themselves when you add or move a chapter.
+
+% ....................................................................................................
+\subsection{Citations}\label{sec:intro-citations}
+% ....................................................................................................
+% Each reference is an entry in FrontBackmatter/Bibliography.bib, such as
+%   @Book{knuth:1974, author = {Donald E. Knuth}, title = {...}, year = {1974}, ...}
+% and you cite it by its key, here knuth:1974. Reference managers such as Zotero, Mendeley and
+% JabRef can export a .bib file. Only the references you cite appear in the bibliography.
+% The citation style (APA by default) is set in tex/classicthesis-config.tex.
+
+Each reference in \path{FrontBackmatter/Bibliography.bib} has a key, and you cite it by that key.
+Use \cs{autocite} for a citation in brackets \autocite{knuth:1974}, and \cs{textcite} when the
+authors are part of the sentence: \textcite{cormen:2001} describe many algorithms. To cite
+several references at once, separate their keys with commas \autocite{bentley:1999,bringhurst:2002}.
+The bibliography at the end of the thesis is made for you, from the references you cite.
+
+% ....................................................................................................
+\subsection{Acronyms}\label{sec:intro-acronyms}
+% ....................................................................................................
+% Acronyms are defined in the list in FrontBackmatter/Contents.tex, e.g.
+%   \acro{RSP}{Research Studies Panel}
+% \ac{RSP} writes the full form the first time and the short form after that.
+
+Define each acronym once, in the list in \path{FrontBackmatter/Contents.tex}. The first time you
+use one, \cs{ac} writes it out in full: \ac{RSP}. After that it writes only the short form: \ac{RSP}.
+Only the acronyms you use appear in the list of acronyms at the front of the thesis.
+
+% ....................................................................................................
+\subsection{Equations}\label{sec:intro-equations}
+% ....................................................................................................
+% Inline maths goes between $ signs. A numbered equation goes in an equation environment, with a
+% label so you can refer to it. equation* gives an unnumbered equation, and align lines several
+% equations up at the & sign.
+
+Inline maths goes between dollar signs, as in $E = mc^2$. A displayed equation is numbered, and
+you refer to it as \autoref{eq:intro-adjacency}:
 \begin{equation}
-	\tilde{r}_{u i}=\sum_{f=0}^{\mathrm{n} \text { factors }} H_{u, f} W_{f, i}
+	\mathbf{A} =
+	\begin{bmatrix}
+		\mathbf{0}   & \mathbf{R} \\
+		\mathbf{R}^T & \mathbf{0}
+	\end{bmatrix}.
+	\label{eq:intro-adjacency}
 \end{equation}
+Use \texttt{equation*} for a display without a number, and \texttt{align} for several lines lined
+up at the \texttt{\&} sign:
+\begin{align}
+	f(x) & = (x+1)^2       \\
+	     & = x^2 + 2x + 1.
+\end{align}
 
-Despite the remarkable progress, several challenges remain in the design and implementation of recommender systems. Issues such as scalability, cold-start problems, diversity, and fairness continue to pose significant hurdles. Furthermore, the rapid evolution of user behaviors and the dynamic nature of content necessitate continuous adaptation and innovation in recommendation methodologies \autocite{adams:2013}.
+% ....................................................................................................
+\subsection{Figures}\label{sec:intro-figures}
+% ....................................................................................................
+% \subfloat[caption]{image} makes sub-figures (a), (b), ..., each with its own caption.
+% Give a sub-figure a label inside its caption to refer to it on its own.
 
-This thesis aims to contribute to the ongoing discourse in the field of recommender systems by addressing key challenges and proposing novel solutions that enhance recommendation quality and user satisfaction. Through a comprehensive exploration of state-of-the-art techniques and rigorous empirical evaluations, this research endeavors to advance our understanding of effective recommendation strategies and their practical applications.
+\autoref{fig:intro-titlepages} is a single image. \autoref{fig:intro-grid} is a grid of four
+sub-figures, each with its own caption, and you can refer to one of them on its own, as in
+\autoref{fig:intro-grid-b}.
 
-The structure of this thesis is as follows: \autoref{ch:background} provides a detailed overview of the historical development and foundational concepts of recommender systems. \autoref{ch:background} delves into the various algorithmic approaches \autocite{cormen:2001}, highlighting their strengths and limitations \autocite{knuth:1974}. \autoref{ch:maintopica} addresses the pressing challenges in the field and reviews contemporary solutions proposed in the literature. \autoref{ch:maintopicb} presents the proposed methodologies and experimental setups, followed by a thorough analysis of results in \autoref{ch:maintopicc}. Finally, \autoref{ch:conclusion} concludes the thesis with a summary of findings, implications, and directions for future research.
+\begin{figure}[tbp]
+	\centering
+	\subfloat[First image.]{\includegraphics[width=.45\linewidth]{gfx/example_1}}
+	\quad
+	\subfloat[Second image.\label{fig:intro-grid-b}]{\includegraphics[width=.45\linewidth]{gfx/example_2}}
+	\\
+	\subfloat[Third image.]{\includegraphics[width=.45\linewidth]{gfx/example_3}}
+	\quad
+	\subfloat[Fourth image.]{\includegraphics[width=.45\linewidth]{gfx/example_4}}
+	\caption[A grid of sub-figures]{A grid of sub-figures, each with its own caption.}
+	\label{fig:intro-grid}
+\end{figure}
 
-By systematically investigating and addressing the complexities of recommender systems, this thesis aspires to contribute valuable insights and practical advancements to the field, ultimately fostering more personalized and effective user experiences across digital platforms.
+% ....................................................................................................
+\subsection{Tables}\label{sec:intro-tables}
+% ....................................................................................................
+% Captions of tables go above the table. Avoid vertical lines: \toprule, \midrule and
+% \bottomrule are all you need. r columns line numbers up on the right.
+
+\autoref{tab:intro-files} has a column that stretches to fill the page.
+\autoref{tab:intro-results} is a narrower table of results, with its numbers aligned on the right.
+
+\begin{table}[tbp]
+	\centering
+	\caption[An example table of results]{An example table of results. Captions of tables go
+		above them.}
+	\label{tab:intro-results}
+	\begin{tabular}{lrr}
+		\toprule
+		Method            & Accuracy & Time (s) \\
+		\midrule
+		Baseline          & 0.71     & 12       \\
+		Our method        & 0.84     & 15       \\
+		Our method, tuned & 0.86     & 41       \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ....................................................................................................
+\subsection{Code and algorithms}\label{sec:intro-code}
+% ....................................................................................................
+% \lstinputlisting includes a source file as it is. The python style is defined in
+% tex/classicthesis-config.tex. Algorithms are written in pseudocode with algpseudocode.
+
+\autoref{lst:intro-settings} above was typed into the chapter. A longer program is better kept in
+its own file and included, as in \autoref{lst:intro-python}. \autoref{alg:intro-mergesort} is an
+algorithm written in pseudocode.
+
+\lstinputlisting[float=tbp, language=Python, style=python, caption={A Python function, read from a file.},
+	label=lst:intro-python]{source.py}
+
+\begin{algorithm}[tbp]
+	\caption{Merge sort}\label{alg:intro-mergesort}
+	\begin{algorithmic}[1]
+		\Function{MergeSort}{$A, i, j$}
+		\If{$j - i \leq 1$} \Comment{length $0$ or $1$, so already sorted}
+		\State \Return
+		\EndIf
+		\State $mid \gets \lfloor (i + j)/2 \rfloor$
+		\State \Call{MergeSort}{$A, i, mid$} \Comment{sort the left half}
+		\State \Call{MergeSort}{$A, mid, j$} \Comment{sort the right half}
+		\State \Call{Merge}{$A, i, mid, j$}
+		\EndFunction
+	\end{algorithmic}
+\end{algorithm}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Structure of this thesis}\label{sec:intro-structure}
+% ----------------------------------------------------------------------------------------------------
+% Most introductions end with an outline of the chapters that follow. \autoref keeps the chapter
+% numbers right when you reorder them.
+
+The remaining chapters hold placeholder text, to show how a full thesis looks.
+\autoref{ch:background} stands for the background and literature review, \autoref{ch:maintopica},
+\autoref{ch:maintopicb} and \autoref{ch:maintopicc} for the main contributions, and
+\autoref{ch:conclusion} for the conclusion. \autoref{ch:appendix} shows an appendix.
