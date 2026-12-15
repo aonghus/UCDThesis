@@ -131,7 +131,7 @@ You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` an
 | `make distclean` | removes the auxiliary files and the PDFs |
 | `make help` | lists all targets and options, your current thesis settings, and whether Ghostscript was found |
 
-The terminal only shows a short summary (page count, number of warnings, and the first errors if the build fails). The full output goes to `build/<engine>/build.log`, and the TeX log is `build/<engine>/UCDThesis.log`. Run `make VERBOSE=1` to see the full output as well.
+While it builds, a spinner shows the current step (for example `lualatex pass 3` or `biber`) and the time so far. Afterwards the terminal only shows a short summary (page count, number of warnings, and the first errors if the build fails). The full output goes to `build/<engine>/build.log`, and the TeX log is `build/<engine>/UCDThesis.log`. Run `make VERBOSE=1` to see the full output as well.
 
 Each engine builds in its own `build/<engine>/` folder, and the finished PDF is copied to `UCDThesis.pdf`. You can also run `latexmk` directly: the settings are in [`.latexmkrc`](.latexmkrc), and `latexmk -pdf`, `latexmk -pdflua` or `latexmk -pdfxe` selects the engine. Editors such as VS Code (LaTeX Workshop) and TeXShop can use latexmk in the same way.
 

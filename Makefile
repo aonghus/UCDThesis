@@ -43,11 +43,17 @@ BUILD_LOG     = $(BUILD_DIR)/build.log
 TEXLOG        = $(BUILD_DIR)/$(PROJ).log
 LATEXMK_OPTS  = $(flag_$(ENGINE)) -file-line-error -auxdir=$(BUILD_DIR) -outdir=$(BUILD_DIR)
 
-# With VERBOSE=1 the latexmk output is shown as well as logged
+# Run latexmk with its output in the build log. Normally the terminal shows a
+# spinner with the current step (scripts/progress.sh; one plain line per step
+# when the output is not a terminal). With VERBOSE=1 the full latexmk output
+# is shown as well as logged instead.
+RUN_LATEXMK = { $(LATEXMK) $(LATEXMK_OPTS) $(PROJ).tex; echo $$? > $(BUILD_DIR)/.status; }
 ifeq ($(VERBOSE),1)
-TO_LOG = tee
+BUILD_CMD = $(RUN_LATEXMK) 2>&1 | tee $(BUILD_LOG)
 else
-TO_LOG = cat >
+BUILD_CMD = echo running > $(BUILD_DIR)/.status; \
+	$(RUN_LATEXMK) > $(BUILD_LOG) 2>&1 & \
+	sh scripts/progress.sh $(BUILD_LOG) $(BUILD_DIR)/.status; wait
 endif
 
 # Ghostscript settings: downsample colour and greyscale images above
@@ -73,8 +79,7 @@ all: pdf ## Build UCDThesis.pdf with the default engine (same as `make pdf`)
 pdf: ## Build UCDThesis.pdf with ENGINE (default pdflatex)
 	@mkdir -p $(BUILD_DIR)
 	@echo "Building $(PROJ).pdf with $(ENGINE) (full output: $(BUILD_LOG))"
-	@{ $(LATEXMK) $(LATEXMK_OPTS) $(PROJ).tex; echo $$? > $(BUILD_DIR)/.status; } 2>&1 \
-		| $(TO_LOG) $(BUILD_LOG)
+	@$(BUILD_CMD)
 	@if [ "$$(cat $(BUILD_DIR)/.status)" = 0 ]; then \
 		cp $(BUILD_DIR)/$(PROJ).pdf $(PROJ).pdf; \
 		pages=$$(sed -n 's/^Output written on .*(\([0-9]*\) page.*/\1/p' $(TEXLOG) | tail -1); \
