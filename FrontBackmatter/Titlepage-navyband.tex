@@ -3,23 +3,29 @@
 % A full-width UCD navy band carries the title in white (EB Garamond);
 % the crest sits on white below, the details are centred in the body sans.
 % The band runs to the paper edge: print edge-to-edge or trim, or a home
-% printer will leave a thin white border.
+% printer will leave a thin white border. In the print version (\myOutput{print})
+% the band is left white, with black type and a black rule beneath it.
 %*******************************************************
+\ifPrintVersion
+	\colorlet{bandfill}{white}\colorlet{bandtext}{black}\colorlet{bandsub}{black}
+\else
+	\colorlet{bandfill}{UCDDarkBlue}\colorlet{bandtext}{white}\colorlet{bandsub}{white!82!UCDBlue}
+\fi
 \begin{titlepage}
 	\singlespacing
 	% Band, university name, title and subtitle, drawn in the page background
 	% (origin at the top-left corner of the paper)
 	\AddToHookNext{shipout/background}{%
-		\put(0,-10.2cm){\color{UCDDarkBlue}\rule{\paperwidth}{10.2cm}}%
-		\put(0,-10.45cm){\color{UCDBlue}\rule{\paperwidth}{0.25cm}}%
-		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\color{white}%
+		\put(0,-10.2cm){\color{bandfill}\rule{\paperwidth}{10.2cm}}%
+		\ifPrintVersion\put(0.1\paperwidth,-10.45cm){\color{black}\rule{0.8\paperwidth}{1.2pt}}\else\put(0,-10.45cm){\color{UCDBlue}\rule{\paperwidth}{0.25cm}}\fi%
+		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\color{bandtext}%
 			\titlepagefont\small\spacedallcaps{\myUni}}}%
 		% 1. Title and subtitle
 		\put(0.5\paperwidth,-9.1cm){\makebox(0,0)[b]{%
-			\parbox[b]{0.8\paperwidth}{\centering\color{white}\titlepagefont
+			\parbox[b]{0.8\paperwidth}{\centering\color{bandtext}\titlepagefont
 				{\fontsize{28}{34}\selectfont\myTitle\par}
 				\vspace{0.45cm}
-				{\Large\itshape\color{white!82!UCDBlue}\mySubtitle\par}}}}%
+				{\Large\itshape\color{bandsub}\mySubtitle\par}}}}%
 	}%
 	\centering\sffamily
 	% start the text 0.75cm below the band, whatever the page geometry

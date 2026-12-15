@@ -74,6 +74,10 @@
 % Title page design: navyband, classic, contemporary or original
 % (see FrontBackmatter/Titlepage.tex)
 \providecommand{\myTitlepageStyle}{navyband}
+% Chapter and section headings: modern, block or classic (see tex/ucd-style.tex)
+\providecommand{\myChapterStyle}{modern}
+% Output: screen (colour links) or print (black and white, for printing)
+\providecommand{\myOutput}{screen}
 \newcommand{\myVersion}{version 1.0\xspace}
 
 
@@ -433,3 +437,8 @@
 \usepackage{algorithm}
 \usepackage{algorithmicx}
 \usepackage{algpseudocode}
+
+% Chapter and section headings, and the print version
+\makeatletter
+\input{tex/ucd-style}
+\makeatother

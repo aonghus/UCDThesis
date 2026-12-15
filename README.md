@@ -121,6 +121,20 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 ![Title page designs: navyband, classic, contemporary, original](gfx/titlepage-styles.png)
 ---
 
+## Chapter headings
+
+`\myChapterStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) sets the look of chapter and section headings:
+
+| Style | Look |
+|---|---|
+| `modern` (default) | "Chapter 2" in small letterspaced capitals above a large title, sections in bold UCD navy |
+| `block` | the chapter number in white on a UCD navy square beside the title, sections as in `modern` |
+| `classic` | the original classicthesis look, with a large grey numeral in the margin |
+
+## Printing in black and white
+
+Set `\myOutput` to `print` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) to make a version for a black-and-white printer: every colour becomes grey, and links, citations and URLs are black. On the `navyband` title page the band is left white, with black type and a rule beneath it. Photographs and the UCD crest keep their colours. Leave it at `screen` for the PDF you submit online.
+
 ## FAQ 
 
 **Which LaTeX engine should I use?**
