@@ -57,6 +57,13 @@ sub tex_with_aux_subdirs {
 # 2 = also remove the regenerable .bbl file on clean-up.
 $bibtex_use = 2;
 
+# biblatex writes UCDThesis.run.xml (instructions for biber) and only checks
+# that it exists, but latexmk then counts it as an input of the LaTeX run and
+# reruns LaTeX whenever it changes: one extra pass on every clean build.
+# Ignoring the contents of .xml files when checking for changes stops this.
+# (The template has no other .xml inputs; remove this line if you add some.)
+$hash_calc_ignore_pattern{'xml'} = '.*';
+
 # Allow for a few passes while biber, back-references and the table of
 # contents settle (latexmk's default limit is 5).
 $max_repeat = 8;
