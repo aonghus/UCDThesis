@@ -41,8 +41,11 @@
 	\begin{minipage}[t]{0.48\textwidth}
 		\cplabel{Principal Supervisor}\mySupervisor\par
 		\ifdetail{\myCoSupervisor}{\medskip\cplabel{Co-supervisor}\myCoSupervisor\par}
-		\ifdetail{\myRSPA}{\medskip\cplabel{Research Studies Panel}\myRSPA\par
-			\ifdetail{\myRSPB}{\myRSPB\par}}
+		% the panel label appears once, above whichever members are given
+		\ifdefempty{\myRSPA}{\ifdefempty{\myRSPB}{}{\medskip\cplabel{Research Studies Panel}}}%
+			{\medskip\cplabel{Research Studies Panel}}%
+		\ifdetail{\myRSPA}{\myRSPA\par}%
+		\ifdetail{\myRSPB}{\myRSPB\par}
 	\end{minipage}\par
 	\vspace{1.2cm}
 	{\color{UCDBlue}\rule{\textwidth}{0.6pt}}\par\vspace{4pt}
