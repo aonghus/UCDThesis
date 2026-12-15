@@ -1,6 +1,6 @@
 # Build the thesis with latexmk (settings in .latexmkrc).
 #
-#   make               build UCDThesis.pdf with the default engine (lualatex)
+#   make               build UCDThesis.pdf with the default engine (pdflatex)
 #   make pdflatex      build with pdfLaTeX
 #   make lualatex      build with LuaLaTeX
 #   make xelatex       build with XeLaTeX
@@ -15,7 +15,7 @@
 # The finished PDF is then copied to UCDThesis.pdf next to the sources.
 
 PROJ    := UCDThesis
-ENGINE  ?= lualatex
+ENGINE  ?= pdflatex
 LATEXMK ?= latexmk
 
 ENGINES := pdflatex lualatex xelatex
@@ -28,7 +28,7 @@ $(error ENGINE must be one of: $(ENGINES))
 endif
 
 BUILD_DIR     = build/$(ENGINE)
-LATEXMK_OPTS  = $(flag_$(ENGINE)) -auxdir=$(BUILD_DIR) -outdir=$(BUILD_DIR)
+LATEXMK_OPTS  = $(flag_$(ENGINE)) -file-line-error -auxdir=$(BUILD_DIR) -outdir=$(BUILD_DIR)
 
 .PHONY: pdf all $(ENGINES) all-engines watch clean distclean
 

@@ -61,7 +61,7 @@ You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` an
 
 | Command | What it does |
 |---|---|
-| `make` | builds `UCDThesis.pdf` with the default engine, LuaLaTeX |
+| `make` | builds `UCDThesis.pdf` with the default engine, pdfLaTeX |
 | `make pdflatex`, `make lualatex`, `make xelatex` | builds with that engine |
 | `make all-engines` | builds with all three engines, one after another |
 | `make watch` | rebuilds automatically whenever you save a file |
@@ -71,6 +71,38 @@ You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` an
 Each engine builds in its own `build/<engine>/` folder, and the finished PDF is copied to `UCDThesis.pdf`. You can also run `latexmk` directly: the settings are in [`.latexmkrc`](.latexmkrc), and `latexmk -pdf`, `latexmk -pdflua` or `latexmk -pdfxe` selects the engine. Editors such as VS Code (LaTeX Workshop) and TeXShop can use latexmk in the same way.
 
 The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The body text is Libertinus Sans in every case.
+
+## Choosing an engine: pdfLaTeX, LuaLaTeX or XeLaTeX
+
+All three engines build this template without errors and give the same fonts, layout and page count, so the choice is mostly about speed and what you need for your own content. Timings below are for the template on a recent Mac laptop. Overleaf's servers may be slower.
+
+| | pdfLaTeX (default) | LuaLaTeX | XeLaTeX |
+|---|---|---|---|
+| One pass | ~2.9 s | ~6.1 s | ~5.4 s |
+| Typical edit (2 passes) | ~6 s | ~13 s | ~11 s |
+| Full build from scratch | ~13 s | ~27 s | ~24 s |
+| Fits Overleaf's free 10 s limit for normal edits | Yes | No | No |
+| Fonts | Type 1 fonts packaged for LaTeX | Any OpenType/TrueType font via `fontspec` | Any OpenType/TrueType font via `fontspec` |
+| Unicode input | UTF-8, but only for scripts with LaTeX font support | Full Unicode | Full Unicode |
+| Make | `make` or `make pdflatex` | `make lualatex` | `make xelatex` |
+
+**pdfLaTeX** is the fastest and the most widely used engine, and it's Overleaf's default. Every package works with it. Its limits are fonts and scripts: you can only use fonts that have LaTeX support files, and non-Latin scripts (Chinese, Arabic, ...) need extra work.
+
+**LuaLaTeX** is the modern choice for OpenType fonts, including your system fonts, and it handles full Unicode and complex scripts. It also has Lua scripting and is the engine LaTeX development is focusing on. The cost is speed: font loading makes it about twice as slow as pdfLaTeX, and the very first run on a new machine builds a font cache, which takes longer still.
+
+**XeLaTeX** also uses OpenType/system fonts and full Unicode, and it is a little faster than LuaLaTeX. It sees less active development, and a few packages (for example microtype's font expansion) only partly support it.
+
+**In short:** use pdfLaTeX unless you need a font or script that it cannot handle. Then pick LuaLaTeX, and on Overleaf consider a premium plan or `\includeonly` to stay within the compile time limit.
+
+## Compiling quickly (and on Overleaf)
+
+Overleaf's free plan stops any compile that takes longer than 10 seconds, so speed matters there (see the timings above). An edit usually needs two passes, and a first build from scratch needs four passes plus biber.
+
+- **Use pdfLaTeX on Overleaf** (*Menu → Compiler → pdfLaTeX*, which is Overleaf's default). With LuaLaTeX a normal edit can already take over 10 seconds.
+- **Compile only what you are working on** with `\includeonly{Chapters/MainTopicA}` in `UCDThesis.tex`. The other chapters keep their page numbers and references from the last full build. Remove it for the final PDF.
+- On Overleaf, *Stop on first error* and *Skip images (draft mode)* in the menu next to *Recompile* also help when a compile is slow.
+- Don't clear Overleaf's cache unless you need to: the cached auxiliary files are what make later compiles fast.
+- Large images slow every pass. Prefer PDF for plots and diagrams, and resize photos before adding them.
 
 ## Example Title Page
 
@@ -82,7 +114,7 @@ The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `f
 ## FAQ 
 
 **Which LaTeX engine should I use?**
-> The template builds without errors with pdfLaTeX, LuaLaTeX and XeLaTeX, and all three produce the same fonts and layout. LuaLaTeX is the default. On Overleaf, pick the engine under *Menu → Compiler*.
+> The template builds without errors with pdfLaTeX, LuaLaTeX and XeLaTeX, and all three produce the same fonts and layout. pdfLaTeX is the default because it is about twice as fast. Use LuaLaTeX or XeLaTeX if you need OpenType/system fonts or a lot of non-Latin script.
 
 **Compilation fails with: `Latexmk: Couldn't find aux file 'out/FrontBackmatter/Titlepage.aux'`**
 > This came from older versions of the build files. Run `make distclean` and then `make`.

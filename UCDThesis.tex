@@ -28,7 +28,6 @@
 % PLEASE SEE ALSO THE AUTHORS' NOTE REGARDING THIS LICENSE
 % IN THE DOCUMENTATION (ClassicThesis.pdf --> Chapter 1 / Chapter01.tex)
 % **************************************************************************************************************
-\RequirePackage[log]{snapshot}
 
 \RequirePackage{silence} % :-\
     % Known, harmless warnings caused by classicthesis using titlesec/tocloft
@@ -68,6 +67,13 @@
 % Hyphenation
 %*******************************************************
 %\hyphenation{put special hyphenation here}
+
+% ********************************************************************
+% Faster compiles while writing: build only the chapters you are working on.
+% Every other chapter is skipped, but its page numbers, cross-references and
+% citations are kept from the last full build. Comment out for the final PDF.
+%*******************************************************
+%\includeonly{Chapters/MainTopicA}
 
 % ********************************************************************
 % GO!GO!GO! MOVE IT!

@@ -27,3 +27,6 @@
 ## Build directories used by latexmk / make
 build/
 out/
+
+## The PDF is a build product
+UCDThesis.pdf
