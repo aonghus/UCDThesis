@@ -16,13 +16,12 @@
 	\vfill
 	% 1. Title and subtitle
 	{\fontsize{27}{33}\selectfont\color{UCDDarkBlue}\myTitle\par}
-	\vspace{0.7cm}
-	{\Large\itshape\mySubtitle\par}
+	\ifdetail{\mySubtitle}{\vspace{0.7cm}{\Large\itshape\mySubtitle\par}}
 	\vspace{0.9cm}
 	\rule{2.5cm}{0.4pt}\par
 	\vspace{0.9cm}
 	% 2. Author and 3. student number
-	{\LARGE\myName\par}
+	{\LARGE\myName\ifdetail{\myQualifications}{, \myQualifications}\par}
 	\vspace{0.25cm}
 	{\normalsize Student number \myStudentNumber\par}
 	\vfill
@@ -40,10 +39,13 @@
 	\begin{tabular}{r@{\hspace{1.2em}}l}
 		\itshape Head of School      & \myHOS          \\
 		\itshape Principal Supervisor & \mySupervisor   \\
-		\itshape Co-supervisor       & \myCoSupervisor \\
+		\ifdetail{\myCoSupervisor}{\itshape Co-supervisor & \myCoSupervisor \\}
+		\ifdetail{\myRSPA}{\itshape Research Studies Panel & \myRSPA \\}
+		\ifdetail{\myRSPB}{\ifdefempty{\myRSPA}{\itshape Research Studies Panel}{} & \myRSPB \\}
 	\end{tabular}\par}
 	\vfill
 	% 8. Month and year of submission
 	{\large\spacedallcaps{\myTime}\par}
+	\ifdetail{\myResubmitted}{\vspace{0.2cm}{\normalsize\itshape Resubmitted \myResubmitted\par}}
 	\vspace*{-0.6cm}
 \end{titlepage}

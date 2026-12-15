@@ -19,13 +19,12 @@
 	\noindent\hspace*{-0.55cm}{\color{UCDBlue}\vrule width 0.1cm}\hspace{0.45cm}%
 	\begin{minipage}[t]{0.95\textwidth}\raggedright
 		{\fontsize{28}{34}\selectfont\bfseries\hyphenpenalty=10000\color{UCDDarkBlue}\myTitle\par}
-		\vspace{0.5cm}
-		{\Large\color{darkgray}\mySubtitle\par}
+		\ifdetail{\mySubtitle}{\vspace{0.5cm}{\Large\color{darkgray}\mySubtitle\par}}
 		\vspace{2pt}
 	\end{minipage}\par
 	\vspace{1.6cm}
 	% 2. Author and 3. student number
-	{\LARGE\myName\par}
+	{\LARGE\myName\ifdetail{\myQualifications}{, \myQualifications}\par}
 	\vspace{0.15cm}
 	{\normalsize\color{darkgray}Student number \myStudentNumber\par}
 	\vfill
@@ -40,12 +39,14 @@
 		\cplabel{Head of School}\myHOS\par
 	\end{minipage}%
 	\begin{minipage}[t]{0.48\textwidth}
-		\cplabel{Principal Supervisor}\mySupervisor\par\medskip
-		\cplabel{Co-supervisor}\myCoSupervisor\par
+		\cplabel{Principal Supervisor}\mySupervisor\par
+		\ifdetail{\myCoSupervisor}{\medskip\cplabel{Co-supervisor}\myCoSupervisor\par}
+		\ifdetail{\myRSPA}{\medskip\cplabel{Research Studies Panel}\myRSPA\par
+			\ifdetail{\myRSPB}{\myRSPB\par}}
 	\end{minipage}\par
 	\vspace{1.2cm}
 	{\color{UCDBlue}\rule{\textwidth}{0.6pt}}\par\vspace{4pt}
 	% 8. Month and year of submission
-	{\normalsize\myTime\par}
+	{\normalsize\myTime\ifdetail{\myResubmitted}{\quad{\color{Gray}Resubmitted \myResubmitted}}\par}
 	\vspace*{-0.6cm}
 \end{titlepage}

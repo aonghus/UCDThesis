@@ -7,6 +7,10 @@
 %   original      the earlier design of this template
 % Each design lists the items in the order UCD's guidelines require.
 %*******************************************************
+% Fields that may be empty (see the personal data): the matching line is left out.
+\providecommand{\ifdetail}[2]{\ifdefempty{#1}{}{#2}}
+\providecommand{\myQualifications}{}
+\providecommand{\myResubmitted}{}
 % The new designs use a wider, centred text block than the body pages.
 \ifdefstring{\myTitlepageStyle}{original}{%
 	\input{FrontBackmatter/Titlepage-original}%

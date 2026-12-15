@@ -24,8 +24,8 @@
 		\put(0.5\paperwidth,-9.1cm){\makebox(0,0)[b]{%
 			\parbox[b]{0.8\paperwidth}{\centering\color{bandtext}\titlepagefont
 				{\fontsize{28}{34}\selectfont\myTitle\par}
-				\vspace{0.45cm}
-				{\Large\itshape\color{bandsub}\mySubtitle\par}}}}%
+				\ifdetail{\mySubtitle}{\vspace{0.45cm}
+				{\Large\itshape\color{bandsub}\mySubtitle\par}}}}}%
 	}%
 	\centering\sffamily
 	% start the text 0.75cm below the band, whatever the page geometry
@@ -33,7 +33,7 @@
 	\includegraphics[width=2.0cm]{gfx/UCD_Logo.pdf}\par
 	\vspace{0.8cm}
 	% 2. Author and 3. student number
-	{\titlepagefont\LARGE\myName\par}
+	{\titlepagefont\LARGE\myName\ifdetail{\myQualifications}{, \myQualifications}\par}
 	\vspace{0.15cm}
 	{\normalsize Student number \myStudentNumber\par}
 	\vfill
@@ -49,10 +49,13 @@
 	\begin{tabular}{r@{\hspace{1em}}l}
 		{\color{Gray}Head of School}       & \myHOS          \\
 		{\color{Gray}Principal Supervisor} & \mySupervisor   \\
-		{\color{Gray}Co-supervisor}        & \myCoSupervisor \\
+		\ifdetail{\myCoSupervisor}{{\color{Gray}Co-supervisor} & \myCoSupervisor \\}
+		\ifdetail{\myRSPA}{{\color{Gray}Research Studies Panel} & \myRSPA \\}
+		\ifdetail{\myRSPB}{\ifdefempty{\myRSPA}{{\color{Gray}Research Studies Panel}}{} & \myRSPB \\}
 	\end{tabular}\par}
 	\vspace{1.0cm}
 	% 8. Month and year of submission
 	{\color{UCDDarkBlue}\spacedallcaps{\myTime}\par}
+	\ifdetail{\myResubmitted}{\vspace{0.15cm}{\normalsize\color{Gray}Resubmitted \myResubmitted\par}}
 	\vspace*{-0.6cm}
 \end{titlepage}
