@@ -10,7 +10,26 @@
 \let\cleardoublepage\relax
 
 \chapter*{Abstract}
-\blindtext[2]
+% The UCD guidelines ask for an abstract of about 300 words. Replace this example with your own.
+Modern machine learning models, and deep neural networks in particular, are routinely trained with
+far more parameters than training examples. Classical learning theory predicts that such models
+should overfit, yet in practice they generalise well, and their test error can even fall as they
+grow beyond the point where they fit the training data exactly. This thesis develops a theoretical
+framework that explains this behaviour.
+
+First, we give a unified analysis of generalisation for models that interpolate their training data.
+For linear and random-features models, we derive the test error as a function of the number of
+parameters, the number of examples and the level of noise. The analysis recovers the double descent
+curve and identifies the conditions under which overfitting is benign. Second, we characterise the
+implicit bias of gradient descent and its stochastic variants for a broad class of overparameterised
+models, and show how the optimiser, step size and initialisation decide which interpolating
+solution is found. Third, we bound how far a finite-width neural network departs from
+its neural tangent kernel approximation during training, and identify the regime in which the
+network learns features that a fixed kernel cannot.
+
+Experiments on synthetic data and image classification benchmarks confirm the predictions of the
+theory and show where they break down. Together, the results suggest that generalisation is a joint
+property of the model, the data and the training algorithm.
 \vfill
 \endgroup
 

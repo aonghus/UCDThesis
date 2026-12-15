@@ -1,99 +1,205 @@
 % ****************************************************************************************************
 % Chapters/UsingTheTemplate.tex
 %
-% A worked example of the things most theses need: figures, tables, equations, citations,
-% cross-references, acronyms, footnotes, code and algorithms. Read it side by side with the PDF,
-% copy what you need into your own chapters, then remove its \include line from UCDThesis.tex.
+% A guide to the template: what each file is for, the settings, how to write the usual parts of a
+% thesis, and how to build the PDF. Read it side by side with the PDF.
+% When you no longer need it, remove its \include line from UCDThesis.tex.
 % ****************************************************************************************************
 
-% Every chapter starts with \chapter{Title} and a \label, so you can refer to it elsewhere with
-% \autoref{ch:using}. Labels never appear in the PDF; by convention they start with ch:, sec:,
-% fig:, tab:, eq: so you can tell them apart.
+% \cs{name} prints a LaTeX command such as \chapter in typewriter type. It is only used in this
+% chapter, to write about LaTeX commands; you won't need it in your own thesis.
+% File names are written with \path{...}, which can break a long name across lines.
+\providecommand{\cs}[1]{\texttt{\textbackslash #1}}
+
 \chapter{Using this Template}\label{ch:using}
 
-This chapter shows how to write the parts of a thesis that LaTeX handles for you. Open
-\texttt{Chapters/UsingTheTemplate.tex} next to the PDF to see how each part is written.
+This chapter explains how to write a thesis with the \ac{UCD} thesis template. It is part of the
+sample thesis so that you can see the result and the source side by side: open this chapter's
+file in the \path{Chapters/} folder next to the \ac{PDF}. You don't need to know much LaTeX to use
+the template. For most of your thesis you will write plain text in the chapter files, and the
+template takes care of the layout that the \ac{UCD} guidelines ask for.
 
 % ----------------------------------------------------------------------------------------------------
-\section{Sections and cross-references}\label{sec:using-refs}
+\section{Getting started}\label{sec:using-start}
 % ----------------------------------------------------------------------------------------------------
-% Chapters are divided into \section, \subsection and \subsubsection. Sections and subsections
-% are listed in the table of contents.
 
-Chapters are divided into sections and subsections. Refer to any numbered thing by its label:
-\autoref{ch:introduction} is the introduction, \autoref{sec:using-figures} is about figures and
-\autoref{tab:using-example} is a table. \verb|\autoref| writes the word (Chapter, Section,
-Figure\ldots) and the number, and makes a link. The numbers update by themselves when you
-reorder chapters.
-
-% ----------------------------------------------------------------------------------------------------
-\section{Citations}\label{sec:using-citations}
-% ----------------------------------------------------------------------------------------------------
-% Each reference is an entry in FrontBackmatter/Bibliography.bib, such as
-%   @Book{knuth:1974, author = {Donald E. Knuth}, title = {...}, year = {1974}, ...}
-% and you cite it by its key, knuth:1974. Only cited entries appear in the bibliography.
-% The citation style (APA by default) is set in tex/classicthesis-config.tex.
-
-Each reference in \texttt{Bibliography.bib} has a key, and you cite it by that key. Use
-\verb|\autocite| for a citation in brackets \autocite{knuth:1974}, and \verb|\textcite| when the authors are part of the
-sentence: \textcite{cormen:2001} describe many algorithms. To cite several references at
-once, separate their keys with commas \autocite{bentley:1999,bringhurst:2002}.
+\begin{enumerate}
+	\item Fill in \path{thesis-details.tex}: your name, the thesis title, the degree, your
+	School, your supervisors and the month you will submit. Build the \ac{PDF}, and the title page
+	shows your details (\autoref{sec:using-details}).
+	\item Choose the look of the thesis with the settings at the top of \path{UCDThesis.tex}
+	(\autoref{sec:using-settings}). The defaults are a good start.
+	\item Write your chapters in the \path{Chapters/} folder, and put your references in
+	\path{FrontBackmatter/Bibliography.bib} (\autoref{sec:using-writing}).
+	\item Build the \ac{PDF} on Overleaf or on your own computer (\autoref{sec:using-building}).
+\end{enumerate}
 
 % ----------------------------------------------------------------------------------------------------
-\section{Acronyms}\label{sec:using-acronyms}
+\section{The files}\label{sec:using-files}
 % ----------------------------------------------------------------------------------------------------
-% Acronyms are defined in the list in FrontBackmatter/Contents.tex, e.g.
-%   \acro{CF}{collaborative filtering}
-% \ac{CF} writes the full form the first time and the short form after that.
+% [htbp] asks LaTeX to put the table here (h) if it fits, and only otherwise at the top (t) or
+% bottom (b) of a page, or on a page of floats (p). Putting the table right after the paragraph
+% that mentions it keeps the two close.
 
-The first time you use an acronym, \verb|\ac| writes it out in full: \ac{DRY}. After that it writes
-only the short form: \ac{DRY}. Only acronyms you use appear in the list of acronyms.
+The thesis is split into small files, so you rarely need to look at more than one at a time.
+\autoref{tab:using-files} lists them. Most students only edit the first three.
 
-% ----------------------------------------------------------------------------------------------------
-\section{Equations}\label{sec:using-equations}
-% ----------------------------------------------------------------------------------------------------
-% Inline maths goes between $ signs. A numbered equation goes in an equation environment, with a
-% label so you can refer to it.
-
-Inline maths goes between dollar signs, as in $E = mc^2$. A displayed equation gets a number, and
-you refer to it as \autoref{eq:using-adjacency}:
-\begin{equation}
-	\mathbf{A} =
-	\begin{bmatrix}
-		\mathbf{0}   & \mathbf{R} \\
-		\mathbf{R}^T & \mathbf{0}
-	\end{bmatrix}
-	\label{eq:using-adjacency}
-\end{equation}
-Use \verb|equation*| for a display without a number, and \verb|align| for several lines lined up
-at the \verb|&| sign:
-\begin{align}
-	f(x) & = (x+1)^2       \\
-	     & = x^2 + 2x + 1.
-\end{align}
-
-% ----------------------------------------------------------------------------------------------------
-\section{Figures}\label{sec:using-figures}
-% ----------------------------------------------------------------------------------------------------
-% Put image files (PDF, PNG or JPG) in the gfx folder and include them with \includegraphics.
-% The file extension can be left out. PDF is best for plots and diagrams, because it stays sharp.
-% [tbp] lets LaTeX place the figure at the top, bottom or on a page of floats, wherever it fits:
-% figures "float", so they won't always appear exactly where they are in the text.
-% The caption in [square brackets] is the short version for the list of figures.
-
-\autoref{fig:using-single} is a single image, and \autoref{fig:using-grid} is a grid of four, of
-which \autoref{fig:using-grid-b} is the second.
-
-\begin{figure}[tbp]
+\begin{table}[htbp]
 	\centering
-	\includegraphics[width=0.6\linewidth]{gfx/example_1}
-	\caption[A single figure]{A single figure. The caption goes below the image, and the label
-		goes after the caption.}
-	\label{fig:using-single}
+	\caption[The files of the template]{The files of the template, and what each one is for.}
+	\label{tab:using-files}
+	\begin{tabularx}{\linewidth}{lX}
+		\toprule
+		File or folder              & What it holds                                                       \\
+		\midrule
+		\path{thesis-details.tex}   & your name, the title, degree, School, supervisors and dates         \\
+		\path{Chapters/}            & one file for each chapter and appendix                              \\
+		\path{FrontBackmatter/}     & the abstract, declaration, acknowledgements and other front pages,
+		and the bibliography                                                                              \\
+		\path{UCDThesis.tex}        & the order of the chapters, and the settings of
+		\autoref{sec:using-settings}                                                                      \\
+		\path{gfx/}                 & images                                                              \\
+		\path{code/}                & code shown in the thesis, such as \autoref{lst:using-python}       \\
+		\path{tex/}                 & fonts, layout and packages; you shouldn't need to change these      \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\path{UCDThesis.tex} is the main file: it is the one you build, and it reads in all the others.
+Read it from top to bottom and you will find the settings, then the front matter, the chapters, the
+appendices and the bibliography, in the order in which they appear in the \ac{PDF}. Each part is
+pulled in by an \cs{include} line, so you can leave a part out by putting a \% at the start of its
+line.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Your details and the title page}\label{sec:using-details}
+% ----------------------------------------------------------------------------------------------------
+% A short piece of code typed into the chapter goes in an lstlisting environment. float=htbp lets
+% it float like a figure, so it is never split across two pages. Listings are numbered, and the
+% caption and label go in the square brackets.
+
+Everything on the title page comes from \path{thesis-details.tex}. Each field is one line, as in
+\autoref{lst:using-details}: change the text between the last pair of braces, and leave the rest
+alone.
+
+\begin{lstlisting}[float=htbp,caption={A few of the fields in \texttt{thesis-details.tex}.},label=lst:using-details]
+\newcommand{\myName}{Eolas MacDalta}
+\newcommand{\myDegree}{Doctor of Philosophy}
+\newcommand{\mySupervisor}{Prof. A. N. Supervisor}
+\newcommand{\myCoSupervisor}{}  % optional
+\newcommand{\myTime}{January 2024}
+\end{lstlisting}
+
+A field marked optional, such as a co-supervisor or a resubmission date, can be left empty, as
+\cs{myCoSupervisor} is in \autoref{lst:using-details}; its line is then left off the title page.
+The sentence ``This thesis is submitted to University College Dublin in fulfilment of the
+requirements for the degree of\ldots'' is built from \cs{myDegree}, and the declaration is dated
+with \cs{myTime}, the month of submission.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Settings}\label{sec:using-settings}
+% ----------------------------------------------------------------------------------------------------
+
+A few settings near the top of \path{UCDThesis.tex} change how the whole thesis looks.
+\autoref{lst:using-settings} shows them with their default values.
+
+\begin{lstlisting}[float=htbp,caption={The settings at the top of \texttt{UCDThesis.tex}.},label=lst:using-settings]
+\newcommand{\mySides}{twoside}
+\thesisdraftfalse
+\newcommand{\myTitlepageStyle}{navyband}
+\newcommand{\myChapterStyle}{modern}
+\newcommand{\myOutput}{screen}
+\end{lstlisting}
+
+% A description list: each \item[label] starts with its label in bold.
+\begin{description}
+	\item[One or two sides.] With \texttt{twoside}, chapters start on a right-hand page and the wider
+	margin alternates sides, ready for double-sided printing. With \texttt{oneside}, every page has
+	the binding margin on the left and chapters start on the next page: choose it if your thesis will
+	be printed single-sided or only read on screen.
+	\item[Draft or final.] In a draft, the lines are numbered in the margin, so your supervisor
+	can point to a line in their comments. Turn this on with \cs{thesisdrafttrue}, and off again
+	with \cs{thesisdraftfalse} for the version you submit.
+	\item[Title page.] There are four designs, shown in \autoref{fig:using-titlepages}. Each one
+	lists the items in the order the \ac{UCD} guidelines require.
+	\item[Chapter headings.] \texttt{modern} puts ``Chapter 2'' in small capitals above a large
+	title, as in this chapter. \texttt{block} sets the chapter number in a navy square, and
+	\texttt{classic} is the original \texttt{classicthesis} look.
+	\item[Screen or print.] \texttt{print} makes a black-and-white version for printing: every
+	colour becomes grey, and links are black. Keep \texttt{screen} for the \ac{PDF} you submit
+	online.
+\end{description}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=\linewidth]{gfx/titlepage-styles}
+	\caption[The four title page designs]{The four title page designs, from left to right:
+		\texttt{navyband}, \texttt{classic}, \texttt{contemporary} and \texttt{original}.}
+	\label{fig:using-titlepages}
 \end{figure}
 
-% \subfloat[caption]{image} makes sub-figures (a), (b), ... each with its own caption.
-\begin{figure}[tbp]
+The fonts, margins and citation style are set in a configuration file in the \path{tex/}
+folder. The body is
+set in Libertinus Sans at 12\,pt, which meets the \ac{UCD} recommendation of a sans-serif font of
+at least 11\,pt. Change these only if you are comfortable with LaTeX, and check the result
+against the guidelines.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Writing your thesis}\label{sec:using-writing}
+% ----------------------------------------------------------------------------------------------------
+
+\paragraph{Chapters.} To add a chapter, copy a file in \path{Chapters/} to a new name, change
+its \cs{chapter} title and \cs{label}, and add an \cs{include} line for it in
+\path{UCDThesis.tex}, where it should appear. Appendices work the same way, but their \cs{include}
+lines go after \cs{appendix}, and they are numbered A, B, C.
+
+\paragraph{Commands.} Most of a thesis is plain text. \autoref{tab:using-commands} lists the
+commands you will use most, with an example of each in \autoref{ch:introduction}. Open
+\path{Chapters/Introduction.tex} to see them in context: every one is explained in a comment.
+
+\begin{table}[htbp]
+	\centering
+	\caption[Commonly used commands]{Commonly used commands, and where to find an example.}
+	\label{tab:using-commands}
+	\begin{tabularx}{\linewidth}{Xll}
+		\toprule
+		To get                            & Write                           & Example                          \\
+		\midrule
+		a citation in brackets            & \cs{autocite\{key\}}            & \autoref{sec:intro-motivation}   \\
+		a citation in the sentence        & \cs{textcite\{key\}}            & \autoref{sec:intro-motivation}   \\
+		an acronym, spelled out once      & \cs{ac\{ML\}}                   & \autoref{ch:introduction}        \\
+		a link to a chapter, figure\ldots & \cs{autoref\{label\}}           & \autoref{sec:intro-structure}    \\
+		a numbered equation               & \texttt{equation}               & \autoref{eq:intro-risk}          \\
+		equations lined up                & \texttt{align}                  & \autoref{eq:intro-minnorm}       \\
+		a figure                          & \texttt{figure}                 & \autoref{fig:intro-double-descent} \\
+		a table                           & \texttt{table}, \texttt{tabularx} & \autoref{tab:intro-notation}   \\
+		a bulleted or numbered list       & \texttt{itemize}, \texttt{enumerate} & \autoref{sec:intro-questions} \\
+		a footnote                        & \cs{footnote\{text\}}           & \autoref{sec:intro-notation}     \\
+		an algorithm                      & \texttt{algorithm}              & \autoref{alg:intro-gd}           \\
+		code from a file                  & \cs{lstinputlisting}            & \autoref{lst:using-python}       \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\paragraph{References.} Each reference is an entry in the file
+\path{FrontBackmatter/Bibliography.bib}, with a key such as \texttt{belkin:2019}. You cite it by that key, and only the references you cite
+appear in the bibliography. Reference managers such as Zotero, Mendeley and JabRef can export a
+\texttt{.bib} file for you. Your own papers go in \path{FrontBackmatter/MyPublications.bib}, and
+are listed on the Publications page.
+
+\paragraph{Acronyms.} Define each acronym once, in the list in \path{Contents.tex}, in the
+\path{FrontBackmatter/} folder. The first time you use one, \cs{ac} writes it in full, as in
+``\ac{RSP}''. After that it writes only the short form: \ac{RSP}. Only the acronyms you use appear
+in the list of acronyms.
+
+% \subfloat[caption]{image} makes sub-figures (a), (b), ..., each with its own caption.
+% Put a \label inside a sub-figure's caption to refer to it on its own.
+\paragraph{Figures.} Put your images in \path{gfx/}. Plots and diagrams are best saved as \ac{PDF}
+from the program that made them, because they stay sharp at any size; photographs can be JPG or PNG.
+A figure can hold several sub-figures, each with its own caption, as in \autoref{fig:using-grid},
+and you can refer to one of them on its own: \autoref{fig:using-grid-b}.
+
+\begin{figure}[htbp]
 	\centering
 	\subfloat[First image.]{\includegraphics[width=.45\linewidth]{gfx/example_1}}
 	\quad
@@ -102,68 +208,38 @@ which \autoref{fig:using-grid-b} is the second.
 	\subfloat[Third image.]{\includegraphics[width=.45\linewidth]{gfx/example_3}}
 	\quad
 	\subfloat[Fourth image.]{\includegraphics[width=.45\linewidth]{gfx/example_4}}
-	\caption[A grid of sub-figures]{A grid of sub-figures, each with its own caption.}
+	\caption[A grid of sub-figures]{A grid of four photographs, each a sub-figure with its own
+		caption.}
 	\label{fig:using-grid}
 \end{figure}
 
-% ----------------------------------------------------------------------------------------------------
-\section{Tables}\label{sec:using-tables}
-% ----------------------------------------------------------------------------------------------------
-% Columns are separated by & and rows end with \\. tabularx's X column stretches to fill the
-% width; l, c and r columns are left-aligned, centred and right-aligned.
-% \toprule, \midrule and \bottomrule draw the horizontal lines. Avoid vertical lines.
-% Table captions go above the table.
+% \lstinputlisting reads the code from a file, so the thesis always shows the code you ran.
+% The python style is defined in tex/classicthesis-config.tex.
+\paragraph{Code.} Short pieces of code can be typed into the chapter, as in
+\autoref{lst:using-details}. Longer programs are better kept in their own file, in \path{code/},
+and read in with \cs{lstinputlisting}, so the thesis always shows the code you actually ran.
+\autoref{lst:using-python} is the experiment behind \autoref{fig:intro-double-descent}.
 
-\autoref{tab:using-example} shows a table with a column that stretches to the text width.
-
-\begin{table}[tbp]
-	\centering
-	\caption[An example table]{An example table. Captions of tables go above them.}
-	\label{tab:using-example}
-	\begin{tabularx}{\textwidth}{Xrr}
-		\toprule
-		Method            & Accuracy & Time (s) \\
-		\midrule
-		Baseline          & 0.71     & 12       \\
-		Our method        & 0.84     & 15       \\
-		Our method, tuned & 0.86     & 41       \\
-		\bottomrule
-	\end{tabularx}
-\end{table}
+\lstinputlisting[float=tbp, language=Python, style=python,
+	caption={[The experiment behind the double descent figure]The experiment behind \autoref{fig:intro-double-descent}, read from
+			\texttt{code/double\_descent.py}.},
+	label=lst:using-python]{code/double_descent.py}
 
 % ----------------------------------------------------------------------------------------------------
-\section{Lists and footnotes}\label{sec:using-lists}
+\section{Building the thesis}\label{sec:using-building}
 % ----------------------------------------------------------------------------------------------------
 
-Bulleted lists use \verb|itemize| and numbered lists use \verb|enumerate|:
-\begin{itemize}
-	\item a first point;
-	\item a second point.\footnote{Footnotes are numbered automatically.}
-\end{itemize}
+The template builds with each of the three LaTeX engines, and they give the same fonts, layout
+and page count. \textbf{pdfLaTeX} is the default, and about twice as fast as the other two. Use it
+on Overleaf, whose free plan stops a compile after ten seconds.\footnote{On Overleaf, choose the
+engine under \emph{Menu}, \emph{Compiler}.} \textbf{LuaLaTeX} and \textbf{XeLaTeX} can use any
+OpenType or system font, and handle non-Latin scripts more easily.
 
-% ----------------------------------------------------------------------------------------------------
-\section{Code and algorithms}\label{sec:using-code}
-% ----------------------------------------------------------------------------------------------------
-% \lstinputlisting includes a source file as it is; the python style is defined in
-% tex/classicthesis-config.tex. For a short snippet, write it in a lstlisting environment instead.
+On your own computer, run \texttt{make} in the top folder to build \path{UCDThesis.pdf}.
+\texttt{make lualatex} or \texttt{make xelatex} builds with another engine, \texttt{make watch}
+rebuilds whenever you save a file, and \texttt{make clean} removes the files LaTeX makes along the
+way. While you write, an \cs{includeonly} line in \path{UCDThesis.tex} builds only the chapter you
+are working on, and keeps the page numbers and references of the others from the last full build.
 
-\autoref{lst:using-python} includes a Python file, and \autoref{alg:using-mergesort} is an
-algorithm written in pseudocode.
-
-\lstinputlisting[language=Python, style=python, caption={A Python function, read from a file.},
-	label=lst:using-python]{source.py}
-
-\begin{algorithm}[tbp]
-	\caption{Merge sort}\label{alg:using-mergesort}
-	\begin{algorithmic}[1]
-		\Function{MergeSort}{$A, i, j$}
-		\If{$j - i \leq 1$} \Comment{length $0$ or $1$, so already sorted}
-		\State \Return
-		\EndIf
-		\State $mid \gets \lfloor (i + j)/2 \rfloor$
-		\State \Call{MergeSort}{$A, i, mid$} \Comment{sort the left half}
-		\State \Call{MergeSort}{$A, mid, j$} \Comment{sort the right half}
-		\State \Call{Merge}{$A, i, mid, j$}
-		\EndFunction
-	\end{algorithmic}
-\end{algorithm}
+Before you submit, go through the checklist in the template's \path{README.md}: it covers the draft
+setting, the details on the title page, and the example text to remove.
