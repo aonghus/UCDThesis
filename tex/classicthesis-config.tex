@@ -384,30 +384,90 @@
 \renewcommand\linenumberfont{\normalfont\fontsize{6}{0}\selectfont\color{Gray}}
 
 
-% Fonts. The body text is Libertinus Sans (UCD recommends a sans serif font), with Libertinus
-% math and Fira Mono for code. The title page also uses Cabin (university name), EB Garamond
-% and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
+% Fonts. UCD recommends a sans serif font. \myFont (set near the top of UCDThesis.tex) chooses
+% the body text and the maths, which are matched to each other in every option:
+%   libertinus  Libertinus Sans; maths letters and operators in Libertinus Sans, symbols from
+%               Libertinus Math
+%   fira        Fira Sans with Fira Math (pdfLaTeX has no Fira Math: it uses the sans serif
+%               maths of newtxsf, with letters and digits in Fira Sans)
+%   kp          Kp-Fonts Sans with the Kp-Fonts sans serif maths
+%   euler       Libertinus Sans with Hermann Zapf's upright Euler maths
+% Code is in Fira Mono with every option. The title page also uses Cabin (university name),
+% EB Garamond and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
 %
 % The title page uses three font switches, defined here for every engine:
 %   \universityfont, \titlepagefont, \thesistitlefont
 % and matching text commands \textuniversityfont{...} etc.
+\providecommand{\myFont}{libertinus}
+\newcommand{\ucdFontIs}[1]{\ifdefstring{\myFont}{#1}}
 \usepackage{amsthm}
 \ifPDFTeX
 	% pdfLaTeX: Type 1 fonts
-	\usepackage{libertinus}       % Libertinus Serif/Sans text
-	\usepackage{libertinust1math} % matching maths
+	\ucdFontIs{fira}{%
+		\usepackage[lining]{FiraSans}
+		\usepackage{newtxsf}            % sans serif maths symbols and Greek
+		% maths letters, digits and operator names in Fira Sans
+		\usepackage[italic,defaultmathsizes,noparenthesis,nohbar,
+			symbolmisc=false,symbolre=false]{mathastext}
+		\MTfamily{FiraSans-TLF}\Mathastext
+	}{%
+	\ucdFontIs{kp}{%
+		\usepackage[sfmath]{kpfonts}    % Kp-Fonts, with the sans serif maths
+	}{%
+	\ucdFontIs{euler}{%
+		\usepackage{libertinus}
+		\usepackage{eulervm}            % Euler maths
+		\usepackage{amssymb}            % \mathbb and the AMS symbols
+	}{%
+		% libertinus (the default)
+		\usepackage{libertinus}         % Libertinus Serif/Sans text
+		\usepackage[sansmath]{libertinust1math} % maths letters and operators in Libertinus Sans
+	}}}
 	\usepackage[scale=0.85]{FiraMono}
 	\newcommand{\universityfont}{\fontfamily{Cabin-TLF}\selectfont}
 	\newcommand{\titlepagefont}{\fontfamily{EBGaramond-TLF}\selectfont}
 	\newcommand{\thesistitlefont}{\fontfamily{lmss}\selectfont}
 \else
-	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis),
+	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis) and unicode-math,
 	% referenced by file name so they are found on any TeX Live installation
-	\usepackage{libertinus}       % Libertinus Serif/Sans text, Libertinus Math via unicode-math
-	% upright letters and operator names in maths (\mathrm, \mathbf, \log, ...) in
-	% Libertinus Sans, as libertinust1math does with pdfLaTeX
-	\setmathrm{LibertinusSans}[Extension=.otf,
-		UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	\ucdFontIs{fira}{%
+		\setsansfont{FiraSans}[Extension=.otf, Numbers=Lining,
+			UprightFont=*-Regular, BoldFont=*-SemiBold,
+			ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{FiraMath-Regular.otf}
+		% a few symbols Fira Math lacks (such as the transpose sign and the dots in matrices)
+		% come from the sans serif TeX Gyre DejaVu Math
+		\setmathfont{texgyredejavu-math.otf}[Scale=MatchUppercase,
+			range={"22A2-"22A7,"22C0-"22C3,"22EE-"22F1,"25B7,"25C1}]
+		\setmathfont{FiraMath-Regular.otf}[range={}]
+		\setmathrm{FiraSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic]
+	}{%
+	\ucdFontIs{kp}{%
+		\setsansfont{KpSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{KpMathSans-Regular.otf}[BoldFont=KpMathSans-Bold.otf]
+		\setmathrm{KpSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	}{%
+	\ucdFontIs{euler}{%
+		\usepackage{libertinus}         % Libertinus Sans text
+		\setmathfont{Euler-Math.otf}    % Euler maths
+		\setmathrm{LibertinusSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	}{%
+		% libertinus (the default): Libertinus Serif/Sans text, Libertinus Math via unicode-math
+		\usepackage{libertinus}
+		% maths letters and operator names in Libertinus Sans, as libertinust1math's sansmath
+		% option does with pdfLaTeX; the other symbols stay in Libertinus Math
+		\setmathfont{LibertinusSans-Italic.otf}[range=it/{Latin,latin}]
+		\setmathfont{LibertinusSans-Regular.otf}[range=up/{Latin,latin,num}]
+		\setmathrm{LibertinusSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	}}}
 	\setmonofont{FiraMono}[Scale=0.85, Extension=.otf,
 		UprightFont=*-Regular, BoldFont=*-Bold,
 		ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
@@ -426,6 +486,9 @@
 \DeclareTextFontCommand{\texttitlepagefont}{\titlepagefont}
 \DeclareTextFontCommand{\textthesistitlefont}{\thesistitlefont}
 \renewcommand*{\familydefault}{\sfdefault} % sans serif body text
+% Some fonts (Fira Sans, Kp-Fonts) are wider than Libertinus, and XeLaTeX cannot stretch letters
+% as microtype does with the other engines: a little extra stretch keeps lines within the margin
+\setlength{\emergencystretch}{1.5em}
 
 
 % headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)

@@ -52,7 +52,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | add acronyms | the `acronym` list in [`FrontBackmatter/Contents.tex`](FrontBackmatter/Contents.tex) |
 | leave out an optional page (collaborations, publications, dedication…) | put a `%` at the start of its `\include` line in [`UCDThesis.tex`](UCDThesis.tex) |
 | show line numbers in drafts | change `\thesisdraftfalse` to `\thesisdrafttrue` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
-| choose the title page design, heading style, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
+| choose the title page design, heading style, fonts, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle`, `\myFont` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
 | change the citation style, fonts, colours or other settings | [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) (for those comfortable with LaTeX) |
 
 ## Before you submit
@@ -190,7 +190,7 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 ## Page layout
 
-The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
+The body is set at 12pt in Libertinus Sans (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
 ### One-sided or two-sided printing
 
@@ -202,6 +202,21 @@ The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on 
 | `oneside` | on the next page, with no blank pages | the same on every page: 35mm left, 40mm right |
 
 Use `oneside` if the thesis will be printed on one side of each sheet, and for a PDF that will only be read on screen.
+
+## Fonts
+
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Every option is sans serif, as UCD recommends, and has maths that matches it, so a symbol such as *x* looks the same in a sentence and in an equation:
+
+| Option | Text | Maths |
+|---|---|---|
+| `libertinus` (default) | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
+| `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
+| `kp` | Kp-Fonts Sans | Kp-Fonts sans serif maths |
+| `euler` | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not sans serif but sits well beside it |
+
+All of them come with TeX Live and Overleaf, and work with all three engines. Code is in Fira Mono with every option. Fira Sans and Kp-Fonts are a little wider than Libertinus, so the same text takes a few more lines.
+
+![The same page of maths in each of the four font options](docs/images/fonts.png)
 
 ## Chapter headings
 
