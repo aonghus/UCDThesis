@@ -1,0 +1,48 @@
+%*******************************************************
+% Title page, variant C: "Navy band"
+% A full-width UCD navy band carries the title in white (EB Garamond);
+% the crest sits on white below, details centred in the body sans.
+% Note: the band runs to the paper edge (needs edge-to-edge printing or trimming).
+%*******************************************************
+\begin{titlepage}
+	\singlespacing
+	\begin{tikzpicture}[remember picture, overlay]
+		\fill[UCDDarkBlue] (current page.north west) rectangle ([yshift=-10.2cm]current page.north east);
+		\fill[UCDBlue] ([yshift=-10.2cm]current page.north west) rectangle ([yshift=-10.45cm]current page.north east);
+		% header line inside the band
+		\node[anchor=north, text=white, yshift=-1.6cm] at (current page.north)
+			{\titlepagefont\small\spacedallcaps{University College Dublin}};
+		% 1. Title and subtitle
+		\node[anchor=south, text=white, text width=0.8\paperwidth, align=center, yshift=-9.1cm] at (current page.north) {%
+			\titlepagefont{\fontsize{28}{34}\selectfont\myTitle\par}
+			\vspace{0.45cm}
+			{\Large\itshape\color{white!82!UCDBlue}\mySubtitle\par}};
+	\end{tikzpicture}\par
+	\centering\sffamily
+	\vspace*{8.4cm}
+	\includegraphics[width=2.0cm]{gfx/UCD_Logo.pdf}\par
+	\vspace{0.8cm}
+	% 2. Author and 3. student number
+	{\titlepagefont\LARGE\myName\par}
+	\vspace{0.15cm}
+	{\normalsize Student number \myStudentNumber\par}
+	\vfill
+	% 4. Degree statement and 5. School
+	\begin{minipage}{0.8\textwidth}\centering\normalsize
+		\myTitleDeclaration
+	\end{minipage}\par
+	\vspace{0.5cm}
+	{\color{UCDDarkBlue}\spacedallcaps{\myDepartment}\par}
+	\vfill
+	% 6.-7. Head of School and supervisors
+	{\normalsize\renewcommand{\arraystretch}{1.3}%
+	\begin{tabular}{r@{\hspace{1em}}l}
+		{\color{Gray}Head of School}       & \myHOS          \\
+		{\color{Gray}Principal Supervisor} & \mySupervisor   \\
+		{\color{Gray}Co-supervisor}        & \myCoSupervisor \\
+	\end{tabular}\par}
+	\vspace{1.0cm}
+	% 8. Month and year of submission
+	{\color{UCDDarkBlue}\spacedallcaps{January 2024}\par}
+	\vspace*{-0.6cm}
+\end{titlepage}

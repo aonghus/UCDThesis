@@ -1,0 +1,23 @@
+% Proposed body typography (mock-up). Loaded after tex/classicthesis-config.
+% 1. True one-and-a-half spacing: setspace's \onehalfspacing gives a baseline of
+%    1.5 x the font size (the setstretch{1.5} in the config gives about 1.85 x).
+\onehalfspacing
+% 2. Page numbers right-justified at the bottom of every page (UCD rule),
+%    and nothing on the left of even pages.
+\clearpairofpagestyles
+\ohead[]{\headmark}
+\rofoot[\pagemark]{\pagemark}
+\refoot[\pagemark]{\pagemark}
+% 3. One colour for links, citations, URLs and part titles: UCD navy.
+\definecolor{CTlink}{named}{UCDDarkBlue}
+\definecolor{CTcitation}{named}{UCDDarkBlue}
+\definecolor{CTurl}{named}{UCDDarkBlue}
+\definecolor{CTtitle}{named}{UCDDarkBlue}
+\colorlet{CTsemi}{UCDBlue!45}
+% 4. Chapter numbers in the body sans (not Palatino), in a pale UCD blue
+\renewcommand{\chapterNumber}{\fontsize{70}{70}\selectfont\sffamily}
+% 5. Code: one quiet style, hairline rules, grey line numbers on the left
+\lstset{basicstyle=\small\ttfamily, numbers=left, numberstyle=\tiny\color{Gray},
+	numbersep=8pt, frame=lines, framerule=0.4pt, rulecolor=\color{Gray},
+	keywordstyle=\color{UCDDarkBlue}\bfseries, commentstyle=\color{Gray}\itshape,
+	stringstyle=\color{UCDBlue}, xleftmargin=1.5em, framexleftmargin=1.5em}
