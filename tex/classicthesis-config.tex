@@ -426,8 +426,16 @@
 % headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)
 % UCD: at least 30mm at the binding edge and 20mm elsewhere. The 130mm text block keeps
 % lines to about 80 characters at 12pt, which is easier to read than a full-width line.
-\usepackage[inner=35mm, outer=45mm, top=22mm, bottom=25mm, includehead, includefoot,
-	headheight=21pt]{geometry}
+% \mySides (in UCDThesis.tex) chooses two-sided margins, which alternate between the spine
+% and the outside, or one-sided margins, the same on every page with the binding on the left.
+\providecommand{\mySides}{twoside}
+\ifdefstring{\mySides}{oneside}{%
+	\usepackage[left=35mm, right=40mm, top=22mm, bottom=25mm, includehead, includefoot,
+		headheight=21pt]{geometry}%
+}{%
+	\usepackage[inner=35mm, outer=45mm, top=22mm, bottom=25mm, includehead, includefoot,
+		headheight=21pt]{geometry}%
+}
 \setlength{\footheight}{21pt}
 
 \usepackage{algorithm}

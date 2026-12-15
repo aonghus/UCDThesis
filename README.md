@@ -169,6 +169,17 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
+### One-sided or two-sided printing
+
+`\mySides` at the top of `UCDThesis.tex` sets how the thesis is laid out for printing:
+
+| Setting | Chapters start | Margins |
+|---|---|---|
+| `twoside` (default) | on a right-hand page, with a blank page before them if needed | alternate: 35mm at the spine, 45mm outside |
+| `oneside` | on the next page, with no blank pages | the same on every page: 35mm left, 40mm right |
+
+Use `oneside` if the thesis will be printed on one side of each sheet, and for a PDF that will only be read on screen.
+
 ## Chapter headings
 
 `\myChapterStyle`, near the top of [`UCDThesis.tex`](UCDThesis.tex), sets the look of chapter and section headings:

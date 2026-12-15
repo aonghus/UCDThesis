@@ -40,7 +40,16 @@
     \WarningFilter{latex}{Command \@parboxrestore  has changed}
     \PassOptionsToPackage{dvipsnames}{xcolor}
 
-\documentclass[ twoside,openright,titlepage,numbers=noenddot,%1headlines,
+% ****************************************************************************************************
+% PRINTING ON ONE OR BOTH SIDES OF THE PAPER
+%   twoside: chapters start on a right-hand page (with a blank page before them if needed), and
+%            the margins alternate: 35mm at the spine, 45mm on the outside
+%   oneside: chapters start on the next page, and every page has the same margins:
+%            35mm on the left (the binding edge) and 40mm on the right
+% ****************************************************************************************************
+\newcommand{\mySides}{twoside}
+
+\documentclass[ \mySides,openright,titlepage,numbers=noenddot,%1headlines,
                 headinclude,footinclude,cleardoublepage=empty,abstract=on,
                 BCOR=5mm,paper=a4,fontsize=12pt,
                 eulerchapternumbers=false,
