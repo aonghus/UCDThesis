@@ -259,7 +259,12 @@
 % ********************************************************************
 % Her Majesty herself
 % ********************************************************************
+% \myVersion (optional, e.g. in thesis-details.tex) is a version label for the colophon's
+% "Final Version" line. classicthesis's own placeholder printed a garbled ")(" when it was unset.
+\providecommand{\myVersion}{}
 \usepackage{classicthesis}
+\renewcommand{\finalVersionString}{%
+	\emph{Final Version} as of \today\ifdefempty{\myVersion}{}{\ (\myVersion)}.}
 % classicthesis sets \cftpartaftersnum to \spacedlowsmallcaps, which then letterspaces the
 % \hfil after the part number in the table of contents. Under LuaLaTeX this adds a stray
 % kern and an overfull box for every part; the number is still letterspaced by \cftpartfont.
