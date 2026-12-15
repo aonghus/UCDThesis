@@ -40,11 +40,19 @@
 \newcommand{\myTitlepageStyle}{navyband}
 % Chapter and section headings: modern, block or classic
 \newcommand{\myChapterStyle}{modern}
-% Body text and maths fonts, each with matching maths (see tex/classicthesis-config.tex):
-%   sans serif, as UCD recommends: euler (Libertinus Sans with upright Euler maths),
-%     libertinus, fira (Fira Sans and Fira Math), noto (Noto Sans) or gillsans (Gill Sans style)
-%   serif: bembo (Bembo style), crimson, times (Times style) or cm (Computer Modern)
-\newcommand{\myFont}{euler}
+% Body text and maths fonts, each with matching maths (see tex/classicthesis-config.tex).
+% Keep exactly one of these lines uncommented.
+% Serif:
+\newcommand{\myFont}{crimson}      % Cochineal (a refinement of Crimson), with its maths
+%\newcommand{\myFont}{bembo}       % fbb, in the style of Bembo
+%\newcommand{\myFont}{times}       % STIX Two, in the style of Times
+%\newcommand{\myFont}{cm}          % Latin Modern (Computer Modern), the standard LaTeX font
+% Sans serif, as UCD recommends:
+%\newcommand{\myFont}{euler}       % Libertinus Sans with upright Euler maths
+%\newcommand{\myFont}{libertinus}  % Libertinus Sans
+%\newcommand{\myFont}{fira}        % Fira Sans with Fira Math
+%\newcommand{\myFont}{noto}        % Noto Sans
+%\newcommand{\myFont}{gillsans}    % Gillius, in the style of Gill Sans
 % screen: coloured links, for reading on screen and submitting the PDF
 % print: black and white, for a printed copy
 \newcommand{\myOutput}{screen}

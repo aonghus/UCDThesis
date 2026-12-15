@@ -139,7 +139,7 @@ Each engine builds in its own `build/<engine>/` folder, and the finished PDF is 
 
 **Smaller PDF.** If [Ghostscript](https://www.ghostscript.com/) (`gs`) is installed, every `make` also writes `UCDThesis-compressed.pdf`, a copy with images downsampled to 120 dpi. Fonts stay embedded, and the text, links and bookmarks are kept. `UCDThesis.pdf` itself is never changed. For the template this takes the PDF from about 1 MB to about 400 KB in under a second; theses with many photos or high-resolution figures save much more. Use `make COMPRESS=0` to skip it, or `make COMPRESS_DPI=150` for a different resolution. 120 dpi is fine on screen but can look soft in print, so submit the full-quality `UCDThesis.pdf` if images matter. Without Ghostscript the step is skipped with a note (install it with `brew install ghostscript` on macOS or `sudo apt install ghostscript` on Debian/Ubuntu).
 
-The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The body text is Libertinus Sans in every case.
+The template detects the engine with `iftex`: pdfLaTeX uses Type 1 fonts with `fontenc`, while LuaLaTeX and XeLaTeX use OpenType fonts with `fontspec`. The fonts are the same with every engine (see [Fonts](#fonts)).
 
 ## Choosing an engine: pdfLaTeX, LuaLaTeX or XeLaTeX
 
@@ -190,7 +190,7 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 ## Page layout
 
-The body is set at 12pt in Libertinus Sans (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
+The body is set at 12pt in Cochineal (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
 ### One-sided or two-sided printing
 
@@ -205,17 +205,19 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 ## Fonts
 
-`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation. UCD recommends a sans serif font, so the first five options are sans serif. The serif options are there in case your School accepts them.
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. The file lists every option as a commented line; uncomment the one you want, and comment out the rest. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation.
+
+The default is `crimson`, which is a serif font. UCD *recommends* a sans serif font, so check what your School expects; the first five options below are sans serif.
 
 | Option | Text | Maths |
 |---|---|---|
-| `euler` (default) | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not quite sans serif but sits well beside it |
+| `euler` | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not quite sans serif but sits well beside it |
 | `libertinus` | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
 | `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
 | `noto` | Noto Sans | letters in Noto Sans (`notomath` with pdfLaTeX; with LuaLaTeX and XeLaTeX the other symbols come from TeX Gyre DejaVu Math) |
 | `gillsans` | Gillius ADF No2, a free font in the style of Gill Sans | letters in Gillius, symbols from `newtxsf` (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX) |
 | `bembo` (serif) | fbb, a free font in the style of Bembo | the Libertine maths of `newtxmath`, which fbb's author recommends (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX) |
-| `crimson` (serif) | Cochineal, a refinement of Crimson | the Cochineal maths of `newtxmath` (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX) |
+| `crimson` (serif, default) | Cochineal, a refinement of Crimson | the Cochineal maths of `newtxmath` (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX) |
 | `times` (serif) | STIX Two, in the style of Times | STIX Two Math |
 | `cm` (serif) | Latin Modern, the standard LaTeX font (Computer Modern) | Computer Modern / Latin Modern Math |
 
