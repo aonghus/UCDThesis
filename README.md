@@ -1,5 +1,7 @@
 # Template for the PhD thesis at University College Dublin (UCD)
 
+**For research students in any discipline.** The sample thesis happens to be about learning from data, but the template suits the humanities, social sciences, sciences and engineering just as well: replace the sample text with your own.
+
 <p align="center">
   <img src="docs/images/title.png" width="420" alt="Title page of the sample thesis: the title in white on a UCD navy band, with the UCD crest, the author, the degree statement, the School and the supervisors below">
 </p>
