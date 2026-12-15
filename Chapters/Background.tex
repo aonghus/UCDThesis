@@ -1,20 +1,264 @@
-% Background: the literature and ideas your work builds on.
-% The text below is placeholder text (lorem ipsum, from the blindtext package): replace it with your
-% own. See Chapters/UsingTheTemplate.tex for how to add figures, tables, equations and citations.
+% ****************************************************************************************************
+% Chapters/Background.tex
+%
+% An example background chapter for the sample thesis, written to show how mathematics looks in
+% this template: inline and displayed maths, Greek, calligraphic and blackboard-bold letters,
+% sums, integrals, matrices, multi-line derivations, cases, and theorems with proofs.
+% The comments explain the LaTeX for each. Replace this chapter with your own.
+%
+% Theorem-like environments (theorem, lemma, proposition, corollary, definition, example,
+% remark) are defined at the end of tex/classicthesis-config.tex. They share one counter and are
+% numbered within the chapter: Definition 3.1, Theorem 3.2, ...
+% ****************************************************************************************************
 \chapter{Background}\label{ch:background}
-\blindmathtrue % lets the placeholder text include some maths
 
-\Blindtext
+This chapter reviews the three strands of theory on which the rest of the thesis builds: the
+classical theory of generalisation, the kernel view of wide neural networks, and a description of
+stochastic optimisation borrowed from statistical physics. We fix notation as we go, following
+\autoref{tab:intro-notation}.
 
-\section{A first section}\label{sec:background-first}
+% ----------------------------------------------------------------------------------------------------
+\section{Statistical learning theory}\label{sec:bg-slt}
+% ----------------------------------------------------------------------------------------------------
+% \mathcal{X} gives a calligraphic X, \mathbb{R} a blackboard-bold R, and \mathbb{E} the
+% expectation. Inline maths stays in the line of text; keep it short so lines break well.
 
-\Blindtext
-\blindlist{itemize}[3]
+Let $\mathcal{X}$ be an input space, $\mathcal{Y} \subseteq \mathbb{R}$ a set of labels, and
+$\mathcal{D}$ a distribution on $\mathcal{X} \times \mathcal{Y}$. A learning algorithm receives a
+sample $S = \{(x_i, y_i)\}_{i=1}^{n}$ of $n$ independent draws from $\mathcal{D}$ and returns a
+hypothesis $f$ from a class $\mathcal{F}$ of functions $\mathcal{X} \to \mathbb{R}$. For
+classification the natural loss is the 0--1 loss, which counts mistakes:
+% cases sets out a function defined piece by piece. & separates the value from its condition.
+\begin{equation}
+	\ell_{01}\bigl(f(x), y\bigr) =
+	\begin{cases}
+		0 & \text{if } \operatorname{sign} f(x) = y, \\
+		1 & \text{otherwise.}
+	\end{cases}
+	\label{eq:bg-01loss}
+\end{equation}
+Because \eqref{eq:bg-01loss} is discontinuous, learning algorithms minimise a smooth surrogate
+such as the squared loss $\ell(\hat{y}, y) = \tfrac{1}{2}(\hat{y} - y)^2$ or the logistic loss
+$\ell(\hat{y}, y) = \log\bigl(1 + e^{-y\hat{y}}\bigr)$ instead
+\autocite{shalev:2014}.
 
-\subsection{A subsection}
+The central question of learning theory is how far the empirical risk of the learned hypothesis
+can be trusted as an estimate of its true risk. A classical answer measures the capacity of
+$\mathcal{F}$ by how well it can correlate with random noise.
 
-\Blindtext
+% A definition, in the definition style (upright text). The optional argument in [square
+% brackets] gives it a name. \label it inside the environment, and \autoref writes "Definition 3.1".
+\begin{definition}[Rademacher complexity]\label{def:bg-rademacher}
+	Let $\sigma_1, \dots, \sigma_n$ be independent random signs, with
+	$\Pr(\sigma_i = 1) = \Pr(\sigma_i = -1) = \tfrac{1}{2}$. The \emph{empirical Rademacher
+	complexity} of $\mathcal{F}$ on the sample $S$ is
+	\begin{equation}
+		\widehat{\mathrm{Rad}}_S(\mathcal{F})
+		= \mathbb{E}_{\sigma} \Biggl[ \, \sup_{f \in \mathcal{F}} \,
+			\frac{1}{n} \sum_{i=1}^{n} \sigma_i f(x_i) \Biggr],
+		\label{eq:bg-rademacher}
+	\end{equation}
+	and the \emph{Rademacher complexity} is its expectation over samples,
+	$\mathrm{Rad}_n(\mathcal{F}) = \mathbb{E}_{S \sim \mathcal{D}^n}
+	\bigl[\widehat{\mathrm{Rad}}_S(\mathcal{F})\bigr]$.
+\end{definition}
 
-\section{A second section}\label{sec:background-second}
+A class that can fit any pattern of signs has complexity close to its largest value, while a
+class of a few fixed functions has complexity of order $1/\sqrt{n}$. The following bound, due in
+this form to \textcite{bartlett:2002}, turns this into a guarantee that holds uniformly over the
+class.
 
-\Blindtext
+% A theorem, in the plain style (italic text), followed by a proof. The proof environment ends
+% with a small square, placed automatically.
+\begin{theorem}[Uniform convergence]\label{thm:bg-uniform}
+	Suppose the loss takes values in $[0, 1]$, and write
+	$\mathcal{G} = \{ (x, y) \mapsto \ell(f(x), y) : f \in \mathcal{F} \}$. Then for any
+	$\delta \in (0, 1)$, with probability at least $1 - \delta$ over the sample $S$, every
+	$f \in \mathcal{F}$ satisfies
+	\begin{equation}
+		R(f) \le \hat{R}_n(f) + 2\,\mathrm{Rad}_n(\mathcal{G})
+		+ \sqrt{\frac{\log(1/\delta)}{2n}} .
+		\label{eq:bg-uniform}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Let $\Phi(S)$ be the largest gap between risk and empirical risk over the class,
+	\begin{equation*}
+		\Phi(S) = \sup_{f \in \mathcal{F}} \bigl( R(f) - \hat{R}_n(f) \bigr).
+	\end{equation*}
+	Replacing one example of $S$ changes each empirical risk by at most $1/n$, and therefore changes $\Phi$ by at most $1/n$.
+	McDiarmid's inequality then gives, with probability at least $1 - \delta$,
+	% equation* is a displayed equation without a number.
+	\begin{equation*}
+		\Phi(S) \le \mathbb{E}_{S}\bigl[\Phi(S)\bigr] + \sqrt{\frac{\log(1/\delta)}{2n}} .
+	\end{equation*}
+	To bound the expectation, draw an independent ``ghost'' sample $S'$ of $n$ examples
+	$(x_i', y_i')$, and write $g$ for the loss of $f$. By Jensen's inequality, and
+	because swapping $(x_i, y_i)$ with $(x_i', y_i')$ does not change the distribution,
+	% align* lines up a derivation at the & signs without numbering each line.
+	\begin{align*}
+		\mathbb{E}_{S}\bigl[\Phi(S)\bigr]
+		& \le \mathbb{E}_{S, S'} \Biggl[ \sup_{g \in \mathcal{G}} \frac{1}{n} \sum_{i=1}^{n}
+		\bigl( g(x_i', y_i') - g(x_i, y_i) \bigr) \Biggr] \\
+		& = \mathbb{E}_{S, S', \sigma} \Biggl[ \sup_{g \in \mathcal{G}} \frac{1}{n}
+		\sum_{i=1}^{n} \sigma_i \bigl( g(x_i', y_i') - g(x_i, y_i) \bigr) \Biggr] \\
+		& \le 2\, \mathrm{Rad}_n(\mathcal{G}) .
+	\end{align*}
+	Combining the two inequalities gives \eqref{eq:bg-uniform}.
+\end{proof}
+
+\autoref{thm:bg-uniform} explains why small classes generalise. It cannot, however, explain the
+observations of \autoref{sec:intro-motivation}: a class rich enough to fit random labels has
+$\mathrm{Rad}_n(\mathcal{G})$ close to its largest value, and the bound becomes vacuous
+\autocite{zhang:2017}.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Kernels and wide networks}\label{sec:bg-kernels}
+% ----------------------------------------------------------------------------------------------------
+% Matrices: bmatrix gives square brackets, pmatrix round ones. Columns are separated by &, rows by
+% \\, and \cdots, \vdots and \ddots draw the dots.
+
+A positive semi-definite kernel $k \colon \mathcal{X} \times \mathcal{X} \to \mathbb{R}$ defines
+a space $\mathcal{H}_k$ of functions, its reproducing kernel Hilbert space. Given a sample, the
+\emph{kernel matrix} collects the kernel between every pair of training inputs:
+\begin{equation}
+	\mathbf{K} =
+	\begin{bmatrix}
+		k(x_1, x_1) & k(x_1, x_2) & \cdots & k(x_1, x_n) \\
+		k(x_2, x_1) & k(x_2, x_2) & \cdots & k(x_2, x_n) \\
+		\vdots      & \vdots      & \ddots & \vdots      \\
+		k(x_n, x_1) & k(x_n, x_2) & \cdots & k(x_n, x_n)
+	\end{bmatrix}
+	\in \mathbb{R}^{n \times n}.
+	\label{eq:bg-gram}
+\end{equation}
+Kernel ridge regression minimises the squared loss plus a penalty $\lambda > 0$ on the norm in
+$\mathcal{H}_k$. By the representer theorem its solution has the closed form
+\begin{equation}
+	\hat{f}_\lambda(x) = \mathbf{k}(x)^\top \bigl( \mathbf{K} + n\lambda \mathbf{I}_n \bigr)^{-1}
+	\mathbf{y},
+	\qquad
+	\mathbf{k}(x) = \bigl( k(x, x_1), \dots, k(x, x_n) \bigr)^\top,
+	\label{eq:bg-krr}
+\end{equation}
+and as $\lambda \to 0^+$ it tends to the minimum-norm interpolant
+$\hat{f}_0(x) = \mathbf{k}(x)^\top \mathbf{K}^{-1} \mathbf{y}$, the kernel analogue of
+\autoref{eq:intro-minnorm}.
+
+The link to neural networks comes from linearising a network around its initial parameters
+$\theta_0$. \textcite{jacot:2018} define the \ac{NTK} as the inner product of parameter gradients,
+% \nabla is the gradient, \langle and \rangle the angle brackets of an inner product.
+\begin{equation}
+	\Theta(x, x') = \bigl\langle \nabla_\theta f_\theta(x), \, \nabla_\theta f_\theta(x')
+	\bigr\rangle \big|_{\theta = \theta_0},
+	\label{eq:bg-ntk}
+\end{equation}
+and show that, as the width of the network tends to infinity, $\Theta$ becomes deterministic and
+stays fixed during training.
+
+\begin{proposition}[Linearised training dynamics]\label{prop:bg-ntk-dynamics}
+	Train $f_\theta$ by gradient flow, $\dot{\theta}_t = -\nabla_\theta \tfrac{1}{2}
+	\lVert f_{\theta_t}(\mathbf{X}) - \mathbf{y} \rVert_2^2$, and suppose the kernel matrix
+	$\boldsymbol{\Theta} = [\Theta(x_i, x_j)]_{i,j=1}^n$ stays constant. Then the predictions on the
+	training inputs evolve as
+	\begin{equation}
+		f_t(\mathbf{X}) = \mathbf{y} + e^{-\boldsymbol{\Theta} t}
+		\bigl( f_0(\mathbf{X}) - \mathbf{y} \bigr),
+		\label{eq:bg-ntk-solution}
+	\end{equation}
+	so the training error decays along each eigenvector of $\boldsymbol{\Theta}$ at a rate given by
+	its eigenvalue.
+\end{proposition}
+
+\begin{proof}
+	By the chain rule, $\frac{\mathrm{d}}{\mathrm{d}t} f_t(\mathbf{X})
+	= \nabla_\theta f_t(\mathbf{X}) \, \dot{\theta}_t
+	= -\boldsymbol{\Theta} \bigl( f_t(\mathbf{X}) - \mathbf{y} \bigr)$. This is a linear
+	ordinary differential equation for $f_t(\mathbf{X}) - \mathbf{y}$, whose solution is
+	\eqref{eq:bg-ntk-solution}.
+\end{proof}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Stochastic gradient descent as a physical system}\label{sec:bg-physics}
+% ----------------------------------------------------------------------------------------------------
+% Integrals: \int_{a}^{b}, with \mathrm{d}\theta for an upright d. \partial_t is a partial
+% derivative, \nabla\cdot the divergence and \Delta the Laplacian.
+
+The noise in \ac{SGD} makes the parameters wander rather than settle. A useful model replaces the
+discrete updates with a continuous stochastic process, the overdamped Langevin equation
+\begin{equation}
+	\mathrm{d}\theta_t = -\nabla L(\theta_t) \, \mathrm{d}t
+	+ \sqrt{2 \beta^{-1}} \, \mathrm{d}W_t ,
+	\label{eq:bg-langevin}
+\end{equation}
+where $L$ is the training loss, $W_t$ is a standard Brownian motion in $\mathbb{R}^p$, and the
+inverse temperature $\beta$ sets the strength of the noise. Heuristically, the temperature
+$\beta^{-1}$ grows with the ratio of step size to batch size; \textcite{welling:2011} use the same
+equation, with noise added on purpose, to sample from a Bayesian posterior.
+
+Rather than following one trajectory, we can follow the density $p_t(\theta)$ of the parameters.
+It obeys the Fokker--Planck equation
+\begin{equation}
+	\frac{\partial p_t}{\partial t}
+	= \nabla \cdot \bigl( p_t \, \nabla L \bigr) + \beta^{-1} \, \Delta p_t ,
+	\label{eq:bg-fokker-planck}
+\end{equation}
+whose stationary solution is the Gibbs distribution familiar from statistical mechanics,
+\begin{equation}
+	p_\infty(\theta) = \frac{1}{Z_\beta} \, e^{-\beta L(\theta)},
+	\qquad
+	Z_\beta = \int_{\mathbb{R}^p} e^{-\beta L(\theta)} \, \mathrm{d}\theta .
+	\label{eq:bg-gibbs}
+\end{equation}
+Low-loss regions are favoured, but at any positive temperature a wide, flat minimum carries more
+probability than a narrow one of the same depth. This gives one precise sense in which noisy
+training prefers flat minima.
+
+The Gibbs distribution is also the minimiser of a free energy, which balances the expected loss
+against the entropy of the distribution. For a density $p$ on $\mathbb{R}^p$, let
+\begin{equation}
+	F_\beta[p]
+	= \underbrace{\int L(\theta) \, p(\theta) \, \mathrm{d}\theta}_{\text{expected loss}}
+	+ \beta^{-1} \underbrace{\int p(\theta) \log p(\theta) \, \mathrm{d}\theta}_{-\,\text{entropy}} .
+	\label{eq:bg-free-energy}
+\end{equation}
+
+\begin{lemma}\label{lem:bg-free-energy}
+	For every density $p$ with finite free energy,
+	\begin{equation*}
+		F_\beta[p] = -\beta^{-1} \log Z_\beta
+		+ \beta^{-1} \operatorname{KL}\bigl( p \,\big\Vert\, p_\infty \bigr).
+	\end{equation*}
+	In particular, $p_\infty$ is the unique minimiser of $F_\beta$, and
+	$F_\beta[p_\infty] = -\beta^{-1} \log Z_\beta$.
+\end{lemma}
+
+\begin{proof}
+	Since $\log p_\infty = -\beta L - \log Z_\beta$,
+	\begin{align}
+		\beta^{-1} \operatorname{KL}\bigl( p \,\big\Vert\, p_\infty \bigr)
+		& = \beta^{-1} \int p \log p \, \mathrm{d}\theta
+		- \beta^{-1} \int p \log p_\infty \, \mathrm{d}\theta \nonumber \\
+		& = \beta^{-1} \int p \log p \, \mathrm{d}\theta
+		+ \int L \, p \, \mathrm{d}\theta + \beta^{-1} \log Z_\beta \nonumber \\
+		& = F_\beta[p] + \beta^{-1} \log Z_\beta .
+		\label{eq:bg-kl-identity}
+	\end{align}
+	The Kullback--Leibler divergence is non-negative, and zero only when $p = p_\infty$, which
+	proves the claim.
+\end{proof}
+
+\autoref{lem:bg-free-energy} links the two halves of this chapter. The term
+$\beta^{-1} \log Z_\beta$ plays the role of a capacity: in the PAC-Bayesian bounds we use in
+\autoref{ch:maintopica}, the same Kullback--Leibler divergence that appears in
+\eqref{eq:bg-kl-identity} replaces the Rademacher complexity of \autoref{thm:bg-uniform}.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Summary}\label{sec:bg-summary}
+% ----------------------------------------------------------------------------------------------------
+
+Uniform convergence (\autoref{thm:bg-uniform}) explains generalisation through the size of the
+model class, the kernel view (\autoref{prop:bg-ntk-dynamics}) through the geometry of training
+in a fixed feature space, and the physical view (\autoref{lem:bg-free-energy}) through the
+balance between loss and entropy. The chapters that follow combine these three views.
