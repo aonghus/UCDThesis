@@ -21,7 +21,6 @@
 \documentclass[ \mySides,openright,titlepage,numbers=noenddot,%1headlines,
                 headinclude,footinclude,cleardoublepage=empty,abstract=on,
                 BCOR=5mm,paper=a4,fontsize=12pt,
-                eulerchapternumbers=false,
                 drafting=false
                 ]{scrreprt}
 
@@ -41,6 +40,11 @@
 \newcommand{\myTitlepageStyle}{navyband}
 % Chapter and section headings: modern, block or classic
 \newcommand{\myChapterStyle}{modern}
+% Body text and maths fonts, each with matching maths (see tex/classicthesis-config.tex):
+%   sans serif, as UCD recommends: euler (Libertinus Sans with upright Euler maths),
+%     libertinus, fira (Fira Sans and Fira Math), noto (Noto Sans) or gillsans (Gill Sans style)
+%   serif: bembo (Bembo style), crimson, times (Times style) or cm (Computer Modern)
+\newcommand{\myFont}{euler}
 % screen: coloured links, for reading on screen and submitting the PDF
 % print: black and white, for a printed copy
 \newcommand{\myOutput}{screen}

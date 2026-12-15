@@ -384,30 +384,178 @@
 \renewcommand\linenumberfont{\normalfont\fontsize{6}{0}\selectfont\color{Gray}}
 
 
-% Fonts. The body text is Libertinus Sans (UCD recommends a sans serif font), with Libertinus
-% math and Fira Mono for code. The title page also uses Cabin (university name), EB Garamond
-% and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
+% Fonts. \myFont (set near the top of UCDThesis.tex) chooses the body text and the maths, which
+% are matched to each other in every option. UCD recommends a sans serif font; the serif options
+% are there for those whose School accepts them.
+%
+%   Sans serif:
+%   euler       Libertinus Sans with Hermann Zapf's upright Euler maths (the default)
+%   libertinus  Libertinus Sans; maths letters and operators in Libertinus Sans, symbols from
+%               Libertinus Math
+%   fira        Fira Sans with Fira Math (pdfLaTeX has no Fira Math: it uses the sans serif
+%               maths of newtxsf, with letters and digits in Fira Sans)
+%   noto        Noto Sans; maths letters in Noto Sans (notomath with pdfLaTeX; with LuaLaTeX and
+%               XeLaTeX the other symbols come from TeX Gyre DejaVu Math)
+%   gillsans    Gillius ADF No2, a free font in the style of Gill Sans; maths letters in Gillius,
+%               symbols from newtxsf (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX)
+%   Serif:
+%   bembo       fbb, a free font in the style of Bembo, with newtxmath's Libertine maths
+%               (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX)
+%   crimson     Cochineal, a refinement of Crimson, with newtxmath's Cochineal maths
+%               (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX)
+%   times       STIX Two, a Times-style font, with STIX Two Math
+%   cm          Latin Modern, the standard LaTeX font (Computer Modern), with its own maths
+%
+% Code is in Fira Mono with every option. The title page also uses Cabin (university name),
+% EB Garamond and Latin Modern Sans (thesis title). All of these ship with TeX Live and Overleaf.
 %
 % The title page uses three font switches, defined here for every engine:
 %   \universityfont, \titlepagefont, \thesistitlefont
 % and matching text commands \textuniversityfont{...} etc.
+\providecommand{\myFont}{euler}
+\newif\ifSerifFont % set by the serif options, which make the body text serif
+% \ucdLoadFonts loads the fonts of the chosen option (before the code font, which some text
+% font packages would otherwise replace)
+\newcommand{\ucdLoadFonts}{%
+\ifcsdef{ucdFont\myFont}{\csuse{ucdFont\myFont}}{%
+	\PackageError{UCDThesis}{Unknown font option '\myFont'}{Set \string\myFont\space in
+		UCDThesis.tex to one of: euler, libertinus, fira, noto, gillsans, bembo, crimson,
+		times, cm. Using euler for now.}%
+	\ucdFonteuler}}
 \usepackage{amsthm}
 \ifPDFTeX
-	% pdfLaTeX: Type 1 fonts
-	\usepackage{libertinus}       % Libertinus Serif/Sans text
-	\usepackage{libertinust1math} % matching maths
+	% pdfLaTeX: Type 1 fonts. \ucdFont<option> loads the fonts for each option.
+	\newcommand{\ucdFonteuler}{%
+		\usepackage{libertinus}             % Libertinus Serif/Sans text
+		\usepackage{eulervm}                % Euler maths
+		\usepackage{amssymb}}               % \mathbb and the AMS symbols
+	\newcommand{\ucdFontlibertinus}{%
+		\usepackage{libertinus}
+		\usepackage[sansmath]{libertinust1math}} % maths letters and operators in Libertinus Sans
+	\newcommand{\ucdFontfira}{%
+		\usepackage[lining]{FiraSans}
+		\usepackage{newtxsf}                % sans serif maths symbols and Greek
+		% maths letters, digits and operator names in Fira Sans
+		\usepackage[italic,defaultmathsizes,noparenthesis,nohbar,
+			symbolmisc=false,symbolre=false]{mathastext}
+		\MTfamily{FiraSans-TLF}\Mathastext}
+	\newcommand{\ucdFontnoto}{%
+		\usepackage[sfdefault]{notomath}}   % Noto Sans, with Noto Sans maths letters
+	\newcommand{\ucdFontgillsans}{%
+		\usepackage{gillius2}
+		\usepackage{newtxsf}
+		\usepackage[italic,defaultmathsizes,noparenthesis,nohbar,
+			symbolmisc=false,symbolre=false]{mathastext}
+		\MTfamily{GilliusADFNoTwo-LF}\Mathastext}
+	\newcommand{\ucdFontbembo}{%
+		\SerifFonttrue
+		\usepackage{fbb}
+		\usepackage[libertine]{newtxmath}}  % the maths fbb's author recommends
+	\newcommand{\ucdFontcrimson}{%
+		\SerifFonttrue
+		\usepackage{cochineal}
+		\usepackage[cochineal]{newtxmath}}
+	\newcommand{\ucdFonttimes}{%
+		\SerifFonttrue
+		\usepackage{stix2}}                 % STIX Two text and maths
+	\newcommand{\ucdFontcm}{%
+		\SerifFonttrue
+		\usepackage{lmodern}               % Latin Modern text, Computer Modern maths
+		\usepackage{amssymb}}              % \mathbb and the AMS symbols
+	\ucdLoadFonts
 	\usepackage[scale=0.85]{FiraMono}
 	\newcommand{\universityfont}{\fontfamily{Cabin-TLF}\selectfont}
 	\newcommand{\titlepagefont}{\fontfamily{EBGaramond-TLF}\selectfont}
 	\newcommand{\thesistitlefont}{\fontfamily{lmss}\selectfont}
 \else
-	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis),
-	% referenced by file name so they are found on any TeX Live installation
-	\usepackage{libertinus}       % Libertinus Serif/Sans text, Libertinus Math via unicode-math
-	% upright letters and operator names in maths (\mathrm, \mathbf, \log, ...) in
-	% Libertinus Sans, as libertinust1math does with pdfLaTeX
-	\setmathrm{LibertinusSans}[Extension=.otf,
-		UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	% LuaLaTeX / XeLaTeX: OpenType fonts via fontspec (loaded by classicthesis) and unicode-math,
+	% referenced by file name so they are found on any TeX Live installation.
+	% \ucdMathLetters{font}{italic}{upright}{options} takes the Latin maths letters and the digits
+	% from a text font, after \setmathfont has set the symbols (and the Greek letters).
+	\newcommand{\ucdMathLetters}[4]{%
+		\setmathfont{#2}[#4, range={it/{Latin,latin}}]
+		\setmathfont{#3}[#4, range={up/{Latin,latin,num}}]
+		\setmathrm{#1}[#4]}
+	% \ucdFiraMath{options}: Fira Math, with the few symbols it lacks (such as the transpose sign
+	% and the dots in matrices) from the sans serif TeX Gyre DejaVu Math
+	\newcommand{\ucdFiraMath}[1]{%
+		\setmathfont{FiraMath-Regular.otf}[#1]
+		\setmathfont{texgyredejavu-math.otf}[Scale=MatchUppercase,
+			range={"22A2-"22A7,"22C0-"22C3,"22EE-"22F1,"25B7,"25C1}]
+		\setmathfont{FiraMath-Regular.otf}[#1, range={}]}
+	\newcommand{\ucdFonteuler}{%
+		\usepackage{libertinus}             % Libertinus Sans text
+		\setmathfont{Euler-Math.otf}        % Euler maths
+		\setmathrm{LibertinusSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]}
+	\newcommand{\ucdFontlibertinus}{%
+		\usepackage{libertinus}             % Libertinus text, Libertinus Math via unicode-math
+		% maths letters and operator names in Libertinus Sans, as libertinust1math's sansmath
+		% option does with pdfLaTeX; the other symbols stay in Libertinus Math
+		\setmathfont{LibertinusSans-Italic.otf}[range=it/{Latin,latin}]
+		\setmathfont{LibertinusSans-Regular.otf}[range=up/{Latin,latin,num}]
+		\setmathrm{LibertinusSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]}
+	\newcommand{\ucdFontfira}{%
+		\setsansfont{FiraSans}[Extension=.otf, Numbers=Lining,
+			UprightFont=*-Regular, BoldFont=*-SemiBold,
+			ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]
+		\usepackage{unicode-math}
+		\ucdFiraMath{}
+		\setmathrm{FiraSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic]}
+	\newcommand{\ucdFontnoto}{%
+		% at 0.9, the size notomath gives Noto Sans with pdfLaTeX
+		\setsansfont{NotoSans}[Extension=.ttf, Scale=0.9,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{texgyredejavu-math.otf}[Scale=MatchLowercase]
+		\ucdMathLetters{NotoSans}{NotoSans-Italic.ttf}{NotoSans-Regular.ttf}{Scale=0.9}
+		\setmathfont{NotoSans-Italic.ttf}[Scale=0.9, range={it/{Greek,greek}}]
+		\setmathfont{NotoSans-Regular.ttf}[Scale=0.9, range={up/{Greek,greek}}]}
+	\newcommand{\ucdFontgillsans}{%
+		% without Gillius's "required" ligatures, which join "oe" (as in "does") into one letter
+		\setsansfont{GilliusADFNo2}[Extension=.otf, RawFeature=-rlig,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\ucdFiraMath{Scale=MatchLowercase}
+		\ucdMathLetters{GilliusADFNo2-Regular.otf}{GilliusADFNo2-Italic.otf}%
+			{GilliusADFNo2-Regular.otf}{RawFeature=-rlig}}
+	\newcommand{\ucdFontbembo}{%
+		\SerifFonttrue
+		\setmainfont{fbb}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{LibertinusMath-Regular.otf}
+		\ucdMathLetters{fbb-Regular.otf}{fbb-Italic.otf}{fbb-Regular.otf}{}}
+	\newcommand{\ucdFontcrimson}{%
+		\SerifFonttrue
+		\setmainfont{Cochineal}[Extension=.otf,
+			UprightFont=*-Roman, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{STIXTwoMath-Regular.otf}[Scale=MatchLowercase]
+		\ucdMathLetters{Cochineal-Roman.otf}{Cochineal-Italic.otf}{Cochineal-Roman.otf}{}
+		\setmathfont{Cochineal-Italic.otf}[range={it/{Greek,greek}}]
+		\setmathfont{Cochineal-Roman.otf}[range={up/{Greek,greek}}]}
+	\newcommand{\ucdFonttimes}{%
+		\SerifFonttrue
+		\setmainfont{STIXTwoText}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\setmathfont{STIXTwoMath-Regular.otf}}
+	\newcommand{\ucdFontcm}{%
+		\SerifFonttrue
+		\setmainfont{lmroman12-regular.otf}[BoldFont=lmroman12-bold.otf,
+			ItalicFont=lmroman12-italic.otf, BoldItalicFont=lmroman10-bolditalic.otf,
+			SmallCapsFont=lmromancaps10-regular.otf]
+		\usepackage{unicode-math}
+		\setmathfont{latinmodern-math.otf}}
+	\ucdLoadFonts
 	\setmonofont{FiraMono}[Scale=0.85, Extension=.otf,
 		UprightFont=*-Regular, BoldFont=*-Bold,
 		ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
@@ -425,7 +573,12 @@
 \DeclareTextFontCommand{\textuniversityfont}{\universityfont}
 \DeclareTextFontCommand{\texttitlepagefont}{\titlepagefont}
 \DeclareTextFontCommand{\textthesistitlefont}{\thesistitlefont}
-\renewcommand*{\familydefault}{\sfdefault} % sans serif body text
+\ifSerifFont\else
+	\renewcommand*{\familydefault}{\sfdefault} % sans serif body text
+\fi
+% Some fonts (Fira Sans, Noto Sans) are wider than Libertinus, and XeLaTeX cannot stretch letters
+% as microtype does with the other engines: a little extra stretch keeps lines within the margin
+\setlength{\emergencystretch}{1.5em}
 
 
 % headheight/footheight must fit one line at 1.5 line spacing (KOMA's scrlayer-scrpage checks this)

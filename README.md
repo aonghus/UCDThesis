@@ -52,7 +52,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | add acronyms | the `acronym` list in [`FrontBackmatter/Contents.tex`](FrontBackmatter/Contents.tex) |
 | leave out an optional page (collaborations, publications, dedication…) | put a `%` at the start of its `\include` line in [`UCDThesis.tex`](UCDThesis.tex) |
 | show line numbers in drafts | change `\thesisdraftfalse` to `\thesisdrafttrue` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
-| choose the title page design, heading style, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
+| choose the title page design, heading style, fonts, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle`, `\myFont` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
 | change the citation style, fonts, colours or other settings | [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) (for those comfortable with LaTeX) |
 
 ## Before you submit
@@ -190,7 +190,7 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 ## Page layout
 
-The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
+The body is set at 12pt in Libertinus Sans (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
 ### One-sided or two-sided printing
 
@@ -202,6 +202,29 @@ The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on 
 | `oneside` | on the next page, with no blank pages | the same on every page: 35mm left, 40mm right |
 
 Use `oneside` if the thesis will be printed on one side of each sheet, and for a PDF that will only be read on screen.
+
+## Fonts
+
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation. UCD recommends a sans serif font, so the first five options are sans serif. The serif options are there in case your School accepts them.
+
+| Option | Text | Maths |
+|---|---|---|
+| `euler` (default) | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not quite sans serif but sits well beside it |
+| `libertinus` | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
+| `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
+| `noto` | Noto Sans | letters in Noto Sans (`notomath` with pdfLaTeX; with LuaLaTeX and XeLaTeX the other symbols come from TeX Gyre DejaVu Math) |
+| `gillsans` | Gillius ADF No2, a free font in the style of Gill Sans | letters in Gillius, symbols from `newtxsf` (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX) |
+| `bembo` (serif) | fbb, a free font in the style of Bembo | the Libertine maths of `newtxmath`, which fbb's author recommends (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX) |
+| `crimson` (serif) | Cochineal, a refinement of Crimson | the Cochineal maths of `newtxmath` (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX) |
+| `times` (serif) | STIX Two, in the style of Times | STIX Two Math |
+| `cm` (serif) | Latin Modern, the standard LaTeX font (Computer Modern) | Computer Modern / Latin Modern Math |
+
+Bembo, Gill Sans and Times New Roman are commercial fonts that don't come with LaTeX, so `bembo`, `gillsans` and `times` use free fonts in the same style. All of the fonts come with TeX Live and Overleaf, and each option works with all three engines. Code is in Fira Mono with every option. A few notes on particular fonts:
+- Fira Sans is a little wider than the others, so the same text takes a few more lines.
+- Gillius has no small capitals, so running heads are in lower case.
+- Gillius also lacks a few accented letters, such as ć.
+
+![The same page of maths in each of the four font options](docs/images/fonts.png)
 
 ## Chapter headings
 

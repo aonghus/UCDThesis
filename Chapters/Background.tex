@@ -129,16 +129,16 @@ applied to each coordinate. Starting from $h^{(0)} = x$, layer $l$ computes
 	h^{(l)} & = \phi\bigl(z^{(l)}\bigr),     & l & = 1, \dots, L - 1,
 	\label{eq:bg-activation}
 \end{align}
-and the network returns $f_\theta(x) = z^{(L)}$. The parameters are
-$\theta = \bigl(W^{(l)}, b^{(l)}\bigr)_{l=1}^{L}$, with weights
-$W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ and biases $b^{(l)} \in \mathbb{R}^{d_l}$, where
-$d_l$ is the width of layer $l$. \autoref{fig:bg-network} draws a small network with $L = 3$.
+and the network returns $f_\theta(x) = z^{(L)}$. Its parameters,
+$\theta = \bigl(W^{(l)}, b^{(l)}\bigr)_{l=1}^{L}$, are the weights
+$W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ and the biases $b^{(l)} \in \mathbb{R}^{d_l}$,
+where $d_l$ is the width of layer $l$. \autoref{fig:bg-network} draws a small network with $L = 3$.
 Common choices of $\phi$ are the \ac{ReLU}, the logistic sigmoid and the hyperbolic tangent,
 \begin{equation}
 	\phi(z) = \max\{0, z\},
-	\qquad
+	\quad
 	\sigma(z) = \frac{1}{1 + e^{-z}},
-	\qquad
+	\quad
 	\tanh(z) = \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}} = 2\sigma(2z) - 1 .
 	\label{eq:bg-activations}
 \end{equation}
