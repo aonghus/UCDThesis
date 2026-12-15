@@ -446,3 +446,28 @@
 \makeatletter
 \input{tex/ucd-style}
 \makeatother
+
+
+% ****************************************************************************************************
+% Theorems, lemmas, definitions and the like (amsthm is loaded above).
+% Use them as  \begin{theorem}[Optional name] ... \end{theorem}  and  \begin{proof} ... \end{proof}.
+% They share one counter, numbered within each chapter (Theorem 3.1, Lemma 3.2, ...), and
+% \autoref writes the right name for each, thanks to aliascnt.
+% ****************************************************************************************************
+\usepackage{aliascnt}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newcommand{\sharedtheorem}[2]{% #1 environment name, #2 printed name
+	\newaliascnt{#1}{theorem}%
+	\newtheorem{#1}[#1]{#2}%
+	\aliascntresetthe{#1}%
+	\expandafter\providecommand\csname #1autorefname\endcsname{#2}}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\sharedtheorem{definition}{Definition}
+\sharedtheorem{example}{Example}
+\theoremstyle{remark}
+\sharedtheorem{remark}{Remark}
+\providecommand*{\theoremautorefname}{Theorem}
