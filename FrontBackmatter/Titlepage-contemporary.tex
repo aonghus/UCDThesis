@@ -1,9 +1,9 @@
 %*******************************************************
-% Title page, variant B: "Contemporary"
+% Title page design "contemporary"
 % Flush-left on a strong vertical axis, set in the body font (Libertinus Sans),
 % UCD blue accent rule, labelled details in small letterspaced capitals.
 %*******************************************************
-\newcommand{\cplabel}[1]{{\footnotesize\color{Gray}\spacedallcaps{#1}}\par\vspace{1pt}}
+\providecommand{\cplabel}[1]{{\footnotesize\color{Gray}\spacedallcaps{#1}}\par\vspace{1pt}}
 \begin{titlepage}
 	\singlespacing
 	\sffamily\raggedright
@@ -11,18 +11,18 @@
 	\noindent\includegraphics[width=2.1cm]{gfx/UCD_Logo.pdf}%
 	\hspace{0.6cm}%
 	\begin{minipage}[b]{9cm}
-		{\large\color{UCDDarkBlue}\textbf{University College Dublin}}\par
+		{\large\color{UCDDarkBlue}\textbf{\myUni}}\par
 		{\large\color{UCDDarkBlue}\myDepartment}\par\vspace{2pt}
 	\end{minipage}\par
 	\vspace{2.6cm}
 	% 1. Title and subtitle, with an accent rule
-	\noindent\begin{tikzpicture}[baseline=(t.north)]
-		\node[inner sep=0pt, text width=0.86\textwidth, align=left] (t) {%
-			{\fontsize{28}{34}\selectfont\bfseries\hyphenpenalty=10000\color{UCDDarkBlue}\myTitle\par}
-			\vspace{0.5cm}
-			{\Large\color{darkgray}\mySubtitle\par}};
-		\fill[UCDBlue] ([xshift=-0.55cm,yshift=0.1cm]t.north west) rectangle ([xshift=-0.45cm,yshift=-0.1cm]t.south west);
-	\end{tikzpicture}\par
+	\noindent\hspace*{-0.55cm}{\color{UCDBlue}\vrule width 0.1cm}\hspace{0.45cm}%
+	\begin{minipage}[t]{0.95\textwidth}\raggedright
+		{\fontsize{28}{34}\selectfont\bfseries\hyphenpenalty=10000\color{UCDDarkBlue}\myTitle\par}
+		\vspace{0.5cm}
+		{\Large\color{darkgray}\mySubtitle\par}
+		\vspace{2pt}
+	\end{minipage}\par
 	\vspace{1.6cm}
 	% 2. Author and 3. student number
 	{\LARGE\myName\par}
@@ -46,6 +46,6 @@
 	\vspace{1.2cm}
 	{\color{UCDBlue}\rule{\textwidth}{0.6pt}}\par\vspace{4pt}
 	% 8. Month and year of submission
-	{\normalsize January 2024\par}
+	{\normalsize\myTime\par}
 	\vspace*{-0.6cm}
 \end{titlepage}

@@ -104,11 +104,21 @@ Overleaf's free plan stops any compile that takes longer than 10 seconds, so spe
 - Don't clear Overleaf's cache unless you need to: the cached auxiliary files are what make later compiles fast.
 - Large images slow every pass. Prefer PDF for plots and diagrams, and resize photos before adding them.
 
-## Example Title Page
+## Title page
 
+The template comes with four title page designs. Choose one with `\myTitlepageStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex):
+
+| Style | Look |
+|---|---|
+| `navyband` (default) | the title in white on a UCD navy band, with the crest below |
+| `classic` | centred, EB Garamond, letterspaced capitals and hairline rules |
+| `contemporary` | flush left in the body font, with a UCD blue accent |
+| `original` | the earlier design of this template |
+
+Every design lists the items in the order the UCD guidelines require. The navy band runs to the edge of the paper, so print the title page edge to edge (or have it trimmed); a home printer will leave a thin white border.
 
 ---
-![Sample Title Page](UCDThesis.png)
+![Title page designs: navyband, classic, contemporary, original](gfx/titlepage-styles.png)
 ---
 
 ## FAQ 

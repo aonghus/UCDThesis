@@ -1,25 +1,29 @@
 %*******************************************************
-% Title page, variant C: "Navy band"
+% Title page design "navyband"
 % A full-width UCD navy band carries the title in white (EB Garamond);
-% the crest sits on white below, details centred in the body sans.
-% Note: the band runs to the paper edge (needs edge-to-edge printing or trimming).
+% the crest sits on white below, the details are centred in the body sans.
+% The band runs to the paper edge: print edge-to-edge or trim, or a home
+% printer will leave a thin white border.
 %*******************************************************
 \begin{titlepage}
 	\singlespacing
-	\begin{tikzpicture}[remember picture, overlay]
-		\fill[UCDDarkBlue] (current page.north west) rectangle ([yshift=-10.2cm]current page.north east);
-		\fill[UCDBlue] ([yshift=-10.2cm]current page.north west) rectangle ([yshift=-10.45cm]current page.north east);
-		% header line inside the band
-		\node[anchor=north, text=white, yshift=-1.6cm] at (current page.north)
-			{\titlepagefont\small\spacedallcaps{University College Dublin}};
+	% Band, university name, title and subtitle, drawn in the page background
+	% (origin at the top-left corner of the paper)
+	\AddToHookNext{shipout/background}{%
+		\put(0,-10.2cm){\color{UCDDarkBlue}\rule{\paperwidth}{10.2cm}}%
+		\put(0,-10.45cm){\color{UCDBlue}\rule{\paperwidth}{0.25cm}}%
+		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\color{white}%
+			\titlepagefont\small\spacedallcaps{\myUni}}}%
 		% 1. Title and subtitle
-		\node[anchor=south, text=white, text width=0.8\paperwidth, align=center, yshift=-9.1cm] at (current page.north) {%
-			\titlepagefont{\fontsize{28}{34}\selectfont\myTitle\par}
-			\vspace{0.45cm}
-			{\Large\itshape\color{white!82!UCDBlue}\mySubtitle\par}};
-	\end{tikzpicture}\par
+		\put(0.5\paperwidth,-9.1cm){\makebox(0,0)[b]{%
+			\parbox[b]{0.8\paperwidth}{\centering\color{white}\titlepagefont
+				{\fontsize{28}{34}\selectfont\myTitle\par}
+				\vspace{0.45cm}
+				{\Large\itshape\color{white!82!UCDBlue}\mySubtitle\par}}}}%
+	}%
 	\centering\sffamily
-	\vspace*{8.4cm}
+	% start the text 0.75cm below the band, whatever the page geometry
+	\vspace*{\dimexpr 11.2cm - 1in - \voffset - \topmargin - \headheight - \headsep\relax}
 	\includegraphics[width=2.0cm]{gfx/UCD_Logo.pdf}\par
 	\vspace{0.8cm}
 	% 2. Author and 3. student number
@@ -43,6 +47,6 @@
 	\end{tabular}\par}
 	\vspace{1.0cm}
 	% 8. Month and year of submission
-	{\color{UCDDarkBlue}\spacedallcaps{January 2024}\par}
+	{\color{UCDDarkBlue}\spacedallcaps{\myTime}\par}
 	\vspace*{-0.6cm}
 \end{titlepage}

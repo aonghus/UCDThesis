@@ -1,63 +1,10 @@
 %*******************************************************
 % Titlepage
+% The design is chosen with \myTitlepageStyle in tex/classicthesis-config.tex:
+%   navyband      UCD navy band with the title in white (default)
+%   classic       centred, EB Garamond, letterspaced capitals
+%   contemporary  flush left in the body sans, UCD blue accent
+%   original      the earlier design of this template
+% Each design lists the items in the order UCD's guidelines require.
 %*******************************************************
-\afterpage{%
-	\begin{titlepage}
-
-		\noindent\begin{minipage}[t]{0.4\textwidth}%
-			\flushleft
-			\includegraphics[width=2.5cm,valign=t]{gfx/UCD_Logo.pdf}
-		\end{minipage}%
-		\hfill%
-		\noindent\begin{minipage}[t]{0.5\textwidth}\vspace{-2pt}%
-			\flushleft
-			\renewcommand{\arraystretch}{0.75}%
-			\textuniversityfont{\textcolor{UCDDarkBlue}{\textbf{%
-						\begin{tabular}{|l}
-							\myDepartment \\%
-							\myUni        \\%
-							%\myTime       \\%
-						\end{tabular}
-					}}}%
-		\end{minipage}%
-
-		\begin{center}
-			\large
-			\bigskip
-			\noindent\makebox[\linewidth]{\rule{\linewidth}{1pt}}
-			{\thesistitlefont\Huge
-				\myTitle\par
-			}
-			\noindent\makebox[\linewidth]{\rule{\linewidth}{1pt}}
-			\bigskip% \bigskip \bigskip
-			\vspace{20pt}
-
-			{\titlepagefont
-			{\LARGE\itshape{\myName}}\\ % Your name
-			{{Student Number: \myStudentNumber}} % Your student number
-			\vfill
-			{\itshape\myTitleDeclaration} \\ \medskip % Thesis subtitle
-			\vfill
-			\textbf{\myDepartment}
-			\bigskip \bigskip
-			\begin{center}
-				\begin{minipage}[h]{0.6\textwidth}
-					\begin{tabular}{rl}
-						{\textbf{Head of School:}} & {\itshape \myHOS}          \\
-						{\textbf{Supervisor:}}     & {\itshape \mySupervisor}   \\
-						{\textbf{Co-supervisor:}}  & {\itshape \myCoSupervisor} \\
-						{\textbf{RSP Panel:}}      & {\itshape \myRSPA}         \\
-						                           & {\itshape \myRSPB}         \\
-						%{\textbf{Submitted:}} & {\itshape \myTime}\\             
-					\end{tabular}
-				\end{minipage}
-			\end{center}
-			}
-			%
-			\bigskip
-			\vfill
-			{\titlepagefont\bfseries\itshape \myTime}
-		\end{center}
-	\end{titlepage}
-	\clearpage
-} % end of \afterpage{...} material
+\input{FrontBackmatter/Titlepage-\myTitlepageStyle}
