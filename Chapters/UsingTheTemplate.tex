@@ -108,7 +108,7 @@ A few settings near the top of \path{UCDThesis.tex} change how the whole thesis 
 \thesisdraftfalse
 \newcommand{\myTitlepageStyle}{navyband}
 \newcommand{\myChapterStyle}{modern}
-\newcommand{\myFont}{euler}
+\newcommand{\myFont}{crimson}
 \newcommand{\myOutput}{screen}
 \end{lstlisting}
 
@@ -126,11 +126,12 @@ A few settings near the top of \path{UCDThesis.tex} change how the whole thesis 
 	\item[Chapter headings.] \texttt{modern} puts ``Chapter 2'' in small capitals above a large
 	title, as in this chapter. \texttt{block} sets the chapter number in a navy square, and
 	\texttt{classic} is the original \texttt{classicthesis} look.
-	\item[Fonts.] Each option has maths to match the text. The sans serif options, which \ac{UCD}
-	recommends, are \texttt{euler} (the default, Libertinus Sans with upright Euler maths),
+	\item[Fonts.] Each option has maths to match the text, and the file lists them all: keep one
+	line uncommented. The serif options are \texttt{crimson} (the default), \texttt{bembo},
+	\texttt{times} and \texttt{cm} (Computer Modern). The sans serif options, which \ac{UCD}
+	recommends, are \texttt{euler} (Libertinus Sans with upright Euler maths),
 	\texttt{libertinus}, \texttt{fira}, \texttt{noto} and \texttt{gillsans} (in the style of
-	Gill Sans). The serif options are \texttt{bembo}, \texttt{crimson}, \texttt{times} and
-	\texttt{cm} (Computer Modern).
+	Gill Sans).
 	\item[Screen or print.] \texttt{print} makes a black-and-white version for printing: every
 	colour becomes grey, and links are black. Keep \texttt{screen} for the \ac{PDF} you submit
 	online.
@@ -146,8 +147,9 @@ A few settings near the top of \path{UCDThesis.tex} change how the whole thesis 
 
 The fonts, margins and citation style are set in a configuration file in the \path{tex/}
 folder. The body is
-set in Libertinus Sans at 12\,pt, which meets the \ac{UCD} recommendation of a sans-serif font of
-at least 11\,pt. Change these only if you are comfortable with LaTeX, and check the result
+set at 12\,pt, above the \ac{UCD} minimum of 11\,pt, in the font chosen with \texttt{\textbackslash
+myFont}. \ac{UCD} recommends a sans-serif font, so choose one of the sans serif options if your
+School expects it. Change the other settings only if you are comfortable with LaTeX, and check the result
 against the guidelines.
 
 % ----------------------------------------------------------------------------------------------------

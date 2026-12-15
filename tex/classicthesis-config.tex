@@ -389,7 +389,7 @@
 % are there for those whose School accepts them.
 %
 %   Sans serif:
-%   euler       Libertinus Sans with Hermann Zapf's upright Euler maths (the default)
+%   euler       Libertinus Sans with Hermann Zapf's upright Euler maths
 %   libertinus  Libertinus Sans; maths letters and operators in Libertinus Sans, symbols from
 %               Libertinus Math
 %   fira        Fira Sans with Fira Math (pdfLaTeX has no Fira Math: it uses the sans serif
@@ -401,7 +401,7 @@
 %   Serif:
 %   bembo       fbb, a free font in the style of Bembo, with newtxmath's Libertine maths
 %               (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX)
-%   crimson     Cochineal, a refinement of Crimson, with newtxmath's Cochineal maths
+%   crimson     Cochineal, a refinement of Crimson, with newtxmath's Cochineal maths (the default)
 %               (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX)
 %   times       STIX Two, a Times-style font, with STIX Two Math
 %   cm          Latin Modern, the standard LaTeX font (Computer Modern), with its own maths
@@ -412,7 +412,7 @@
 % The title page uses three font switches, defined here for every engine:
 %   \universityfont, \titlepagefont, \thesistitlefont
 % and matching text commands \textuniversityfont{...} etc.
-\providecommand{\myFont}{euler}
+\providecommand{\myFont}{crimson}
 \newif\ifSerifFont % set by the serif options, which make the body text serif
 % \ucdLoadFonts loads the fonts of the chosen option (before the code font, which some text
 % font packages would otherwise replace)
@@ -420,8 +420,8 @@
 \ifcsdef{ucdFont\myFont}{\csuse{ucdFont\myFont}}{%
 	\PackageError{UCDThesis}{Unknown font option '\myFont'}{Set \string\myFont\space in
 		UCDThesis.tex to one of: euler, libertinus, fira, noto, gillsans, bembo, crimson,
-		times, cm. Using euler for now.}%
-	\ucdFonteuler}}
+		times, cm. Using crimson for now.}%
+	\ucdFontcrimson}}
 \usepackage{amsthm}
 \ifPDFTeX
 	% pdfLaTeX: Type 1 fonts. \ucdFont<option> loads the fonts for each option.
@@ -463,6 +463,11 @@
 		\usepackage{lmodern}               % Latin Modern text, Computer Modern maths
 		\usepackage{amssymb}}              % \mathbb and the AMS symbols
 	\ucdLoadFonts
+	% with a serif body, sans serif text (as on the title page) is in Libertinus Sans
+	\ifSerifFont
+		\renewcommand{\sfdefault}{LibertinusSans-TLF}
+		\DeclareMathAlphabet{\mathsf}{T1}{LibertinusSans-TLF}{m}{n}
+	\fi
 	\usepackage[scale=0.85]{FiraMono}
 	\newcommand{\universityfont}{\fontfamily{Cabin-TLF}\selectfont}
 	\newcommand{\titlepagefont}{\fontfamily{EBGaramond-TLF}\selectfont}
@@ -530,7 +535,9 @@
 			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
 		\usepackage{unicode-math}
 		\setmathfont{LibertinusMath-Regular.otf}
-		\ucdMathLetters{fbb-Regular.otf}{fbb-Italic.otf}{fbb-Regular.otf}{}}
+		\ucdMathLetters{fbb-Regular.otf}{fbb-Italic.otf}{fbb-Regular.otf}{}
+		\setmathrm{fbb}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]}
 	\newcommand{\ucdFontcrimson}{%
 		\SerifFonttrue
 		\setmainfont{Cochineal}[Extension=.otf,
@@ -540,7 +547,9 @@
 		\setmathfont{STIXTwoMath-Regular.otf}[Scale=MatchLowercase]
 		\ucdMathLetters{Cochineal-Roman.otf}{Cochineal-Italic.otf}{Cochineal-Roman.otf}{}
 		\setmathfont{Cochineal-Italic.otf}[range={it/{Greek,greek}}]
-		\setmathfont{Cochineal-Roman.otf}[range={up/{Greek,greek}}]}
+		\setmathfont{Cochineal-Roman.otf}[range={up/{Greek,greek}}]
+		\setmathrm{Cochineal}[Extension=.otf,
+			UprightFont=*-Roman, BoldFont=*-Bold, ItalicFont=*-Italic]}
 	\newcommand{\ucdFonttimes}{%
 		\SerifFonttrue
 		\setmainfont{STIXTwoText}[Extension=.otf,
@@ -556,6 +565,11 @@
 		\usepackage{unicode-math}
 		\setmathfont{latinmodern-math.otf}}
 	\ucdLoadFonts
+	% with a serif body, sans serif text (as on the title page) is in Libertinus Sans
+	\ifSerifFont
+		\setsansfont{LibertinusSans}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic]
+	\fi
 	\setmonofont{FiraMono}[Scale=0.85, Extension=.otf,
 		UprightFont=*-Regular, BoldFont=*-Bold,
 		ItalicFont=*-Oblique, BoldItalicFont=*-BoldOblique]
