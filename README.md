@@ -205,16 +205,16 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 ## Fonts
 
-`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Every option is sans serif, as UCD recommends, and has maths that matches it, so a symbol such as *x* looks the same in a sentence and in an equation:
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. Every option is sans serif (or, for the Euler maths, close to it), as UCD recommends, and has maths that matches it, so a symbol such as *x* looks the same in a sentence and in an equation:
 
 | Option | Text | Maths |
 |---|---|---|
-| `libertinus` (default) | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
+| `euler` (default) | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not quite sans serif but sits well beside it |
+| `libertinus` | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
 | `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
-| `kp` | Kp-Fonts Sans | Kp-Fonts sans serif maths |
-| `euler` | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not sans serif but sits well beside it |
+| `noto` | Noto Sans | letters in Noto Sans (`notomath` with pdfLaTeX; with LuaLaTeX and XeLaTeX the other symbols come from TeX Gyre DejaVu Math) |
 
-All of them come with TeX Live and Overleaf, and work with all three engines. Code is in Fira Mono with every option. Fira Sans and Kp-Fonts are a little wider than Libertinus, so the same text takes a few more lines.
+All of them come with TeX Live and Overleaf, and work with all three engines. Code is in Fira Mono with every option. Fira Sans is a little wider than the others, so the same text takes a few more lines.
 
 ![The same page of maths in each of the four font options](docs/images/fonts.png)
 
