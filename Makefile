@@ -64,7 +64,7 @@ GS_OPTS = -sDEVICE=pdfwrite -dCompatibilityLevel=1.7 \
 	-dGrayImageResolution=$(COMPRESS_DPI) -dGrayImageDownsampleThreshold=1.0 \
 	-dDownsampleMonoImages=true -dMonoImageResolution=300
 
-.PHONY: help pdf all $(ENGINES) all-engines watch compress compress-only clean distclean
+.PHONY: help pdf all $(ENGINES) all-engines watch compress compress-only readme-images clean distclean
 
 all: pdf ## Build UCDThesis.pdf with the default engine (same as `make pdf`)
 
@@ -127,6 +127,9 @@ else
 		echo "Compressed: $(COMPRESSED), $$((after / 1024)) KB, down from $$((before / 1024)) KB (images at $(COMPRESS_DPI) dpi)"; \
 	fi | tee -a $(BUILD_LOG)
 endif
+
+readme-images: ## Render the sample pages shown in README.md into docs/images (needs poppler and ImageMagick)
+	@./tools/readme-images.sh
 
 clean: ## Remove auxiliary files and logs (keeps the PDFs)
 	-$(LATEXMK) -c $(PROJ).tex >/dev/null 2>&1
