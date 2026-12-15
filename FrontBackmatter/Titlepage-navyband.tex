@@ -11,6 +11,8 @@
 \else
 	\colorlet{bandfill}{UCDDarkBlue}\colorlet{bandtext}{white}\colorlet{bandsub}{white!82!UCDBlue}
 \fi
+% role labels (Head of School, ...): dark enough to read in print, lighter than the names
+\colorlet{titlelabel}{black!68}
 \begin{titlepage}
 	\singlespacing
 	% Band, university name, title and subtitle, drawn in the page background
@@ -21,11 +23,11 @@
 		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\color{bandtext}%
 			\titlepagefont\small\spacedallcaps{\myUni}}}%
 		% 1. Title and subtitle
-		\put(0.5\paperwidth,-9.1cm){\makebox(0,0)[b]{%
+		\put(0.5\paperwidth,-7.9cm){\makebox(0,0)[b]{%
 			\parbox[b]{0.8\paperwidth}{\centering\color{bandtext}\titlepagefont
 				{\fontsize{28}{34}\selectfont\myTitle\par}
-				\ifdetail{\mySubtitle}{\vspace{0.45cm}
-				{\Large\itshape\color{bandsub}\mySubtitle\par}}}}}%
+				\ifdetail{\mySubtitle}{\vspace{0.4cm}
+				{\large\itshape\color{bandsub}\mySubtitle\par}}}}}%
 	}%
 	\centering\sffamily
 	% start the text 0.75cm below the band, whatever the page geometry
@@ -47,15 +49,15 @@
 	% 6.-7. Head of School and supervisors
 	{\normalsize\renewcommand{\arraystretch}{1.3}%
 	\begin{tabular}{r@{\hspace{1em}}l}
-		{\color{Gray}Head of School}       & \myHOS          \\
-		{\color{Gray}Principal Supervisor} & \mySupervisor   \\
-		\ifdetail{\myCoSupervisor}{{\color{Gray}Co-supervisor} & \myCoSupervisor \\}
-		\ifdetail{\myRSPA}{{\color{Gray}Research Studies Panel} & \myRSPA \\}
-		\ifdetail{\myRSPB}{\ifdefempty{\myRSPA}{{\color{Gray}Research Studies Panel}}{} & \myRSPB \\}
+		{\color{titlelabel}Head of School}       & \myHOS          \\
+		{\color{titlelabel}Principal Supervisor} & \mySupervisor   \\
+		\ifdetail{\myCoSupervisor}{{\color{titlelabel}Co-supervisor} & \myCoSupervisor \\}
+		\ifdetail{\myRSPA}{{\color{titlelabel}Research Studies Panel} & \myRSPA \\}
+		\ifdetail{\myRSPB}{\ifdefempty{\myRSPA}{{\color{titlelabel}Research Studies Panel}}{} & \myRSPB \\}
 	\end{tabular}\par}
 	\vspace{1.0cm}
 	% 8. Month and year of submission
 	{\color{UCDDarkBlue}\spacedallcaps{\myTime}\par}
-	\ifdetail{\myResubmitted}{\vspace{0.15cm}{\normalsize\color{Gray}Resubmitted \myResubmitted\par}}
+	\ifdetail{\myResubmitted}{\vspace{0.15cm}{\normalsize\color{titlelabel}Resubmitted \myResubmitted\par}}
 	\vspace*{-0.6cm}
 \end{titlepage}
