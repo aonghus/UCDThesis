@@ -1,8 +1,25 @@
 # Template for the PhD thesis at University College Dublin (UCD)
 
+<p align="center">
+  <img src="docs/images/title.png" width="420" alt="Title page of the sample thesis: the title in white on a UCD navy band, with the UCD crest, the author, the degree statement, the School and the supervisors below">
+</p>
+
 **This template has not been reviewed or approved in any way by either UCD or the School of Computer Science**
 
 A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with the title page, front matter and layout that the UCD guidelines ask for. You don't need to be a LaTeX expert to use it: you mostly fill in one file of details and write your chapters.
+
+## Sample pages
+
+These come from the sample thesis that the template builds. Click a page to see it larger.
+
+| | | | |
+|:-:|:-:|:-:|:-:|
+| [<img src="docs/images/contents.png" width="180" alt="Table of contents">](docs/images/contents.png) | [<img src="docs/images/chapter.png" width="180" alt="Opening page of Chapter 1">](docs/images/chapter.png) | [<img src="docs/images/figure.png" width="180" alt="A page with a plot">](docs/images/figure.png) | [<img src="docs/images/algorithm.png" width="180" alt="A page with equations and an algorithm">](docs/images/algorithm.png) |
+| Contents | Chapter opening | Figure | Equations and algorithm |
+| [<img src="docs/images/table.png" width="180" alt="A page with a table">](docs/images/table.png) | [<img src="docs/images/listing.png" width="180" alt="A page with a Python code listing">](docs/images/listing.png) | [<img src="docs/images/photos.png" width="180" alt="A page with four photographs as sub-figures">](docs/images/photos.png) | [<img src="docs/images/print.png" width="180" alt="The figure page in the black-and-white print version">](docs/images/print.png) |
+| Table | Code listing | Sub-figures | Print version (black and white) |
+
+To refresh these images after changing the template, run `make readme-images` (it needs poppler and ImageMagick).
 
 ## Quick start
 
@@ -167,9 +184,7 @@ The template comes with four title page designs. Choose one with `\myTitlepageSt
 
 Every design lists the items in the order the UCD guidelines require. The navy band runs to the edge of the paper, so print the title page edge to edge (or have it trimmed); a home printer will leave a thin white border.
 
----
-![Title page designs: navyband, classic, contemporary, original](gfx/titlepage-styles.png)
----
+![Title page designs: navyband, classic, contemporary, original](docs/images/title-designs.png)
 
 ## Page layout
 
