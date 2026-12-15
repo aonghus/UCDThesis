@@ -28,15 +28,16 @@
 			{\thesistitlefont\Huge
 				\myTitle\par
 			}
+			\ifdetail{\mySubtitle}{\medskip{\thesistitlefont\Large\mySubtitle\par}}
 			\noindent\makebox[\linewidth]{\rule{\linewidth}{1pt}}
 			\bigskip% \bigskip \bigskip
 			\vspace{20pt}
 
 			{\titlepagefont
-			{\LARGE\itshape{\myName}}\\ % Your name
+			{\LARGE\itshape{\myName}}\ifdetail{\myQualifications}{{\Large\itshape, \myQualifications}}\\ % Your name
 			{{Student Number: \myStudentNumber}} % Your student number
 			\vfill
-			{\itshape\myTitleDeclaration} \\ \medskip % Thesis subtitle
+			{\itshape\myTitleDeclaration} \\ \medskip % "This thesis is submitted to ..."
 			\vfill
 			\textbf{\myDepartment}
 			\bigskip \bigskip
@@ -45,10 +46,10 @@
 					\begin{tabular}{rl}
 						{\textbf{Head of School:}} & {\itshape \myHOS}          \\
 						{\textbf{Supervisor:}}     & {\itshape \mySupervisor}   \\
-						{\textbf{Co-supervisor:}}  & {\itshape \myCoSupervisor} \\
-						{\textbf{RSP Panel:}}      & {\itshape \myRSPA}         \\
-						                           & {\itshape \myRSPB}         \\
-						%{\textbf{Submitted:}} & {\itshape \myTime}\\             
+						% Optional rows are left out when their field in thesis-details.tex is empty
+						\ifdetail{\myCoSupervisor}{{\textbf{Co-supervisor:}} & {\itshape \myCoSupervisor} \\}
+						\ifdetail{\myRSPA}{{\textbf{RSP Panel:}} & {\itshape \myRSPA} \\}
+						\ifdetail{\myRSPB}{\ifdefempty{\myRSPA}{\textbf{RSP Panel:}}{} & {\itshape \myRSPB} \\}
 					\end{tabular}
 				\end{minipage}
 			\end{center}
@@ -57,6 +58,7 @@
 			\bigskip
 			\vfill
 			{\titlepagefont\bfseries\itshape \myTime}
+			\ifdetail{\myResubmitted}{\\[\smallskipamount]{\titlepagefont\itshape Resubmitted: \myResubmitted}}
 		\end{center}
 	\end{titlepage}
 	\clearpage

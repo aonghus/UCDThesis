@@ -1,0 +1,169 @@
+% ****************************************************************************************************
+% Chapters/UsingTheTemplate.tex
+%
+% A worked example of the things most theses need: figures, tables, equations, citations,
+% cross-references, acronyms, footnotes, code and algorithms. Read it side by side with the PDF,
+% copy what you need into your own chapters, then remove its \include line from UCDThesis.tex.
+% ****************************************************************************************************
+
+% Every chapter starts with \chapter{Title} and a \label, so you can refer to it elsewhere with
+% \autoref{ch:using}. Labels never appear in the PDF; by convention they start with ch:, sec:,
+% fig:, tab:, eq: so you can tell them apart.
+\chapter{Using this Template}\label{ch:using}
+
+This chapter shows how to write the parts of a thesis that LaTeX handles for you. Open
+\texttt{Chapters/UsingTheTemplate.tex} next to the PDF to see how each part is written.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Sections and cross-references}\label{sec:using-refs}
+% ----------------------------------------------------------------------------------------------------
+% Chapters are divided into \section, \subsection and \subsubsection. Sections and subsections
+% are listed in the table of contents.
+
+Chapters are divided into sections and subsections. Refer to any numbered thing by its label:
+\autoref{ch:introduction} is the introduction, \autoref{sec:using-figures} is about figures and
+\autoref{tab:using-example} is a table. \verb|\autoref| writes the word (Chapter, Section,
+Figure\ldots) and the number, and makes a link. The numbers update by themselves when you
+reorder chapters.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Citations}\label{sec:using-citations}
+% ----------------------------------------------------------------------------------------------------
+% Each reference is an entry in FrontBackmatter/Bibliography.bib, such as
+%   @Book{knuth:1974, author = {Donald E. Knuth}, title = {...}, year = {1974}, ...}
+% and you cite it by its key, knuth:1974. Only cited entries appear in the bibliography.
+% The citation style (APA by default) is set in tex/classicthesis-config.tex.
+
+Each reference in \texttt{Bibliography.bib} has a key, and you cite it by that key. Use
+\verb|\autocite| for a citation in brackets \autocite{knuth:1974}, and \verb|\textcite| when the authors are part of the
+sentence: \textcite{cormen:2001} describe many algorithms. To cite several references at
+once, separate their keys with commas \autocite{bentley:1999,bringhurst:2002}.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Acronyms}\label{sec:using-acronyms}
+% ----------------------------------------------------------------------------------------------------
+% Acronyms are defined in the list in FrontBackmatter/Contents.tex, e.g.
+%   \acro{CF}{collaborative filtering}
+% \ac{CF} writes the full form the first time and the short form after that.
+
+The first time you use an acronym, \verb|\ac| writes it out in full: \ac{DRY}. After that it writes
+only the short form: \ac{DRY}. Only acronyms you use appear in the list of acronyms.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Equations}\label{sec:using-equations}
+% ----------------------------------------------------------------------------------------------------
+% Inline maths goes between $ signs. A numbered equation goes in an equation environment, with a
+% label so you can refer to it.
+
+Inline maths goes between dollar signs, as in $E = mc^2$. A displayed equation gets a number, and
+you refer to it as \autoref{eq:using-adjacency}:
+\begin{equation}
+	\mathbf{A} =
+	\begin{bmatrix}
+		\mathbf{0}   & \mathbf{R} \\
+		\mathbf{R}^T & \mathbf{0}
+	\end{bmatrix}
+	\label{eq:using-adjacency}
+\end{equation}
+Use \verb|equation*| for a display without a number, and \verb|align| for several lines lined up
+at the \verb|&| sign:
+\begin{align}
+	f(x) & = (x+1)^2       \\
+	     & = x^2 + 2x + 1.
+\end{align}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Figures}\label{sec:using-figures}
+% ----------------------------------------------------------------------------------------------------
+% Put image files (PDF, PNG or JPG) in the gfx folder and include them with \includegraphics.
+% The file extension can be left out. PDF is best for plots and diagrams, because it stays sharp.
+% [tbp] lets LaTeX place the figure at the top, bottom or on a page of floats, wherever it fits:
+% figures "float", so they won't always appear exactly where they are in the text.
+% The caption in [square brackets] is the short version for the list of figures.
+
+\autoref{fig:using-single} is a single image, and \autoref{fig:using-grid} is a grid of four, of
+which \autoref{fig:using-grid-b} is the second.
+
+\begin{figure}[tbp]
+	\centering
+	\includegraphics[width=0.6\linewidth]{gfx/example_1}
+	\caption[A single figure]{A single figure. The caption goes below the image, and the label
+		goes after the caption.}
+	\label{fig:using-single}
+\end{figure}
+
+% \subfloat[caption]{image} makes sub-figures (a), (b), ... each with its own caption.
+\begin{figure}[tbp]
+	\centering
+	\subfloat[First image.]{\includegraphics[width=.45\linewidth]{gfx/example_1}}
+	\quad
+	\subfloat[Second image.\label{fig:using-grid-b}]{\includegraphics[width=.45\linewidth]{gfx/example_2}}
+	\\
+	\subfloat[Third image.]{\includegraphics[width=.45\linewidth]{gfx/example_3}}
+	\quad
+	\subfloat[Fourth image.]{\includegraphics[width=.45\linewidth]{gfx/example_4}}
+	\caption[A grid of sub-figures]{A grid of sub-figures, each with its own caption.}
+	\label{fig:using-grid}
+\end{figure}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Tables}\label{sec:using-tables}
+% ----------------------------------------------------------------------------------------------------
+% Columns are separated by & and rows end with \\. tabularx's X column stretches to fill the
+% width; l, c and r columns are left-aligned, centred and right-aligned.
+% \toprule, \midrule and \bottomrule draw the horizontal lines. Avoid vertical lines.
+% Table captions go above the table.
+
+\autoref{tab:using-example} shows a table with a column that stretches to the text width.
+
+\begin{table}[tbp]
+	\centering
+	\caption[An example table]{An example table. Captions of tables go above them.}
+	\label{tab:using-example}
+	\begin{tabularx}{\textwidth}{Xrr}
+		\toprule
+		Method            & Accuracy & Time (s) \\
+		\midrule
+		Baseline          & 0.71     & 12       \\
+		Our method        & 0.84     & 15       \\
+		Our method, tuned & 0.86     & 41       \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Lists and footnotes}\label{sec:using-lists}
+% ----------------------------------------------------------------------------------------------------
+
+Bulleted lists use \verb|itemize| and numbered lists use \verb|enumerate|:
+\begin{itemize}
+	\item a first point;
+	\item a second point.\footnote{Footnotes are numbered automatically.}
+\end{itemize}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Code and algorithms}\label{sec:using-code}
+% ----------------------------------------------------------------------------------------------------
+% \lstinputlisting includes a source file as it is; the python style is defined in
+% tex/classicthesis-config.tex. For a short snippet, write it in a lstlisting environment instead.
+
+\autoref{lst:using-python} includes a Python file, and \autoref{alg:using-mergesort} is an
+algorithm written in pseudocode.
+
+\lstinputlisting[language=Python, style=python, caption={A Python function, read from a file.},
+	label=lst:using-python]{source.py}
+
+\begin{algorithm}[tbp]
+	\caption{Merge sort}\label{alg:using-mergesort}
+	\begin{algorithmic}[1]
+		\Function{MergeSort}{$A, i, j$}
+		\If{$j - i \leq 1$} \Comment{length $0$ or $1$, so already sorted}
+		\State \Return
+		\EndIf
+		\State $mid \gets \lfloor (i + j)/2 \rfloor$
+		\State \Call{MergeSort}{$A, i, mid$} \Comment{sort the left half}
+		\State \Call{MergeSort}{$A, mid, j$} \Comment{sort the right half}
+		\State \Call{Merge}{$A, i, mid, j$}
+		\EndFunction
+	\end{algorithmic}
+\end{algorithm}

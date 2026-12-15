@@ -2,7 +2,51 @@
 
 **This template has not been reviewed or approved in any way by either UCD or the School of Computer Science**
 
-Available on [Overleaf]()
+A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with the title page, front matter and layout that the UCD guidelines ask for. You don't need to be a LaTeX expert to use it: you mostly fill in one file of details and write your chapters.
+
+## Quick start
+
+**On Overleaf** (nothing to install)
+
+1. On this GitHub page, click **Code → Download ZIP**.
+2. In Overleaf, click **New Project → Upload Project** and choose the ZIP file.
+3. Open `thesis-details.tex` and fill in your name, title, degree, School, supervisors and date. Click **Recompile**: the title page now shows your details.
+4. Read `Chapters/UsingTheTemplate.tex` next to the PDF. It shows how to add figures, tables, equations, citations and acronyms.
+5. Write your chapters in the `Chapters` folder, and put your references in `FrontBackmatter/Bibliography.bib`.
+
+**On your own computer**
+
+You need a recent TeX Live (or MacTeX) installation. Download or clone this repository, follow steps 3 to 5 above, and run `make` in the top folder to build `UCDThesis.pdf`. See [Building the thesis](#building-the-thesis) for more.
+
+## Where to change what
+
+| I want to… | Edit |
+|---|---|
+| set my name, title, degree, School, supervisors, submission date | [`thesis-details.tex`](thesis-details.tex) |
+| write a chapter | the files in [`Chapters/`](Chapters) |
+| add, remove or reorder chapters | the `\include` lines in [`UCDThesis.tex`](UCDThesis.tex) (steps are in the comments there) |
+| see how to add figures, tables, equations, citations, code | [`Chapters/UsingTheTemplate.tex`](Chapters/UsingTheTemplate.tex) |
+| add images | put them in [`gfx/`](gfx) and use `\includegraphics` |
+| add references | [`FrontBackmatter/Bibliography.bib`](FrontBackmatter/Bibliography.bib) (Zotero, Mendeley and JabRef can export this) |
+| list my own publications | [`FrontBackmatter/MyPublications.bib`](FrontBackmatter/MyPublications.bib) |
+| write the abstract, acknowledgements, collaborations, dedication | the matching file in [`FrontBackmatter/`](FrontBackmatter) |
+| add acronyms | the `acronym` list in [`FrontBackmatter/Contents.tex`](FrontBackmatter/Contents.tex) |
+| leave out an optional page (collaborations, publications, dedication…) | put a `%` at the start of its `\include` line in [`UCDThesis.tex`](UCDThesis.tex) |
+| show line numbers in drafts | change `\thesisdraftfalse` to `\thesisdrafttrue` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
+| choose the title page design, heading style, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
+| change the citation style, fonts, colours or other settings | [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) (for those comfortable with LaTeX) |
+
+## Before you submit
+
+- [ ] Check `UCDThesis.tex` has `\thesisdraftfalse` (no line numbers) and `\myOutput` set to `screen`, and that there is no `\includeonly` line left in use.
+- [ ] Check every field in `thesis-details.tex`: the degree, the School(s), the Head of School, all supervisors, and the month and year of submission (also used on the declaration). Add the resubmission date if you are resubmitting.
+- [ ] Remove the `\include{Chapters/UsingTheTemplate}` line, and any example text left in the chapters and front matter (the dedication and acknowledgements in particular).
+- [ ] Leave out the collaborations and publications pages if they don't apply to you.
+- [ ] Check the abstract is about 300 words.
+- [ ] Check the log has no undefined references or citations: they show as **??** or a citation key in bold in the PDF.
+- [ ] Read the UCD guidelines below once more, and ask your supervisor about any School-specific rules.
+
+## The UCD guidelines
 
 Before you start with this template, please have a look at this page: [Guidelines for Preparation, Submission, Examination and Dissemination of Research Degree Theses](https://www.ucd.ie/graduatestudies/t4media/Guidelines_Preparation_Submission_Examination_Dissemination_Research_Degree_Theses_March2025.pdf). It will give you some important background information concerning the presentation of your thesis. 
 
@@ -13,7 +57,7 @@ As far as I can tell, UCD do not provide a latex template and it is up to you to
 The UCD guidelines for how the PhD thesis should be prepared are concise and not overly restrictive. This template should be suitable for use by any School in UCD.
 
 >
->- Layout: Layout: Margins at the binding edge shall be not less than 30mm and other margins not less than 20mm. One-and-a-half spacing shall be used, except for indented quotations and footnotes, where single spacing may be used.
+>- Layout: Margins at the binding edge shall be not less than 30mm and other margins not less than 20mm. One-and-a-half spacing shall be used, except for indented quotations and footnotes, where single spacing may be used.
 >- Font: The recommended font shall be a sans serif font (including Arial, Helvetica, Tahoma or Trebuchet) and shall not be less than 11pt. Footnotes shall not be less than 9pt.
 >- Page Numbering: Pages shall be numbered consecutively throughout the substantive text of the thesis, including appendices. Prefacing pages shall also be numbered consecutively, but utilising the Roman numeral format (i., ii., iii., iv., v., etc.). Page numbers shall be right justified at the bottom of the page. If there is more than one volume, each volume shall carry its own pagination.
 >- Title Page: The title page of every volume shall give the following information in the order listed:
@@ -47,7 +91,7 @@ And finally, each School will have their own guidelines and customs and you shou
 I can't support [ClassicThesis](https://ctan.org/pkg/classicthesis?lang=en), but there is plenty of information about how to customise it online. 
 
 
-If you want to customise any of the settings, the place to start is [tex/classicthesis-config.tex](tex/classicthesis-config.tex). The main file is `UCDThesis.tex` which `\includes` the files for each section. The first thing you will do is modify the `Personal Data` in [`tex/classicthesis-config.tex`](https://github.com/aonghus/UCDThesis/blob/65a4b7afa6cd8e38e2b4d8f5cab1b7f95f8adccc/tex/classicthesis-config.tex#L46).
+Your details go in [`thesis-details.tex`](thesis-details.tex). If you want to customise other settings, such as fonts, colours or the citation style, the place to start is [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex). The main file is `UCDThesis.tex`, which `\include`s the files for each part of the thesis.
 
 
 [Overleaf](https://www.overleaf.com/learn) has some excellent documentation to get you started with latex.
@@ -106,7 +150,7 @@ Overleaf's free plan stops any compile that takes longer than 10 seconds, so spe
 
 ## Title page
 
-The template comes with four title page designs. Choose one with `\myTitlepageStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex):
+The template comes with four title page designs. Choose one with `\myTitlepageStyle` near the top of [`UCDThesis.tex`](UCDThesis.tex):
 
 | Style | Look |
 |---|---|
@@ -123,11 +167,11 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 ## Page layout
 
-The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\linenumbers` in `UCDThesis.tex`.
+The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
 ## Chapter headings
 
-`\myChapterStyle` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) sets the look of chapter and section headings:
+`\myChapterStyle`, near the top of [`UCDThesis.tex`](UCDThesis.tex), sets the look of chapter and section headings:
 
 | Style | Look |
 |---|---|
@@ -137,7 +181,7 @@ The body is set at 12pt in Libertinus Sans with one-and-a-half line spacing, on 
 
 ## Printing in black and white
 
-Set `\myOutput` to `print` in [`tex/classicthesis-config.tex`](tex/classicthesis-config.tex) to make a version for a black-and-white printer: every colour becomes grey, and links, citations and URLs are black. On the `navyband` title page the band is left white, with black type and a rule beneath it. Photographs and the UCD crest keep their colours. Leave it at `screen` for the PDF you submit online.
+Set `\myOutput` to `print`, near the top of [`UCDThesis.tex`](UCDThesis.tex), to make a version for a black-and-white printer: every colour becomes grey, and links, citations and URLs are black. On the `navyband` title page the band is left white, with black type and a rule beneath it. Photographs and the UCD crest keep their colours. Leave it at `screen` for the PDF you submit online.
 
 ## FAQ 
 
