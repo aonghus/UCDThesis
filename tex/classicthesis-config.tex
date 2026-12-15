@@ -49,36 +49,24 @@
 
 
 % ****************************************************************************************************
-% 2. Personal data and user ad-hoc commands (insert your own data here)
+% 2. Personal data: these are set in thesis-details.tex, in the top folder. Edit them there.
 % ****************************************************************************************************
-\newcommand{\myTitle}{A Theoretical Framework for Modern Machine Learning\xspace}
-\newcommand{\mySubtitle}{A thesis about some advances in modern machine learning\xspace}
-\newcommand{\myDegree}{PhD\xspace}
-\newcommand{\myStudentNumber}{18201111\xspace}
-\newcommand{\myName}{Eolas MacDalta\xspace}
-\newcommand{\myProf}{Put name here\xspace}
-\newcommand{\myOtherProf}{Put name here\xspace}
-\newcommand{\mySupervisor}{Prof. A.N Supervisor\xspace}
-\newcommand{\myCoSupervisor}{Prof. A.N CoSupervisor\xspace}
-\newcommand{\myFaculty}{Put data here\xspace}
-\newcommand{\myHOS}{Prof. H. O'Scoil\xspace}
-\newcommand{\myRSPA}{Prof. A. B. RSPHead\xspace}
-\newcommand{\myRSPB}{Prof. B. C. RSPB\xspace}
-\newcommand{\myDepartment}{School of Computer Science\xspace}
-%\newcommand{\myTitleDeclaration}{A thesis submitted to University College Dublin in fulfilment of the requirements for the degree of Doctor of Philosophy\xspace}
-\newcommand{\myTitleDeclaration}{This thesis is submitted to University College Dublin in fulfilment of the requirements for the degree of Doctor of Philosophy\xspace}
-%\newcommand{\myFaculty}{Put data here\xspace}
-\newcommand{\myUni}{University College Dublin\xspace}
-\newcommand{\myLocation}{University College Dublin\xspace}
-\newcommand{\myTime}{January 2024\xspace}
-% Title page design: navyband, classic, contemporary or original
-% (see FrontBackmatter/Titlepage.tex)
-\providecommand{\myTitlepageStyle}{navyband}
-% Chapter and section headings: modern, block or classic (see tex/ucd-style.tex)
-\providecommand{\myChapterStyle}{modern}
-% Output: screen (colour links) or print (black and white, for printing)
-\providecommand{\myOutput}{screen}
-\newcommand{\myVersion}{version 1.0\xspace}
+\input{thesis-details}
+
+% \ifdetail{\macro}{text} prints the text only when the field \macro is not empty. The title
+% page uses it to leave out optional lines, such as the co-supervisor.
+\usepackage{etoolbox}
+\newcommand{\ifdetail}[2]{\ifdefempty{#1}{}{#2}}
+
+% The sentence UCD requires on the title page, built from the degree in thesis-details.tex
+\newcommand{\myTitleDeclaration}{This thesis is submitted to \myUni{} in fulfilment of the
+	requirements for the degree of \myDegree}
+
+% Appearance: these are chosen near the top of UCDThesis.tex. The defaults below apply if a
+% choice is missing there.
+\providecommand{\myTitlepageStyle}{navyband}  % navyband, classic, contemporary or original
+\providecommand{\myChapterStyle}{modern}      % modern, block or classic (see tex/ucd-style.tex)
+\providecommand{\myOutput}{screen}            % screen or print
 
 
 % ********************************************************************
@@ -294,8 +282,8 @@
 	urlcolor=CTurl, linkcolor=CTlink, citecolor=CTcitation, %pagecolor=RoyalBlue,%
 	%urlcolor=Black, linkcolor=Black, citecolor=Black, %pagecolor=Black,%
 	pdftitle={\myTitle},%
-	pdfauthor={\textcopyright\ \myName, \myUni, \myFaculty},%
-	pdfsubject={},%
+	pdfauthor={\myName},%
+	pdfsubject={\myTitleDeclaration},%
 	pdfkeywords={},%
 	pdfproducer={LaTeX with hyperref and classicthesis}%
 }
@@ -326,6 +314,8 @@
 		\renewcommand*{\sectionautorefname}{Section}%
 		\renewcommand*{\subsectionautorefname}{Section}%
 		\renewcommand*{\subsubsectionautorefname}{Section}%
+		\renewcommand*{\algorithmautorefname}{Algorithm}%
+		\renewcommand*{\lstlistingautorefname}{Listing}%
 	}%
 	\addto\extrasngerman{%
 		\renewcommand*{\paragraphautorefname}{Absatz}%
@@ -339,6 +329,8 @@
 	}%
 	% Fix to getting autorefs for subfigures right (thanks to Belinda Vogt for changing the definition)
 	\providecommand{\subfigureautorefname}{\figureautorefname}%
+	\providecommand{\algorithmautorefname}{Algorithm}%
+	\providecommand{\lstlistingautorefname}{Listing}%
 }{\relax}
 \makeatother
 

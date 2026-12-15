@@ -1,16 +1,14 @@
 %*******************************************************
 % Titlepage
-% The design is chosen with \myTitlepageStyle in tex/classicthesis-config.tex:
+% The design is chosen with \myTitlepageStyle near the top of UCDThesis.tex:
 %   navyband      UCD navy band with the title in white (default)
 %   classic       centred, EB Garamond, letterspaced capitals
 %   contemporary  flush left in the body sans, UCD blue accent
 %   original      the earlier design of this template
 % Each design lists the items in the order UCD's guidelines require.
 %*******************************************************
-% Fields that may be empty (see the personal data): the matching line is left out.
-\providecommand{\ifdetail}[2]{\ifdefempty{#1}{}{#2}}
-\providecommand{\myQualifications}{}
-\providecommand{\myResubmitted}{}
+% The details come from thesis-details.tex. Optional fields that are left empty are left out
+% (\ifdetail is defined in tex/classicthesis-config.tex).
 % The new designs use a wider, centred text block than the body pages.
 \ifdefstring{\myTitlepageStyle}{original}{%
 	\input{FrontBackmatter/Titlepage-original}%
