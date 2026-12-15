@@ -3,7 +3,8 @@
 %
 % An example background chapter for the sample thesis, written to show how mathematics looks in
 % this template: inline and displayed maths, Greek, calligraphic and blackboard-bold letters,
-% sums, integrals, matrices, multi-line derivations, cases, and theorems with proofs.
+% sums, integrals, matrices, multi-line derivations, cases, and theorems with proofs. It also has a
+% TikZ diagram of a neural network, two algorithms, logic and inference rules.
 % The comments explain the LaTeX for each. Replace this chapter with your own.
 %
 % Theorem-like environments (theorem, lemma, proposition, corollary, definition, example,
@@ -12,9 +13,10 @@
 % ****************************************************************************************************
 \chapter{Background}\label{ch:background}
 
-This chapter reviews the three strands of theory on which the rest of the thesis builds: the
-classical theory of generalisation, the kernel view of wide neural networks, and a description of
-stochastic optimisation borrowed from statistical physics. We fix notation as we go, following
+This chapter reviews the theory on which the rest of the thesis builds: the classical theory of
+generalisation, neural networks and how they are trained, the kernel view of wide networks, a
+description of stochastic optimisation borrowed from statistical physics, and the computational
+limits of learning. We fix notation as we go, following
 \autoref{tab:intro-notation}.
 
 % ----------------------------------------------------------------------------------------------------
@@ -112,6 +114,165 @@ class.
 observations of \autoref{sec:intro-motivation}: a class rich enough to fit random labels has
 $\mathrm{Rad}_n(\mathcal{G})$ close to its largest value, and the bound becomes vacuous
 \autocite{zhang:2017}.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Neural networks}\label{sec:bg-networks}
+% ----------------------------------------------------------------------------------------------------
+% Superscripts in brackets, W^{(l)}, number the layers. align numbers each line; the second &
+% pair of each line gives a column for the range of l. \odot is the elementwise product.
+
+A feedforward network of depth $L$ alternates affine maps with a fixed nonlinearity $\phi$,
+applied to each coordinate. Starting from $h^{(0)} = x$, layer $l$ computes
+\begin{align}
+	z^{(l)} & = W^{(l)} h^{(l-1)} + b^{(l)}, & l & = 1, \dots, L,
+	\label{eq:bg-preactivation} \\
+	h^{(l)} & = \phi\bigl(z^{(l)}\bigr),     & l & = 1, \dots, L - 1,
+	\label{eq:bg-activation}
+\end{align}
+and the network returns $f_\theta(x) = z^{(L)}$. The parameters are
+$\theta = \bigl(W^{(l)}, b^{(l)}\bigr)_{l=1}^{L}$, with weights
+$W^{(l)} \in \mathbb{R}^{d_l \times d_{l-1}}$ and biases $b^{(l)} \in \mathbb{R}^{d_l}$, where
+$d_l$ is the width of layer $l$. \autoref{fig:bg-network} draws a small network with $L = 3$.
+Common choices of $\phi$ are the \ac{ReLU}, the logistic sigmoid and the hyperbolic tangent,
+\begin{equation}
+	\phi(z) = \max\{0, z\},
+	\qquad
+	\sigma(z) = \frac{1}{1 + e^{-z}},
+	\qquad
+	\tanh(z) = \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}} = 2\sigma(2z) - 1 .
+	\label{eq:bg-activations}
+\end{equation}
+
+% A diagram drawn with TikZ (loaded in tex/classicthesis-config.tex). The [...] after
+% \begin{tikzpicture} defines styles: x and y set the grid, and "neuron" is the look of a circle.
+% \foreach repeats a command; \node[style] (name) at (x, y) {text} places a node, and
+% \draw (a) -- (b) joins two nodes. Change the numbers to change the size of each layer.
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+			x=2.8cm, y=1.05cm,
+			neuron/.style={circle, draw=UCDDarkBlue, thick, fill=UCDBlue!12,
+					minimum size=8.5mm, inner sep=0pt, font=\small},
+			input/.style={neuron, fill=white},
+			output/.style={neuron, fill=UCDBlue!35},
+			edge/.style={-{Stealth[length=3pt]}, draw=UCDDarkBlue!40},
+			layer/.style={font=\small, text=UCDDarkBlue, align=center},
+		]
+		\foreach \i in {1, 2, 3}
+		\node[input] (x\i) at (0, 2 - \i) {$x_{\i}$};
+		\foreach \j in {1, ..., 4} {
+				\node[neuron] (a\j) at (1, 2.5 - \j) {$h^{(1)}_{\j}$};
+				\node[neuron] (b\j) at (2, 2.5 - \j) {$h^{(2)}_{\j}$};
+			}
+		\node[output] (y) at (3, 0) {$\hat{y}$};
+		\foreach \i in {1, 2, 3} \foreach \j in {1, ..., 4} \draw[edge] (x\i) -- (a\j);
+		\foreach \i in {1, ..., 4} \foreach \j in {1, ..., 4} \draw[edge] (a\i) -- (b\j);
+		\foreach \i in {1, ..., 4} \draw[edge] (b\i) -- (y);
+		\node[layer] at (0, 2.5) {input};
+		\node[layer] at (1, 2.5) {hidden\\layer 1};
+		\node[layer] at (2, 2.5) {hidden\\layer 2};
+		\node[layer] at (3, 2.5) {output};
+		\foreach \l/\x in {1/0.5, 2/1.5, 3/2.5}
+		\node[layer] at (\x, -2.2) {$W^{(\l)}, b^{(\l)}$};
+	\end{tikzpicture}
+	\caption[A feedforward network with two hidden layers]{A feedforward network with three
+		inputs, two hidden layers of width four and one output ($L = 3$). Each arrow carries one
+		entry of a weight matrix; each hidden unit applies \eqref{eq:bg-preactivation} and then
+		\eqref{eq:bg-activation}.}
+	\label{fig:bg-network}
+\end{figure}
+
+Even one hidden layer is enough, in principle, to represent any reasonable function.
+
+\begin{theorem}[Universal approximation, \textcite{cybenko:1989}]\label{thm:bg-universal}
+	Let $\sigma$ be a continuous function with $\sigma(t) \to 1$ as $t \to \infty$ and
+	$\sigma(t) \to 0$ as $t \to -\infty$. For every continuous $g \colon [0,1]^d \to \mathbb{R}$
+	and every $\varepsilon > 0$ there are a width $N$ and parameters
+	$\alpha_j, b_j \in \mathbb{R}$, $w_j \in \mathbb{R}^d$ such that
+	\begin{equation*}
+		\sup_{x \in [0,1]^d} \, \Biggl\lvert \, \sum_{j=1}^{N} \alpha_j \,
+		\sigma\bigl(w_j^\top x + b_j\bigr) - g(x) \Biggr\rvert < \varepsilon .
+	\end{equation*}
+\end{theorem}
+
+The theorem says nothing about how large $N$ must be, nor how to find the parameters. In
+practice they are found by gradient descent, which needs the gradient of the loss with respect
+to every weight. For classification into $K$ classes the output $z = z^{(L)} \in \mathbb{R}^K$
+is turned into probabilities by the softmax, and the loss is the cross-entropy,
+\begin{equation}
+	\operatorname{softmax}(z)_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}},
+	\qquad
+	\ell(z, y) = -\log \operatorname{softmax}(z)_y ,
+	\label{eq:bg-cross-entropy}
+\end{equation}
+and expanding the logarithm gives $\ell(z, y) = -z_y + \log \sum_{k} e^{z_k}$. The gradient is
+therefore simply $\nabla_z \ell(z, y) = \operatorname{softmax}(z) - e_y$, where $e_y$ is the
+$y$-th standard basis vector. The gradients for the earlier layers follow by the chain rule,
+organised so that no product is computed twice.
+
+\begin{proposition}[Backpropagation]\label{prop:bg-backprop}
+	Write $\delta^{(l)} = \partial \ell / \partial z^{(l)} \in \mathbb{R}^{d_l}$ for the error at
+	layer $l$. Then $\delta^{(L)} = \nabla_z \ell\bigl(z^{(L)}, y\bigr)$,
+	\begin{gather}
+		\delta^{(l)} = \phi'\bigl(z^{(l)}\bigr) \odot \bigl(W^{(l+1)}\bigr)^{\!\top}
+		\delta^{(l+1)}, \qquad l = L-1, \dots, 1,
+		\label{eq:bg-backprop-delta} \\
+		\frac{\partial \ell}{\partial W^{(l)}} = \delta^{(l)} \bigl(h^{(l-1)}\bigr)^{\!\top},
+		\qquad
+		\frac{\partial \ell}{\partial b^{(l)}} = \delta^{(l)} .
+		\label{eq:bg-backprop-grad}
+	\end{gather}
+\end{proposition}
+
+\begin{proof}
+	By \eqref{eq:bg-preactivation} and \eqref{eq:bg-activation}, $z^{(l)}_i$ affects the loss only
+	through the pre-activations of the next layer,
+	\begin{equation*}
+		z^{(l+1)}_k = \sum_{i=1}^{d_l} W^{(l+1)}_{ki} \, \phi\bigl(z^{(l)}_i\bigr) + b^{(l+1)}_k ,
+	\end{equation*}
+	so the chain rule gives
+	\begin{equation*}
+		\delta^{(l)}_i
+		= \sum_{k=1}^{d_{l+1}} \frac{\partial \ell}{\partial z^{(l+1)}_k}
+		\frac{\partial z^{(l+1)}_k}{\partial z^{(l)}_i}
+		= \phi'\bigl(z^{(l)}_i\bigr) \sum_{k=1}^{d_{l+1}} W^{(l+1)}_{ki} \, \delta^{(l+1)}_k ,
+	\end{equation*}
+	which is \eqref{eq:bg-backprop-delta} written out. Since
+	$\partial z^{(l)}_i / \partial W^{(l)}_{ij} = h^{(l-1)}_j$ and
+	$\partial z^{(l)}_i / \partial b^{(l)}_i = 1$, the same rule gives
+	\eqref{eq:bg-backprop-grad}.
+\end{proof}
+
+\autoref{alg:bg-backprop} turns \autoref{prop:bg-backprop} into a procedure. It is the method
+of \textcite{rumelhart:1986}, and a special case of reverse-mode automatic differentiation: the
+backward pass costs about as much as the forward pass, however many parameters the network has.
+
+% \Ensure states what the algorithm returns, \Comment adds a note at the right, and \If ... \EndIf
+% is a conditional. See the algorithm in Chapter 1 for the other commands.
+\begin{algorithm}[htbp]
+	\caption{Backpropagation for one training example}\label{alg:bg-backprop}
+	\begin{algorithmic}[1]
+		\Require example $(x, y)$, parameters $\bigl(W^{(l)}, b^{(l)}\bigr)_{l=1}^{L}$
+		\Ensure the gradients $\partial \ell / \partial W^{(l)}$ and
+		$\partial \ell / \partial b^{(l)}$ for every layer
+		\State $h^{(0)} \gets x$
+		\For{$l = 1, \dots, L$} \Comment{forward pass}
+		\State $z^{(l)} \gets W^{(l)} h^{(l-1)} + b^{(l)}$
+		\If{$l < L$}
+		\State $h^{(l)} \gets \phi\bigl(z^{(l)}\bigr)$
+		\EndIf
+		\EndFor
+		\State $\delta^{(L)} \gets \nabla_z \ell\bigl(z^{(L)}, y\bigr)$ \Comment{backward pass}
+		\For{$l = L, \dots, 1$}
+		\State $\partial \ell / \partial W^{(l)} \gets \delta^{(l)} \bigl(h^{(l-1)}\bigr)^{\top}$
+		and $\partial \ell / \partial b^{(l)} \gets \delta^{(l)}$
+		\If{$l > 1$}
+		\State $\delta^{(l-1)} \gets \phi'\bigl(z^{(l-1)}\bigr) \odot
+			\bigl(W^{(l)}\bigr)^{\top} \delta^{(l)}$
+		\EndIf
+		\EndFor
+	\end{algorithmic}
+\end{algorithm}
 
 % ----------------------------------------------------------------------------------------------------
 \section{Kernels and wide networks}\label{sec:bg-kernels}
@@ -255,10 +416,165 @@ $\beta^{-1} \log Z_\beta$ plays the role of a capacity: in the PAC-Bayesian boun
 \eqref{eq:bg-kl-identity} replaces the Rademacher complexity of \autoref{thm:bg-uniform}.
 
 % ----------------------------------------------------------------------------------------------------
+\section{Learnability and computation}\label{sec:bg-computation}
+% ----------------------------------------------------------------------------------------------------
+% Logic symbols: \forall, \exists, \land, \lor, \lnot, \vdash and \models. \mathsf gives the
+% sans-serif names of complexity classes, and \textsc the small capitals of problem names.
+
+So far we have asked how much data a learner needs and assumed it can always find the hypothesis
+it is looking for. Theoretical computer science separates these two questions. The first is made
+precise by the \ac{PAC} model of \textcite{valiant:1984}, in the agnostic form given by
+\textcite{shalev:2014}.
+
+\begin{definition}[\acs{PAC} learnability]\label{def:bg-pac}
+	A class $\mathcal{F}$ is \emph{agnostically \ac{PAC} learnable} if there are an algorithm $A$
+	and a sample size $n_{\mathcal{F}} \colon (0,1)^2 \to \mathbb{N}$ such that
+	% split breaks one numbered equation over several lines; & marks where the lines align.
+	\begin{equation}
+		\begin{split}
+			& \forall \varepsilon, \delta \in (0,1) \;\;
+			\forall \mathcal{D} \;\;
+			\forall n \ge n_{\mathcal{F}}(\varepsilon, \delta) \colon \\
+			& \qquad \Pr_{S \sim \mathcal{D}^n} \Bigl[ R\bigl(A(S)\bigr)
+				\le \inf_{f \in \mathcal{F}} R(f) + \varepsilon \Bigr] \ge 1 - \delta .
+		\end{split}
+		\label{eq:bg-pac}
+	\end{equation}
+	It is \emph{efficiently} learnable if, in addition, $A$ runs in time polynomial in
+	$1/\varepsilon$, $1/\delta$ and the size of an example.
+\end{definition}
+
+\autoref{thm:bg-uniform} settles the statistical half of \eqref{eq:bg-pac} for many classes:
+when $\mathrm{Rad}_n(\mathcal{G})$ decays like $n^{-1/2}$, \ac{ERM} succeeds with a sample of size
+of order $\varepsilon^{-2} \log(1/\delta)$. The computational half is a different matter, and is
+measured against the standard complexity classes,
+\begin{equation}
+	\mathsf{P} \subseteq \mathsf{NP} \subseteq \mathsf{PSPACE} \subseteq \mathsf{EXPTIME},
+	\qquad
+	\mathsf{P} \neq \mathsf{EXPTIME},
+	\label{eq:bg-classes}
+\end{equation}
+where the separation on the right is the time hierarchy theorem; which of the inclusions on the
+left are strict is open. The prototypical $\mathsf{NP}$-complete problem is \ac{SAT}
+\autocite{cook:1971}: given a formula in conjunctive normal form,
+\begin{equation}
+	\varphi = \bigwedge_{i=1}^{m} \, \bigvee_{j=1}^{k_i} \lambda_{ij},
+	\qquad
+	\text{each literal } \lambda_{ij} \in \{x_1, \lnot x_1, \dots, x_d, \lnot x_d\},
+	\label{eq:bg-cnf}
+\end{equation}
+decide whether $\exists \, a \in \{0,1\}^d$ with $a \models \varphi$, that is, whether some
+assignment of truth values satisfies it. For example,
+$(x_1 \lor \lnot x_2) \land (x_2 \lor x_3) \land (\lnot x_1 \lor \lnot x_3)$ is satisfied by
+$x_1 = x_2 = 1$, $x_3 = 0$. Training even a tiny network is as hard as \ac{SAT}.
+
+\begin{theorem}[\textcite{blum:1992}]\label{thm:bg-np-hard}
+	The following problem is $\mathsf{NP}$-complete. \textsc{Training a 3-node network}: given
+	examples $(x_i, y_i)_{i=1}^{n}$ with $x_i \in \{0,1\}^d$ and $y_i \in \{-1, +1\}$, decide
+	whether some network of two hidden linear threshold units and one linear threshold output
+	unit classifies every example correctly.
+\end{theorem}
+
+% proof takes an optional name in [square brackets], here "Proof sketch".
+\begin{proof}[Proof sketch]
+	The problem is in $\mathsf{NP}$: guess which hidden unit fires on each example, and a linear
+	program finds weights consistent with the guess, if there are any, in polynomial time.
+	Hardness is shown by a polynomial-time reduction from \textsc{Set splitting}, a known
+	$\mathsf{NP}$-complete problem: each element of the ground set becomes a negative example,
+	each subset a positive one, and the two hidden units of a consistent network split every
+	subset.
+\end{proof}
+
+\autoref{thm:bg-np-hard} is a worst-case statement about exact training. It does not contradict
+the success of gradient descent on large networks, but it shows that any explanation of that
+success must use the structure of real data, or the fact that we only ask for a good network
+rather than the best one.
+
+The standard exact method for \ac{SAT}, \autoref{alg:bg-dpll}, is the procedure of
+\textcite{davis:1962} in a simplified form. Write $\varphi|_{\lambda}$ for the result of making
+the literal $\lambda$ true: clauses containing $\lambda$ are removed, and $\lnot \lambda$ is
+deleted from the others.
+
+% \Function{Name}{arguments} ... \EndFunction defines a named procedure, and \Call{Name}{...}
+% calls it, so a recursive algorithm can be written as it is usually described.
+\begin{algorithm}[htbp]
+	\caption{The DPLL procedure for satisfiability}\label{alg:bg-dpll}
+	\begin{algorithmic}[1]
+		\Function{DPLL}{$\varphi$} \Comment{$\varphi$ is a set of clauses}
+		\While{$\varphi$ contains a clause with a single literal $\lambda$}
+		\State $\varphi \gets \varphi|_{\lambda}$ \Comment{unit propagation}
+		\EndWhile
+		\If{$\varphi$ contains the empty clause}
+		\State \Return \textsc{false}
+		\ElsIf{$\varphi$ has no clauses}
+		\State \Return \textsc{true}
+		\EndIf
+		\State choose a variable $x$ that occurs in $\varphi$
+		\State \Return $\Call{DPLL}{\varphi|_{x}} \lor \Call{DPLL}{\varphi|_{\lnot x}}$
+		\EndFunction
+	\end{algorithmic}
+\end{algorithm}
+
+\begin{proposition}\label{prop:bg-dpll}
+	\autoref{alg:bg-dpll} terminates, and returns \textsc{true} if and only if $\varphi$ is
+	satisfiable.
+\end{proposition}
+
+\begin{proof}
+	Each step of unit propagation, and each recursive call, removes at least one variable from
+	$\varphi$, so the procedure terminates. If $\{\lambda\}$ is a clause, every satisfying
+	assignment makes $\lambda$ true, so $\varphi$ is satisfiable if and only if
+	$\varphi|_{\lambda}$ is. A formula with an empty clause is unsatisfiable, and one with no
+	clauses is satisfied by every assignment. Otherwise every assignment gives $x$ one of its two
+	values, so $\varphi$ is satisfiable if and only if $\varphi|_{x}$ or $\varphi|_{\lnot x}$ is.
+	Induction on the number of variables completes the proof.
+\end{proof}
+
+In the worst case \autoref{alg:bg-dpll} explores all $2^d$ assignments, as we should expect of
+any algorithm for an $\mathsf{NP}$-complete problem unless $\mathsf{P} = \mathsf{NP}$.
+
+Logic also gives a precise language for the programs that compute networks. In the simply typed
+$\lambda$-calculus, types are built from a base type by the grammar
+$\tau ::= \iota \mid \tau \to \tau$, and a judgement $\Gamma \vdash e : \tau$ says that the
+term $e$ has type $\tau$ when its free variables have the types listed in $\Gamma$. The
+judgements are derived by three inference rules, each concluding the judgement below its line
+from those above it:
+% mathpartir: \inferrule*[right=Name]{premises}{conclusion}. Separate premises with \\, and
+% separate rules with \and inside a mathpar environment, which spaces them out across the page.
+\begin{mathpar}
+	\inferrule*[right=Var]{x : \tau \in \Gamma}{\Gamma \vdash x : \tau}
+	\and
+	\inferrule*[right=Abs]{\Gamma, x : \sigma \vdash e : \tau}
+	{\Gamma \vdash \lambda x{:}\sigma .\, e : \sigma \to \tau}
+	\and
+	\inferrule*[right=App]{\Gamma \vdash e_1 : \sigma \to \tau \\ \Gamma \vdash e_2 : \sigma}
+	{\Gamma \vdash e_1 \, e_2 : \tau}
+\end{mathpar}
+Rules stack into derivation trees. The tree below shows that the term which returns its first
+argument has type $\sigma \to \tau \to \sigma$:
+% A derivation tree is an \inferrule whose premise is itself an \inferrule.
+\begin{mathpar}
+	\inferrule*[right=Abs]{
+		\inferrule*[right=Abs]{
+			\inferrule*[right=Var]{x : \sigma \in \{x : \sigma, \, y : \tau\}}
+			{x : \sigma, \, y : \tau \vdash x : \sigma}
+		}{x : \sigma \vdash \lambda y{:}\tau .\, x : \tau \to \sigma}
+	}{\vdash \lambda x{:}\sigma .\, \lambda y{:}\tau .\, x : \sigma \to \tau \to \sigma}
+\end{mathpar}
+Read with types as propositions, the same tree is a natural-deduction proof of
+$A \to (B \to A)$, an instance of the Curry--Howard correspondence. Typed languages of this kind
+are how automatic differentiation is made precise: \autoref{alg:bg-backprop} becomes a
+transformation of well-typed programs that provably preserves their types.
+
+% ----------------------------------------------------------------------------------------------------
 \section{Summary}\label{sec:bg-summary}
 % ----------------------------------------------------------------------------------------------------
 
 Uniform convergence (\autoref{thm:bg-uniform}) explains generalisation through the size of the
 model class, the kernel view (\autoref{prop:bg-ntk-dynamics}) through the geometry of training
 in a fixed feature space, and the physical view (\autoref{lem:bg-free-energy}) through the
-balance between loss and entropy. The chapters that follow combine these three views.
+balance between loss and entropy. Networks can represent almost any function
+(\autoref{thm:bg-universal}) and backpropagation makes their gradients cheap
+(\autoref{prop:bg-backprop}), yet finding the best network is $\mathsf{NP}$-hard
+(\autoref{thm:bg-np-hard}). The chapters that follow combine these views to explain why
+gradient descent nonetheless finds networks that generalise.
