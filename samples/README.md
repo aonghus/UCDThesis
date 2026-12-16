@@ -1,0 +1,32 @@
+# Font options
+
+`\myFont`, near the top of [`UCDThesis.tex`](../UCDThesis.tex), chooses the font for the text and the maths. The file lists every option as a commented line; uncomment the one you want, and comment out the rest. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation.
+
+The default is `crimson`, which is a serif font. UCD *recommends* a sans serif font, so check what your School expects; the first eleven options below are sans serif.
+
+| Option | Text | Maths |
+|---|---|---|
+| `euler` | Libertinus Sans | Hermann Zapf's upright Euler maths, which is not quite sans serif but sits well beside it |
+| `libertinus` | Libertinus Sans | letters in Libertinus Sans, symbols from Libertinus Math |
+| `fira` | Fira Sans | Fira Math (with pdfLaTeX, which has no Fira Math: the sans serif maths of `newtxsf`, with letters and digits in Fira Sans) |
+| `noto` | Noto Sans | letters in Noto Sans (`notomath` with pdfLaTeX; with LuaLaTeX and XeLaTeX the other symbols come from TeX Gyre DejaVu Math) |
+| `gillsans` | Gillius ADF No2, a free font in the style of Gill Sans | letters in Gillius, symbols from `newtxsf` (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX) |
+| `helvet` | Helvetica: URW Nimbus Sans (pdfLaTeX) or TeX Gyre Heros (LuaLaTeX, XeLaTeX), both free clones | letters in Helvetica, symbols from `newtxsf` (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX) |
+| `tgheros` | TeX Gyre Heros, another Helvetica clone | as for `helvet` |
+| `biolinum` | Linux Biolinum | letters in Libertinus Sans (pdfLaTeX) or Biolinum (LuaLaTeX, XeLaTeX), symbols from Libertinus Math |
+| `iwona` | Iwona | Iwona's own maths (pdfLaTeX); Iwona letters with Fira Math symbols (LuaLaTeX, XeLaTeX) |
+| `paratype` | PT Sans | letters in PT Sans, symbols as for `helvet` |
+| `lato` | Lato | letters in Lato, symbols as for `helvet` |
+| `bembo` (serif) | fbb, a free font in the style of Bembo | the Libertine maths of `newtxmath`, which fbb's author recommends (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX) |
+| `crimson` (serif, default) | Cochineal, a refinement of Crimson | the Cochineal maths of `newtxmath` (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX) |
+| `times` (serif) | STIX Two, in the style of Times | STIX Two Math |
+| `cm` (serif) | Latin Modern, the standard LaTeX font (Computer Modern) | Computer Modern / Latin Modern Math |
+
+This folder has the sample thesis built with each option, as `UCDThesis-<font>.pdf`, for example [`UCDThesis-libertinus.pdf`](UCDThesis-libertinus.pdf). `make font-samples`, run in the top folder, rebuilds them.
+
+Bembo, Gill Sans, Helvetica and Times New Roman are commercial fonts that don't come with LaTeX, so `bembo`, `gillsans`, `helvet` and `times` use free fonts in the same style. `helvet` and `tgheros` are two clones of the same design, so they look almost identical. All of the fonts come with TeX Live and Overleaf, and each option works with all three engines. Code is in Fira Mono with every option. A few notes on particular fonts:
+- Fira Sans is a little wider than the others, so the same text takes a few more lines.
+- Gillius has no small capitals, so running heads are in lower case.
+- Gillius also lacks a few accented letters, such as ć.
+
+![The same page of maths in each font option](../docs/images/fonts.png)
