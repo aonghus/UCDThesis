@@ -119,14 +119,6 @@
 \usepackage[export]{adjustbox}
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
 \usepackage{xspace} % to get the spacing after macros right
-\PassOptionsToPackage{printonlyused,smaller}{acronym}
-\usepackage{acronym} % nice macros for handling all acronyms in the thesis
-%\renewcommand{\bflabel}[1]{{#1}\hfill} % fix the list of acronyms --> no longer working
-%\renewcommand*{\acsfont}[1]{\textsc{#1}}
-%\renewcommand*{\aclabelfont}[1]{\acsfont{#1}}
-%\def\bflabel#1{{#1\hfill}}
-\def\bflabel#1{{\acsfont{#1}\hfill}}
-\def\aclabelfont#1{\acsfont{#1}}
 % ****************************************************************************************************
 % aidisclose sets the optional statement on the use of generative AI (FrontBackmatter/AIDisclosure.tex).
 % autobib=false: the statement cites nothing, so it needs no bibliography file of its own.
@@ -651,3 +643,34 @@
 \theoremstyle{remark}
 \sharedtheorem{remark}{Remark}
 \providecommand*{\theoremautorefname}{Theorem}
+
+% ****************************************************************************************************
+% Acronyms, glossary and symbols (glossaries-extra with bib2gls, the approach of NOVAthesis).
+% The entries are in three files in FrontBackmatter: Acronyms.bib, Glossary.bib and Symbols.bib.
+% Use an entry in the text with \gls{key}; the lists, printed in FrontBackmatter/Contents.tex,
+% show only the entries you use, each with the pages where it appears.
+% The build runs bib2gls (it comes with TeX Live and needs Java; Overleaf has both), set up in
+% .latexmkrc.
+% glossaries-extra must be loaded after hyperref, which classicthesis loads.
+% ****************************************************************************************************
+\usepackage[
+	record,          % entries come from the .bib files, through bib2gls
+	acronym,         % a list of acronyms
+	symbols,         % a list of symbols
+	nogroupskip,     % no gap between the letters of the alphabet in the lists
+	stylemods,       % better list layouts
+	shortcuts=ac,    % \ac, \acs, \acl, \acp, ... still work, as in the acronym package
+]{glossaries-extra}
+\usepackage{needspace} % \needspace in FrontBackmatter/Contents.tex keeps a list's heading with its entries
+\setabbreviationstyle[acronym]{long-short}  % first use: long form (short form)
+% Read the entries you use from each file. loc-prefix writes "p." or "pp." before the page numbers.
+\GlsXtrLoadResources[src={FrontBackmatter/Acronyms}, type=acronym, loc-prefix={p.,pp.}]
+\GlsXtrLoadResources[src={FrontBackmatter/Glossary}, type=main, loc-prefix={p.,pp.}]
+\GlsXtrLoadResources[src={FrontBackmatter/Symbols}, type=symbols, loc-prefix={p.,pp.}]
+% Layout of the lists: the term in bold, then its description, then its pages.
+\setglossarystyle{long}
+\setlength{\glsdescwidth}{0.55\linewidth}
+\renewcommand*{\glsnamefont}[1]{\textbf{#1}}
+\renewcommand*{\GlsXtrFormatLocationList}[1]{\enspace{\small(#1)}}
+% Running heads of the lists in the style of the rest of the front matter
+\renewcommand*{\glossarymark}[1]{\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}}

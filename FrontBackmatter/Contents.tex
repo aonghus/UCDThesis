@@ -52,25 +52,23 @@
     \vspace{8ex}
 
     %*******************************************************
-    % Acronyms
+    % Acronyms, symbols and glossary
+    % The entries are in FrontBackmatter/Acronyms.bib, Symbols.bib and Glossary.bib. Each list
+    % shows only the entries you use with \gls{key}. If you don't need a list, put a % in front
+    % of its line.
     %*******************************************************
-    %\phantomsection
+    \needspace{0.3\textheight}
     \pdfbookmark[1]{Acronyms}{acronyms}
-    \markboth{\spacedlowsmallcaps{Acronyms}}{\spacedlowsmallcaps{Acronyms}}
-    \chapter*{Acronyms}
-    \begin{acronym}[UMLX]
-        % Your acronyms: \acro{short form}{full form}. Use them in the text with \ac{short form}.
-        % Only the ones you use are listed. The [UMLX] above is the widest short form, for alignment.
-        \acro{ERM}{empirical risk minimisation}
-        \acro{ML}{machine learning}
-        \acro{NTK}{neural tangent kernel}
-        \acro{PAC}{probably approximately correct}
-        \acro{PDF}{Portable Document Format}
-        \acro{RSP}{Research Studies Panel}
-        \acro{ReLU}{rectified linear unit}
-        \acro{SAT}{Boolean satisfiability}
-        \acro{SGD}{stochastic gradient descent}
-        \acro{UCD}{University College Dublin}
-    \end{acronym}
+    \printunsrtglossary[type=acronym, title=Acronyms]
+
+    \vspace{8ex}
+    \needspace{0.3\textheight} % start the list on a new page if less than this is left
+    \pdfbookmark[1]{Symbols}{symbols}
+    \printunsrtglossary[type=symbols, title=Symbols]
+
+    \vspace{8ex}
+    \needspace{0.3\textheight}
+    \pdfbookmark[1]{Glossary}{glossary}
+    \printunsrtglossary[type=main, title=Glossary]
 
 \endgroup

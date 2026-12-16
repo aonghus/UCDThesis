@@ -1,0 +1,38 @@
+% Encoding: UTF-8
+% ****************************************************************************************************
+% FrontBackmatter/Glossary.bib: terms for the glossary, one @entry each.
+%
+%   @entry{key,
+%     name        = {term},
+%     description = {what it means}
+%   }
+%
+% Use them in the text with \gls{key}, which writes the term and links it to the glossary;
+% \glspl{key} gives the plural. To link other words to an entry, write \glslink{key}{other words}.
+% Only the terms you use appear in the glossary, in alphabetical order.
+% If a name starts with a command, such as \LaTeX, add  sort = {latex}  so it sorts as a word.
+% ****************************************************************************************************
+
+@entry{doubledescent,
+  name        = {double descent},
+  description = {The pattern in which the test error of a model first falls, then rises, then
+                 falls again as the number of parameters grows past the number of training
+                 examples}
+}
+
+@entry{generalisationgap,
+  name        = {generalisation gap},
+  description = {The difference between the risk of a model on new data and its average loss on
+                 the training data}
+}
+
+@entry{implicitbias,
+  name        = {implicit bias},
+  description = {The preference of a training algorithm for some solutions over others that fit
+                 the training data equally well, without any explicit penalty}
+}
+
+@entry{interpolation,
+  name        = {interpolation},
+  description = {Fitting the training data exactly, so that the training loss is zero}
+}
