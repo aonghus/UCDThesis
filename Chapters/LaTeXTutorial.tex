@@ -271,8 +271,9 @@ author--year style of the American Psychological Association; \autoref{tab:tutor
 \begin{table}[htbp]
 	\caption{Citation commands.}
 	\label{tab:tutorial-cite}
-	\centering\small\setlength{\tabcolsep}{4pt}
-	\begin{tabular}{ll}
+	\centering\small
+	% tabularx: the X column takes the rest of the line and wraps if a font is wide
+	\begin{tabularx}{\linewidth}{lX}
 		\toprule
 		Command                            & Result                                    \\
 		\midrule
@@ -283,7 +284,7 @@ author--year style of the American Psychological Association; \autoref{tab:tutor
 		\cs{citeauthor\{belkin:2019\}}     & \citeauthor{belkin:2019}                  \\
 		\cs{citeyear\{belkin:2019\}}       & \citeyear{belkin:2019}                    \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \begin{texexample}
