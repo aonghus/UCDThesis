@@ -74,7 +74,11 @@
 \renewcommand{\cftpartfont}{\color{CTtitle}}
 \renewcommand{\cftpartpresnum}{\spacedlowsmallcaps{\partname}\ \scshape}
 \setlength{\cftpartnumwidth}{5em}
-\renewcommand{\cftpartinitnumwidth}[1]{}
+% tocloft 3.0 (TeX Live 2026) sizes the box to the number with \cftpartinitnumwidth; turn that
+% off. Older versions, as on Overleaf, don't have it and use \cftpartnumwidth as it is.
+\ifdefined\cftpartinitnumwidth
+	\renewcommand{\cftpartinitnumwidth}[1]{}
+\fi
 % the title in normal case: classicthesis's \spacedlowsmallcaps here caught microtype's
 % \leftprotrusion instead of the title
 \renewcommand{\cftpartaftersnumb}{}
