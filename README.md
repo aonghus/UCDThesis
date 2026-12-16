@@ -214,7 +214,7 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 `\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths. The file lists every option as a commented line; uncomment the one you want, and comment out the rest. Each option has maths that matches the text, so a symbol such as *x* looks the same in a sentence and in an equation.
 
-The default is `crimson`, which is a serif font. UCD *recommends* a sans serif font, so check what your School expects; the first eleven options below are sans serif.
+The default is `crimson`, which is a serif font. UCD *recommends* a sans serif font, so check what your School expects; the first eleven options below are sans serif. If you want a sans serif font, my recommendation is `libertinus` (Libertinus Sans).
 
 | Option | Text | Maths |
 |---|---|---|
