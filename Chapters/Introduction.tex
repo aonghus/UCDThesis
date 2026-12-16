@@ -15,9 +15,10 @@
 % ch:, sec:, fig:, tab:, eq: or alg:, so you can tell them apart.
 \chapter{Introduction}\label{ch:introduction}
 
-% \ac{ML} writes "machine learning (ML)" the first time and "ML" after that. The acronyms are
-% defined in the list in FrontBackmatter/Contents.tex.
-Over the past decade, \ac{ML} has moved from a specialist tool to a technology that shapes how
+% \gls{ML} writes "machine learning (ML)" the first time and "ML" after that. The acronyms are
+% defined in FrontBackmatter/Glossary.tex, with the symbols and glossary terms, which are used
+% the same way, with \gls.
+Over the past decade, \gls{ML} has moved from a specialist tool to a technology that shapes how
 images are recognised, text is translated and scientific data are analysed. Much of this progress
 has come from deep neural networks: models with millions or billions of parameters, trained by
 simple gradient methods on large datasets. Their success in practice has run well ahead of our
@@ -33,7 +34,7 @@ not seen.
 % The keys are those of the entries in FrontBackmatter/Bibliography.bib.
 
 Classical statistical learning theory \autocite{vapnik:1998,shalev:2014} offers a clear account
-of generalisation. In this account, a model chosen by \ac{ERM} generalises when its capacity is
+of generalisation. In this account, a model chosen by \gls{ERM} generalises when its capacity is
 small compared with the amount of training data, and a model rich enough to fit any labelling of
 its training set should be expected to overfit. Modern practice contradicts this picture.
 \textcite{zhang:2017} showed that standard image classifiers can fit training sets whose labels
@@ -42,8 +43,8 @@ labels. The capacity of the model alone cannot explain the difference.
 
 A second puzzle concerns the shape of the test error itself. The classical bias--variance trade-off
 predicts a U-shaped curve: test error falls as a model grows, then rises again as it begins to
-overfit. \textcite{belkin:2019} observed that, once a model is large enough to interpolate its
-training data, the test error can fall a second time, a pattern they called \emph{double descent}.
+overfit. \textcite{belkin:2019} observed that, once a model is large enough to \glslink{interpolation}{interpolate} its
+training data, the test error can fall a second time, a pattern they called \gls{doubledescent}.
 It has since been found across a wide range of models and datasets
 \autocite{nakkiran:2020}. \autoref{fig:intro-double-descent} reproduces it in a small experiment.
 
@@ -64,9 +65,9 @@ It has since been found across a wide range of models and datasets
 
 These observations suggest that the training algorithm, and not only the model class, decides which
 of the many functions that fit the data is learned. Gradient descent appears to carry an
-\emph{implicit bias} towards solutions that generalise
+\gls{implicitbias} towards solutions that generalise
 \autocite{soudry:2018}, and in some regimes the training of a very wide network can be described
-exactly by a fixed kernel, the \ac{NTK} \autocite{jacot:2018}. Overfitting can even be
+exactly by a fixed kernel, the \gls{NTK} \autocite{jacot:2018}. Overfitting can even be
 \emph{benign}: a model can interpolate noisy data and still predict
 well \autocite{bartlett:2020}. Each of these results explains part of the picture. What is missing
 is a framework that connects them.
@@ -104,11 +105,11 @@ is judged by its \emph{risk}, the expected loss on a new example, but it can onl
 	\hat{R}_n(\theta) = \frac{1}{n} \sum_{i=1}^{n} \ell(f_\theta(x_i), y_i).
 	\label{eq:intro-risk}
 \end{equation}
-The \emph{generalisation gap} $R(\theta) - \hat{R}_n(\theta)$ measures how far the second
+The \gls{generalisationgap} $R(\theta) - \hat{R}_n(\theta)$ measures how far the second
 quantity in \autoref{eq:intro-risk} can be trusted as an estimate of the first. Most of the models
-in this thesis are trained by gradient descent with step size $\eta$, as in
+in this thesis are trained by gradient descent with step size \gls{eta}, as in
 \autoref{alg:intro-gd}.\footnote{In practice, the full gradient is usually replaced by an
-estimate on a small random batch of examples. This is \ac{SGD}. We return to the difference in
+estimate on a small random batch of examples. This is \gls{SGD}. We return to the difference in
 \autoref{ch:maintopicb}.}
 
 % An algorithm, written in pseudocode with the algpseudocode package. \State starts a line,

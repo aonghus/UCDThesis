@@ -1,0 +1,49 @@
+% ****************************************************************************************************
+% FrontBackmatter/AIDisclosure.tex
+%
+% A statement of how generative AI tools were used in the work.
+%
+% THIS PAGE IS OPTIONAL. It is not one of the pages the UCD thesis guidelines require. Keep it if
+% your School or supervisor asks for one, or if you want to be open about how you used AI tools;
+% otherwise put a % in front of its \include line in UCDThesis.tex.
+%
+% The statement is set by the aidisclose package (loaded in tex/classicthesis-config.tex), which
+% follows the GAIDeT taxonomy of tasks that can be delegated to generative AI. To fill it in:
+%   - mark each task you delegated with \AIDactivate{key}; the keys are listed below and in the
+%     package manual (texdoc aidisclose). The website https://aidisclose.org can generate
+%     these lines for you: choose "Generate Only Snippet" and paste the result here.
+%   - list the tools you used with \AIDtoolsUsed{...}, or leave it empty, \AIDtoolsUsed{}, to
+%     state that you used none;
+%   - add any explanation in AIDcomment environments.
+% The text is about you, the author, and uses \myName from thesis-details.tex.
+% ****************************************************************************************************
+
+% Tasks delegated to AI. Some of the keys (see the manual for all of them):
+%   c:idea  idea generation              l:srch  searching the literature
+%   l:sum   summarising the literature   m:des   experimental design
+%   s:gen   code generation              s:debug debugging code
+%   d:anl   data analysis                d:viz   plotting and charting
+%   w:draft drafting text                w:poly  polishing and editing text
+%   w:tra   translation                  w:ref   formatting citations
+\AIDactivate{l:srch}
+\AIDactivate{s:debug}
+\AIDactivate{w:poly}
+\AIDactivate{w:ref}
+
+% The tools you used, separated by commas. Leave the braces empty if you used none.
+\AIDtoolsUsed{ChatGPT, Claude, GitHub Copilot}
+
+% Optional comments, numbered (AIDcomment) or not (AIDcomment*).
+\begin{AIDcomment*}
+All derivations, proofs, experiments and conclusions in this thesis are my own. Suggestions from
+AI tools were checked against the cited sources before use.
+\end{AIDcomment*}
+
+\pdfbookmark[0]{Use of Generative AI}{aidisclosure}
+\chapter*{Use of Generative AI}
+\markboth{\spacedlowsmallcaps{Use of Generative AI}}{\spacedlowsmallcaps{Use of Generative AI}}
+\thispagestyle{empty}
+% The * leaves out the package's own heading, since the \chapter* above gives one.
+% ncols sets the number of columns in the checklist of tasks.
+% (\hfuzz hides a harmless 1pt overfull warning from each row of the checklist.)
+{\hfuzz=2pt \AIDrenderDeclaration*[ncols=2]{\myName}}

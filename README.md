@@ -30,7 +30,7 @@ To refresh these images after changing the template, run `make readme-images` (i
 1. On this GitHub page, click **Code → Download ZIP**.
 2. In Overleaf, click **New Project → Upload Project** and choose the ZIP file.
 3. Open `thesis-details.tex` and fill in your name, title, degree, School, supervisors and date. Click **Recompile**: the title page now shows your details.
-4. Read Chapter 2, *Using this Template*, in the PDF, with `Chapters/UsingTheTemplate.tex` open beside it. It explains how the template works. Chapter 1 is an example introduction for the sample thesis: its source (`Chapters/Introduction.tex`) shows figures, tables, equations, citations, acronyms and an algorithm in use, with a comment on each.
+4. Read Chapter 2, *Using this Template*, in the PDF, with `Chapters/UsingTheTemplate.tex` open beside it. It explains how the template works. Chapter 1 is an example introduction for the sample thesis: its source (`Chapters/Introduction.tex`) shows figures, tables, equations, citations, acronyms and an algorithm in use, with a comment on each. Chapter 3, *A Short LaTeX Tutorial*, shows the LaTeX you will use most, each example as code and then as it appears in the PDF.
 5. Write your chapters in the `Chapters` folder, and put your references in `FrontBackmatter/Bibliography.bib`.
 
 **On your own computer**
@@ -49,7 +49,8 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | add references | [`FrontBackmatter/Bibliography.bib`](FrontBackmatter/Bibliography.bib) (Zotero, Mendeley and JabRef can export this) |
 | list my own publications | [`FrontBackmatter/MyPublications.bib`](FrontBackmatter/MyPublications.bib) |
 | write the abstract, acknowledgements, collaborations, dedication | the matching file in [`FrontBackmatter/`](FrontBackmatter) |
-| add acronyms | the `acronym` list in [`FrontBackmatter/Contents.tex`](FrontBackmatter/Contents.tex) |
+| add acronyms, symbols or glossary terms | [`FrontBackmatter/Glossary.tex`](FrontBackmatter/Glossary.tex); use them in the text with `\gls{key}` |
+| declare how I used generative AI (optional) | [`FrontBackmatter/AIDisclosure.tex`](FrontBackmatter/AIDisclosure.tex); see [below](#statement-on-the-use-of-generative-ai-optional) |
 | leave out an optional page (collaborations, publications, dedication…) | put a `%` at the start of its `\include` line in [`UCDThesis.tex`](UCDThesis.tex) |
 | show line numbers in drafts | change `\thesisdraftfalse` to `\thesisdrafttrue` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
 | choose the title page design, heading style, fonts, or a black-and-white print version | `\myTitlepageStyle`, `\myChapterStyle`, `\myFont` and `\myOutput` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
@@ -59,7 +60,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 
 - [ ] Check `UCDThesis.tex` has `\thesisdraftfalse` (no line numbers) and `\myOutput` set to `screen`, and that there is no `\includeonly` line left in use.
 - [ ] Check every field in `thesis-details.tex`: the degree, the School(s), the Head of School, all supervisors, and the month and year of submission (also used on the declaration). Add the resubmission date if you are resubmitting.
-- [ ] Remove the `\include{Chapters/UsingTheTemplate}` line, and replace the example introduction, abstract, acknowledgements and dedication, and any placeholder text left in the chapters.
+- [ ] Remove the `\include{Chapters/UsingTheTemplate}` and `\include{Chapters/LaTeXTutorial}` lines, and replace the example introduction, abstract, acknowledgements and dedication, and any placeholder text left in the chapters.
 - [ ] Leave out the collaborations and publications pages if they don't apply to you.
 - [ ] Check the abstract is about 300 words.
 - [ ] Check the log has no undefined references or citations: they show as **??** or a citation key in bold in the PDF.
@@ -117,6 +118,12 @@ Your details go in [`thesis-details.tex`](thesis-details.tex). If you want to cu
 
 
 I tried to follow the UCD guidelines as closely as possible. If you have any improvements or suggestions for this template, feel free to contact me: [aonghus.lawlor@ucd.ie](mailto:aonghus.lawlor@ucd.ie). 
+
+## Statement on the use of generative AI (optional)
+
+The sample thesis includes a page that declares how generative AI tools were used in the work: [`FrontBackmatter/AIDisclosure.tex`](FrontBackmatter/AIDisclosure.tex), placed after the Declaration. **It is not a required part of a UCD thesis**: the UCD guidelines don't ask for it. Keep it if your School or supervisor asks for one, or if you want to be open about how you used these tools; otherwise put a `%` in front of its `\include` line in `UCDThesis.tex`.
+
+The page is set by the [`aidisclose`](https://ctan.org/pkg/aidisclose) package, which comes with TeX Live. It follows the GAIDeT taxonomy of research tasks that can be delegated to AI: you tick the tasks you used AI for with `\AIDactivate{...}`, list the tools with `\AIDtoolsUsed{...}` (or leave it empty to state that you used none), and add comments if you wish. The website [aidisclose.org](https://aidisclose.org) builds these lines for you: fill in the form, choose *Generate Only Snippet*, and paste the result into `AIDisclosure.tex`.
 
 ## Building the thesis
 
@@ -258,3 +265,6 @@ Set `\myOutput` to `print`, near the top of [`UCDThesis.tex`](UCDThesis.tex), to
 
 * Aonghus Lawlor
 
+## Credits
+
+The statement on the use of generative AI, the approach to acronyms, symbols and the glossary (`glossaries-extra`, here sorted by LaTeX itself with `\makenoidxglossaries`, so nothing else needs installing), and the topics of the LaTeX tutorial chapter follow the [NOVAthesis](https://github.com/joaomlourenco/novathesis) template by João M. Lourenço. They were rewritten for this template rather than copied, since NOVAthesis is under the LaTeX Project Public License and this template under the GPL.

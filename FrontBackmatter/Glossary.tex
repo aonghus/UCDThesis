@@ -1,0 +1,61 @@
+% ****************************************************************************************************
+% FrontBackmatter/Glossary.tex: your acronyms, symbols and glossary terms.
+%
+% Define each entry once here, with a key, and use it in the text with \gls{key}. The lists in
+% the front matter (printed in FrontBackmatter/Contents.tex) show only the entries you use, in
+% alphabetical order, with the pages where they appear. Nothing needs installing: LaTeX itself
+% sorts the lists, over two runs of the build.
+%
+% Useful commands:
+%   \gls{key}     the entry; an acronym is written in full the first time, as "long (short)"
+%   \glspl{key}   the plural          \Gls{key}  with a capital letter, to start a sentence
+%   \glsxtrshort{key}, \glsxtrlong{key}   always the short or the long form of an acronym
+% The order of the entries in this file does not matter.
+% ****************************************************************************************************
+
+% ----- Acronyms: \newacronym{key}{short form}{long form} --------------------------------------------
+\newacronym{APA}{APA}{American Psychological Association}
+\newacronym{ERM}{ERM}{empirical risk minimisation}
+\newacronym{ML}{ML}{machine learning}
+\newacronym{NTK}{NTK}{neural tangent kernel}
+\newacronym{PAC}{PAC}{probably approximately correct}
+\newacronym{PDF}{PDF}{Portable Document Format}
+\newacronym{ReLU}{ReLU}{rectified linear unit}
+\newacronym{RSP}{RSP}{Research Studies Panel}
+\newacronym{SAT}{SAT}{Boolean satisfiability}
+\newacronym{SGD}{SGD}{stochastic gradient descent}
+\newacronym{UCD}{UCD}{University College Dublin}
+
+% ----- Symbols ----------------------------------------------------------------------------------------
+% type=symbols puts the entry in the list of symbols. Give every symbol a sort key, its name in
+% words: without one the list would be sorted by the LaTeX code of the symbol.
+\newglossaryentry{beta}{type=symbols, sort={beta},
+	name={\ensuremath{\beta}},
+	description={inverse temperature of the Langevin dynamics}}
+\newglossaryentry{eta}{type=symbols, sort={eta},
+	name={\ensuremath{\eta}},
+	description={step size of gradient descent}}
+\newglossaryentry{hypothesisclass}{type=symbols, sort={F},
+	name={\ensuremath{\mathcal{F}}},
+	description={class of hypotheses from which a model is chosen}}
+\newglossaryentry{risk}{type=symbols, sort={R},
+	name={\ensuremath{R(f)}},
+	description={risk, the expected loss of $f$ on new data}}
+
+% ----- Glossary terms ---------------------------------------------------------------------------------
+% If a name starts with a command, such as \LaTeX, add  sort={latex}  so it sorts as a word.
+\newglossaryentry{doubledescent}{
+	name={double descent},
+	description={The pattern in which the test error of a model first falls, then rises, then
+		falls again as the number of parameters grows past the number of training examples}}
+\newglossaryentry{generalisationgap}{
+	name={generalisation gap},
+	description={The difference between the risk of a model on new data and its average loss on
+		the training data}}
+\newglossaryentry{implicitbias}{
+	name={implicit bias},
+	description={The preference of a training algorithm for some solutions over others that fit
+		the training data equally well, without any explicit penalty}}
+\newglossaryentry{interpolation}{
+	name={interpolation},
+	description={Fitting the training data exactly, so that the training loss is zero}}

@@ -13,11 +13,11 @@
 
 \chapter{Using this Template}\label{ch:using}
 
-This chapter explains how to write a thesis with the \ac{UCD} thesis template. It is part of the
+This chapter explains how to write a thesis with the \gls{UCD} thesis template. It is part of the
 sample thesis so that you can see the result and the source side by side: open this chapter's
-file in the \path{Chapters/} folder next to the \ac{PDF}. You don't need to know much LaTeX to use
+file in the \path{Chapters/} folder next to the \gls{PDF}. You don't need to know much LaTeX to use
 the template. For most of your thesis you will write plain text in the chapter files, and the
-template takes care of the layout that the \ac{UCD} guidelines ask for.
+template takes care of the layout that the \gls{UCD} guidelines ask for.
 
 % ----------------------------------------------------------------------------------------------------
 \section{Getting started}\label{sec:using-start}
@@ -25,13 +25,13 @@ template takes care of the layout that the \ac{UCD} guidelines ask for.
 
 \begin{enumerate}
 	\item Fill in \path{thesis-details.tex}: your name, the thesis title, the degree, your
-	School, your supervisors and the month you will submit. Build the \ac{PDF}, and the title page
+	School, your supervisors and the month you will submit. Build the \gls{PDF}, and the title page
 	shows your details (\autoref{sec:using-details}).
 	\item Choose the look of the thesis with the settings at the top of \path{UCDThesis.tex}
 	(\autoref{sec:using-settings}). The defaults are a good start.
 	\item Write your chapters in the \path{Chapters/} folder, and put your references in
 	\path{FrontBackmatter/Bibliography.bib} (\autoref{sec:using-writing}).
-	\item Build the \ac{PDF} on Overleaf or on your own computer (\autoref{sec:using-building}).
+	\item Build the \gls{PDF} on Overleaf or on your own computer (\autoref{sec:using-building}).
 \end{enumerate}
 
 % ----------------------------------------------------------------------------------------------------
@@ -67,7 +67,7 @@ The thesis is split into small files, so you rarely need to look at more than on
 
 \path{UCDThesis.tex} is the main file: it is the one you build, and it reads in all the others.
 Read it from top to bottom and you will find the settings, then the front matter, the chapters, the
-appendices and the bibliography, in the order in which they appear in the \ac{PDF}. Each part is
+appendices and the bibliography, in the order in which they appear in the \gls{PDF}. Each part is
 pulled in by an \cs{include} line, so you can leave a part out by putting a \% at the start of its
 line.
 
@@ -122,18 +122,18 @@ A few settings near the top of \path{UCDThesis.tex} change how the whole thesis 
 	can point to a line in their comments. Turn this on with \cs{thesisdrafttrue}, and off again
 	with \cs{thesisdraftfalse} for the version you submit.
 	\item[Title page.] There are four designs, shown in \autoref{fig:using-titlepages}. Each one
-	lists the items in the order the \ac{UCD} guidelines require.
+	lists the items in the order the \gls{UCD} guidelines require.
 	\item[Chapter headings.] \texttt{modern} puts ``Chapter 2'' in small capitals above a large
 	title, as in this chapter. \texttt{block} sets the chapter number in a navy square, and
 	\texttt{classic} is the original \texttt{classicthesis} look.
 	\item[Fonts.] Each option has maths to match the text, and the file lists them all: keep one
 	line uncommented. The serif options are \texttt{crimson} (the default), \texttt{bembo},
-	\texttt{times} and \texttt{cm} (Computer Modern). The sans serif options, which \ac{UCD}
+	\texttt{times} and \texttt{cm} (Computer Modern). The sans serif options, which \gls{UCD}
 	recommends, are \texttt{euler} (Libertinus Sans with upright Euler maths),
 	\texttt{libertinus}, \texttt{fira}, \texttt{noto} and \texttt{gillsans} (in the style of
 	Gill Sans).
 	\item[Screen or print.] \texttt{print} makes a black-and-white version for printing: every
-	colour becomes grey, and links are black. Keep \texttt{screen} for the \ac{PDF} you submit
+	colour becomes grey, and links are black. Keep \texttt{screen} for the \gls{PDF} you submit
 	online.
 \end{description}
 
@@ -147,8 +147,8 @@ A few settings near the top of \path{UCDThesis.tex} change how the whole thesis 
 
 The fonts, margins and citation style are set in a configuration file in the \path{tex/}
 folder. The body is
-set at 12\,pt, above the \ac{UCD} minimum of 11\,pt, in the font chosen with \texttt{\textbackslash
-myFont}. \ac{UCD} recommends a sans-serif font, so choose one of the sans serif options if your
+set at 12\,pt, above the \gls{UCD} minimum of 11\,pt, in the font chosen with \texttt{\textbackslash
+myFont}. \gls{UCD} recommends a sans-serif font, so choose one of the sans serif options if your
 School expects it. Change the other settings only if you are comfortable with LaTeX, and check the result
 against the guidelines.
 
@@ -175,7 +175,7 @@ commands you will use most, with an example of each in \autoref{ch:introduction}
 		\midrule
 		a citation in brackets            & \cs{autocite\{key\}}            & \autoref{sec:intro-motivation}   \\
 		a citation in the sentence        & \cs{textcite\{key\}}            & \autoref{sec:intro-motivation}   \\
-		an acronym, spelled out once      & \cs{ac\{ML\}}                   & \autoref{ch:introduction}        \\
+		an acronym, spelled out once      & \cs{gls\{ML\}}                  & \autoref{ch:introduction}        \\
 		a link to a chapter, figure\ldots & \cs{autoref\{label\}}           & \autoref{sec:intro-structure}    \\
 		a numbered equation               & \texttt{equation}               & \autoref{eq:intro-risk}          \\
 		equations lined up                & \texttt{align}                  & \autoref{eq:intro-minnorm}       \\
@@ -195,14 +195,16 @@ appear in the bibliography. Reference managers such as Zotero, Mendeley and JabR
 \texttt{.bib} file for you. Your own papers go in \path{MyPublications.bib}, in the same folder,
 and are listed on the Publications page.
 
-\paragraph{Acronyms.} Define each acronym once, in the list in \path{Contents.tex}, in the
-\path{FrontBackmatter/} folder. The first time you use one, \cs{ac} writes it in full, as in
-``\ac{RSP}''. After that it writes only the short form: \ac{RSP}. Only the acronyms you use appear
-in the list of acronyms.
+\paragraph{Acronyms, symbols and the glossary.} Each acronym, symbol and glossary term is
+defined once in \path{Glossary.tex}, in the \path{FrontBackmatter/} folder, with a key such as
+\texttt{RSP}. You use it with \cs{gls\{RSP\}}: the first time, an acronym is written in full, as
+in ``\gls{RSP}'', and after that only the short form: \gls{RSP}. Each list in the front matter
+shows only the entries you use, with the pages where they appear. LaTeX sorts the lists itself,
+so they appear after the second run of a build.
 
 % \subfloat[caption]{image} makes sub-figures (a), (b), ..., each with its own caption.
 % Put a \label inside a sub-figure's caption to refer to it on its own.
-\paragraph{Figures.} Put your images in \path{gfx/}. Plots and diagrams are best saved as \ac{PDF}
+\paragraph{Figures.} Put your images in \path{gfx/}. Plots and diagrams are best saved as \gls{PDF}
 from the program that made them, because they stay sharp at any size; photographs can be JPG or PNG.
 A figure can hold several sub-figures, each with its own caption, as in \autoref{fig:using-grid},
 and you can refer to one of them on its own: \autoref{fig:using-grid-b}.

@@ -119,15 +119,10 @@
 \usepackage[export]{adjustbox}
 \usepackage{scrhack} % fix warnings when using KOMA with listings package
 \usepackage{xspace} % to get the spacing after macros right
-\PassOptionsToPackage{printonlyused,smaller}{acronym}
-\usepackage{acronym} % nice macros for handling all acronyms in the thesis
-%\renewcommand{\bflabel}[1]{{#1}\hfill} % fix the list of acronyms --> no longer working
-%\renewcommand*{\acsfont}[1]{\textsc{#1}}
-%\renewcommand*{\aclabelfont}[1]{\acsfont{#1}}
-%\def\bflabel#1{{#1\hfill}}
-\def\bflabel#1{{\acsfont{#1}\hfill}}
-\def\aclabelfont#1{\acsfont{#1}}
 % ****************************************************************************************************
+% aidisclose sets the optional statement on the use of generative AI (FrontBackmatter/AIDisclosure.tex).
+% autobib=false: the statement cites nothing, so it needs no bibliography file of its own.
+\usepackage[autobib=false]{aidisclose}
 % TikZ draws diagrams in LaTeX, such as the neural network in Chapters/Background.tex.
 \usepackage{tikz}
 \usetikzlibrary{positioning, arrows.meta}
@@ -247,6 +242,21 @@
 		numbers=left, numberstyle=\tiny
 }
 
+% LaTeX source code, as in the examples of Chapters/LaTeXTutorial.tex: not floating, no line
+% numbers, and $ and other characters printed as they are.
+\lstdefinestyle{texsource}{
+	language=[LaTeX]TeX, basicstyle=\small\ttfamily, keywordstyle=\color{RoyalBlue},
+	commentstyle=\color{commentcolor}, float=false, mathescape=false, escapeinside={},
+	numbers=none, frame=none, columns=fullflexible, keepspaces=true,
+	backgroundcolor=\color{black!4}, xleftmargin=0.5em, framexleftmargin=0.5em,
+	aboveskip=\medskipamount, belowskip=\medskipamount
+}
+% texexample: prints its contents as LaTeX code on a grey background, then typeset below it.
+\usepackage[listings, breakable, skins]{tcolorbox}
+\newtcblisting{texexample}{listing and text, enhanced, breakable, arc=0pt, boxrule=0pt,
+	colback=black!4, colframe=black!4, colbacklower=white, left=0.5em, right=0.5em,
+	segmentation style={black!25}, before skip=\medskipamount, after skip=\medskipamount,
+	listing options={style=texsource, backgroundcolor={}, xleftmargin=0pt, framexleftmargin=0pt}}
 % ****************************************************************************************************
 
 
@@ -648,3 +658,31 @@
 \theoremstyle{remark}
 \sharedtheorem{remark}{Remark}
 \providecommand*{\theoremautorefname}{Theorem}
+
+% ****************************************************************************************************
+% Acronyms, symbols and glossary terms (glossaries-extra; the approach of NOVAthesis, without
+% bib2gls). The entries are in FrontBackmatter/Glossary.tex. Use an entry in the text with
+% \gls{key}; the lists, printed in FrontBackmatter/Contents.tex, show only the entries you use,
+% each with the pages where it appears. \makenoidxglossaries lets LaTeX sort the lists itself,
+% so no other program (makeindex, xindy, bib2gls) is needed: the lists appear after two runs.
+% glossaries-extra must be loaded after hyperref, which classicthesis loads.
+% ****************************************************************************************************
+\usepackage[
+	acronym,         % a list of acronyms
+	symbols,         % a list of symbols
+	nogroupskip,     % no gap between the letters of the alphabet in the lists
+	stylemods,       % better list layouts
+	shortcuts=ac,    % \ac, \acs, \acl, \acp, ... still work, as in the acronym package
+	toc=false,       % like the lists of figures and tables, the lists are not in the contents
+]{glossaries-extra}
+\usepackage{needspace} % \needspace in FrontBackmatter/Contents.tex keeps a list's heading with its entries
+\setabbreviationstyle[acronym]{long-short}  % first use: long form (short form)
+\makenoidxglossaries
+\input{FrontBackmatter/Glossary}
+% Layout of the lists: the term in bold, then its description, then its pages in brackets.
+\setglossarystyle{long}
+\setlength{\glsdescwidth}{0.55\linewidth}
+\renewcommand*{\glsnamefont}[1]{\textbf{#1}}
+\renewcommand*{\glossaryentrynumbers}[1]{\enspace{\small(#1)}}
+% Running heads of the lists in the style of the rest of the front matter
+\renewcommand*{\glossarymark}[1]{\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}}
