@@ -70,7 +70,7 @@ GS_OPTS = -sDEVICE=pdfwrite -dCompatibilityLevel=1.7 \
 	-dGrayImageResolution=$(COMPRESS_DPI) -dGrayImageDownsampleThreshold=1.0 \
 	-dDownsampleMonoImages=true -dMonoImageResolution=300
 
-.PHONY: help pdf all $(ENGINES) all-engines watch compress compress-only readme-images clean distclean
+.PHONY: help pdf all $(ENGINES) all-engines watch compress compress-only readme-images font-samples clean distclean
 
 all: pdf ## Build UCDThesis.pdf with the default engine (same as `make pdf`)
 
@@ -135,6 +135,9 @@ endif
 
 readme-images: ## Render the sample pages shown in README.md into docs/images (needs poppler and ImageMagick)
 	@./tools/readme-images.sh
+
+font-samples: ## Build the sample thesis with every font option into samples/UCDThesis-<font>.pdf
+	@./tools/font-samples.sh
 
 clean: ## Remove auxiliary files and logs (keeps the PDFs)
 	-$(LATEXMK) -c $(PROJ).tex >/dev/null 2>&1

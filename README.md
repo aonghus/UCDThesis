@@ -234,6 +234,8 @@ The default is `crimson`, which is a serif font. UCD *recommends* a sans serif f
 | `times` (serif) | STIX Two, in the style of Times | STIX Two Math |
 | `cm` (serif) | Latin Modern, the standard LaTeX font (Computer Modern) | Computer Modern / Latin Modern Math |
 
+The [`samples`](samples) folder has the sample thesis built with each option, as `UCDThesis-<font>.pdf`; `make font-samples` rebuilds them.
+
 Bembo, Gill Sans, Helvetica and Times New Roman are commercial fonts that don't come with LaTeX, so `bembo`, `gillsans`, `helvet` and `times` use free fonts in the same style. `helvet` and `tgheros` are two clones of the same design, so they look almost identical. All of the fonts come with TeX Live and Overleaf, and each option works with all three engines. Code is in Fira Mono with every option. A few notes on particular fonts:
 - Fira Sans is a little wider than the others, so the same text takes a few more lines.
 - Gillius has no small capitals, so running heads are in lower case.
