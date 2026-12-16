@@ -80,12 +80,12 @@ echo "Rendering"
 render "$S" 1 "$TITLE_DPI" "$OUT/title.png"
 render "$S" "$(find_page "$S" '^Contents')"           "$THUMB_DPI" "$OUT/contents.png"
 render "$S" "$(find_page "$S" '^CHAPTER 1')"          "$THUMB_DPI" "$OUT/chapter.png"
-render "$S" "$(find_page "$S" '^Figure 1\.1:')"       "$THUMB_DPI" "$OUT/figure.png"
-render "$S" "$(find_page "$S" '^Algorithm 1')"        "$THUMB_DPI" "$OUT/algorithm.png"
-render "$S" "$(find_page "$S" '^Table 1\.1:')"        "$THUMB_DPI" "$OUT/table.png"
+render "$S" "$(find_page "$S" '^Figure 3\.1:')"       "$THUMB_DPI" "$OUT/figure.png"
+render "$S" "$(find_page "$S" '^Algorithm 2 Gradient')" "$THUMB_DPI" "$OUT/algorithm.png"
+render "$S" "$(find_page "$S" '^Table 3\.1:')"        "$THUMB_DPI" "$OUT/table.png"
 render "$S" "$(find_page "$S" 'code/double_descent')" "$THUMB_DPI" "$OUT/listing.png"
 render "$S" "$(find_page "$S" 'grid of four photographs')" "$THUMB_DPI" "$OUT/photos.png"
-render "$P" "$(find_page "$P" '^Figure 1\.1:')"       "$THUMB_DPI" "$OUT/print.png"
+render "$P" "$(find_page "$P" '^Figure 3\.1:')"       "$THUMB_DPI" "$OUT/print.png"
 
 # The four title page designs side by side
 for name in screen classic contemporary original; do

@@ -11,7 +11,9 @@
 	\noindent\includegraphics[width=2.1cm]{gfx/UCD_Logo.pdf}%
 	\hspace{0.6cm}%
 	\begin{minipage}[b]{9cm}
-		{\large\color{UCDDarkBlue}\textbf{\myUni}}\par
+		% the university's name, in English and Irish, in Cabin, the typeface UCD uses for its name
+		{\large\color{UCDDarkBlue}\universityfont\textbf{\myUni}}\par
+		\ifdetail{\myUniIrish}{{\small\color{UCDDarkBlue}\universityfont\myUniIrish}\par\vspace{3pt}}
 		{\large\color{UCDDarkBlue}\myDepartment}\par\vspace{2pt}
 	\end{minipage}\par
 	\vspace{2.6cm}

@@ -20,8 +20,10 @@
 	\AddToHookNext{shipout/background}{%
 		\put(0,-10.2cm){\color{bandfill}\rule{\paperwidth}{10.2cm}}%
 		\ifPrintVersion\put(0.1\paperwidth,-10.45cm){\color{black}\rule{0.8\paperwidth}{1.2pt}}\else\put(0,-10.45cm){\color{UCDBlue}\rule{\paperwidth}{0.25cm}}\fi%
-		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\color{bandtext}%
-			\titlepagefont\small\spacedallcaps{\myUni}}}%
+		% the university's name, in English and Irish, in Cabin, the typeface UCD uses for its name
+		\put(0.5\paperwidth,-1.6cm){\makebox(0,0)[t]{\parbox[t]{0.8\paperwidth}{\centering
+			\color{bandtext}\universityfont{\small\spacedallcaps{\myUni}\par}%
+			\ifdetail{\myUniIrish}{\vspace{3pt}{\footnotesize\myUniIrish\par}}}}}%
 		% 1. Title and subtitle
 		\put(0.5\paperwidth,-7.9cm){\makebox(0,0)[b]{%
 			\parbox[b]{0.8\paperwidth}{\centering\color{bandtext}\titlepagefont

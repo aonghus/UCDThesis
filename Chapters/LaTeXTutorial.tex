@@ -18,7 +18,7 @@
 
 This chapter is a quick reference for the LaTeX you will use most while writing a thesis. Each
 example shows the code on a grey background, followed by what it produces, so you can copy the
-code into your own chapters. \autoref{ch:using} explains how this template is organised; this
+code into your own chapters. \autoref{ch:introduction} explains how this template is organised; this
 chapter is about LaTeX itself. For anything not covered here, the
 \href{https://www.overleaf.com/learn}{Overleaf documentation} and
 \href{https://tex.stackexchange.com}{TeX Stack Exchange} are good places to look.
@@ -57,6 +57,23 @@ For the number alone, write Section~\ref{sec:tutorial-maths}.
 With \cs{ref}, which gives only the number, put a tilde between the word and the reference, as
 in the last line above. The tilde is a space at which the line can't break, so the word and its
 number always stay together. \cs{autoref} does this for you.
+
+The \texttt{cleveref} package, also loaded by the template, adds \cs{cref}. It works like
+\cs{autoref}, and it can also refer to several things at once: it sorts them, groups them by
+type, and turns consecutive numbers into a range. Use \cs{Cref} at the start of a sentence, and
+\cs{cpageref} or \cs{Cpageref} for the page.
+
+\begin{texexample}
+\Cref{sec:tutorial-maths} has two numbered
+equations, \cref{eq:tutorial-euler,eq:tutorial-square}.
+\cref{fig:tutorial-figure,tab:tutorial-results}
+show a plot and a table, and
+\crefrange{sec:tutorial-tables}{sec:tutorial-citations}
+cover floats and citations.
+\Cpageref{fig:tutorial-figure} has the plot.
+\end{texexample}
+
+Use one of the two throughout your thesis; this sample uses \cs{autoref}.
 
 % ----------------------------------------------------------------------------------------------------
 \section{Text}\label{sec:tutorial-text}
@@ -349,7 +366,7 @@ def fib(n):
 Pseudocode goes in an \texttt{algorithm} float, which gives it a number and a caption, with an
 \texttt{algorithmic} environment inside. \cs{State} starts a line, and \cs{If}, \cs{For} and
 \cs{While}, each closed by \cs{EndIf}, \cs{EndFor} or \cs{EndWhile}, indent the lines between
-them. \autoref{alg:intro-gd} and \autoref{alg:bg-dpll} are longer examples.
+them. \autoref{alg:bg-gd} and \autoref{alg:bg-dpll} are longer examples.
 
 \begin{lstlisting}[style=texsource]
 \begin{algorithm}[htbp]

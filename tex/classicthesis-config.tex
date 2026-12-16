@@ -641,6 +641,9 @@
 % They share one counter, numbered within each chapter (Theorem 3.1, Lemma 3.2, ...), and
 % \autoref writes the right name for each, thanks to aliascnt.
 % ****************************************************************************************************
+% cleveref: \cref{label} writes "Figure 2.1" like \autoref, and \cref{a,b,c} refers to several
+% things at once ("Figures 2.1 and 2.2"). It must be loaded after hyperref.
+\usepackage[capitalise, noabbrev, nameinlink]{cleveref}
 \usepackage{aliascnt}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]

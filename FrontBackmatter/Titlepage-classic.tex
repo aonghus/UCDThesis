@@ -10,7 +10,9 @@
 	\vspace*{-1.2cm}
 	\includegraphics[width=2.3cm]{gfx/UCD_Logo.pdf}\par
 	\vspace{0.9cm}
-	{\small\spacedallcaps{\myUni}\par}
+	% the university's name, in English and Irish, in Cabin, the typeface UCD uses for its name
+	{\universityfont\small\spacedallcaps{\myUni}\par}
+	\ifdetail{\myUniIrish}{\vspace{3pt}{\universityfont\footnotesize\myUniIrish\par}}
 	\vspace{0.25cm}
 	\rule{2.5cm}{0.4pt}\par
 	\vfill
