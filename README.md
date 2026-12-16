@@ -125,7 +125,7 @@ I tried to follow the UCD guidelines as closely as possible. If you have any imp
 
 The sample thesis includes a page that declares how generative AI tools were used in the work: [`FrontBackmatter/AIDisclosure.tex`](FrontBackmatter/AIDisclosure.tex), placed after the Declaration. **It is not a required part of a UCD thesis**: the UCD guidelines don't ask for it. Keep it if your School or supervisor asks for one, or if you want to be open about how you used these tools; otherwise put a `%` in front of its `\include` line in `UCDThesis.tex`.
 
-The page is set by the [`aidisclose`](https://ctan.org/pkg/aidisclose) package, which comes with TeX Live. It follows the GAIDeT taxonomy of research tasks that can be delegated to AI: you tick the tasks you used AI for with `\AIDactivate{...}`, list the tools with `\AIDtoolsUsed{...}` (or leave it empty to state that you used none), and add comments if you wish. The website [aidisclose.org](https://aidisclose.org) builds these lines for you: fill in the form, choose *Generate Only Snippet*, and paste the result into `AIDisclosure.tex`.
+The page is set by the [`aidisclose`](https://ctan.org/pkg/aidisclose) package. A copy is bundled in [`tex/aidisclose/`](tex/aidisclose), because the package is newer than the TeX Live on Overleaf. It follows the GAIDeT taxonomy of research tasks that can be delegated to AI: you tick the tasks you used AI for with `\AIDactivate{...}`, list the tools with `\AIDtoolsUsed{...}` (or leave it empty to state that you used none), and add comments if you wish. The website [aidisclose.org](https://aidisclose.org) builds these lines for you: fill in the form, choose *Generate Only Snippet*, and paste the result into `AIDisclosure.tex`.
 
 ## Building the thesis
 

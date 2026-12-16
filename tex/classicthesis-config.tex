@@ -122,7 +122,14 @@
 % ****************************************************************************************************
 % aidisclose sets the optional statement on the use of generative AI (FrontBackmatter/AIDisclosure.tex).
 % autobib=false: the statement cites nothing, so it needs no bibliography file of its own.
-\usepackage[autobib=false]{aidisclose}
+% The package is newer than the TeX Live on Overleaf, so a copy is bundled in tex/aidisclose/
+% (see the README there) and loaded by its path, with its English text.
+\ExplSyntaxOn
+% the bundled copy looks for its language file in the top folder; it is loaded just below instead
+\msg_redirect_name:nnn { aidisclose } { lang-not-found } { none }
+\ExplSyntaxOff
+\usepackage[autobib=false]{tex/aidisclose/aidisclose}
+\input{tex/aidisclose/aidisclose-en.ldf}
 % TikZ draws diagrams in LaTeX, such as the neural network in Chapters/Background.tex.
 \usepackage{tikz}
 \usetikzlibrary{positioning, arrows.meta}
