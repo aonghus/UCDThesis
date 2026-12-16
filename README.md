@@ -197,7 +197,7 @@ Every design lists the items in the order the UCD guidelines require. The navy b
 
 ## Page layout
 
-The body is set at 12pt in Cochineal (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
+The body is set at 12pt in Libertinus Sans (or another font, see [Fonts](#fonts)) with one-and-a-half line spacing, on a 130mm text block (35mm inner margin, 45mm outer), which keeps lines to about 80 characters. Page numbers sit at the bottom right of every page, as the UCD guidelines require. Line numbers are off; turn them on for drafts with `\thesisdrafttrue` in `UCDThesis.tex`.
 
 ### One-sided or two-sided printing
 
@@ -212,9 +212,9 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 ## Fonts
 
-`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths: uncomment the line for the one you want. The default is `crimson`, a serif font.
+`\myFont`, near the top of [`UCDThesis.tex`](UCDThesis.tex), chooses the font for the text and the maths: uncomment the line for the one you want. The default is `libertinus` (Libertinus Sans), which I recommend.
 
-**I recommend `libertinus` (Libertinus Sans).** It's a lovely sans serif font, as UCD recommends, and it handles maths nicely too, with letters in Libertinus Sans and symbols from Libertinus Math. Check what your School expects, though.
+**Why Libertinus Sans?** It's a lovely sans serif font, as UCD recommends, and it handles maths nicely too, with letters in Libertinus Sans and symbols from Libertinus Math. Check what your School expects, though.
 
 There are fifteen options in all, each with matching maths and each working with all three engines. [`samples/README.md`](samples/README.md) describes them, and the [`samples`](samples) folder has the sample thesis built with each one.
 

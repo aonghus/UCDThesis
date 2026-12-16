@@ -406,7 +406,7 @@
 %   Sans serif:
 %   euler       Libertinus Sans with Hermann Zapf's upright Euler maths
 %   libertinus  Libertinus Sans; maths letters and operators in Libertinus Sans, symbols from
-%               Libertinus Math
+%               Libertinus Math (the default)
 %   fira        Fira Sans with Fira Math (pdfLaTeX has no Fira Math: it uses the sans serif
 %               maths of newtxsf, with letters and digits in Fira Sans)
 %   noto        Noto Sans; maths letters in Noto Sans (notomath with pdfLaTeX; with LuaLaTeX and
@@ -425,7 +425,7 @@
 %   Serif:
 %   bembo       fbb, a free font in the style of Bembo, with newtxmath's Libertine maths
 %               (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX)
-%   crimson     Cochineal, a refinement of Crimson, with newtxmath's Cochineal maths (the default)
+%   crimson     Cochineal, a refinement of Crimson, with newtxmath's Cochineal maths
 %               (STIX Two Math with Cochineal letters with LuaLaTeX and XeLaTeX)
 %   times       STIX Two, a Times-style font, with STIX Two Math
 %   cm          Latin Modern, the standard LaTeX font (Computer Modern), with its own maths
@@ -436,7 +436,7 @@
 % The title page uses three font switches, defined here for every engine:
 %   \universityfont, \titlepagefont, \thesistitlefont
 % and matching text commands \textuniversityfont{...} etc.
-\providecommand{\myFont}{crimson}
+\providecommand{\myFont}{libertinus}
 \newif\ifSerifFont % set by the serif options, which make the body text serif
 % \ucdLoadFonts loads the fonts of the chosen option (before the code font, which some text
 % font packages would otherwise replace)
@@ -444,9 +444,9 @@
 \ifcsdef{ucdFont\myFont}{\csuse{ucdFont\myFont}}{%
 	\PackageError{UCDThesis}{Unknown font option '\myFont'}{Set \string\myFont\space in
 		UCDThesis.tex to one of: euler, libertinus, fira, noto, gillsans, helvet,
-		tgheros, biolinum, iwona, paratype, lato, bembo, crimson, times, cm. Using crimson for
-		now.}%
-	\ucdFontcrimson}}
+		tgheros, biolinum, iwona, paratype, lato, bembo, crimson, times, cm. Using libertinus
+		for now.}%
+	\ucdFontlibertinus}}
 \usepackage{amsthm}
 \ifPDFTeX
 	% pdfLaTeX: Type 1 fonts. \ucdFont<option> loads the fonts for each option.
