@@ -10,9 +10,9 @@
 # number of warnings, and the first errors if the build fails. The TeX log is
 # build/<engine>/UCDThesis.log. Use `make VERBOSE=1` to also see the full output.
 #
-# Compression: if Ghostscript (gs) is installed, every build also writes a
-# smaller copy, UCDThesis-compressed.pdf, with images downsampled to
-# COMPRESS_DPI (120 dpi). Fonts stay embedded, and text, links and bookmarks
+# Compression: if Ghostscript (gs) is installed, `make compress` (or
+# `make COMPRESS=1`) also writes a smaller copy, UCDThesis-compressed.pdf,
+# with images downsampled to COMPRESS_DPI (120 dpi). Fonts stay embedded, and text, links and bookmarks
 # are kept. UCDThesis.pdf itself is never changed. Without gs this step is
 # skipped with a note.
 #
@@ -24,7 +24,7 @@ ENGINE  ?= pdflatex
 LATEXMK ?= latexmk
 GS      ?= gs
 VERBOSE ?= 0
-COMPRESS     ?= 1
+COMPRESS     ?= 0
 COMPRESS_DPI ?= 120
 COMPRESSED   := $(PROJ)-compressed.pdf
 HAVE_GS      := $(shell command -v $(GS) 2>/dev/null)
