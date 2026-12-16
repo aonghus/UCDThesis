@@ -16,8 +16,132 @@
 This chapter reviews the theory on which the rest of the thesis builds: the classical theory of
 generalisation, neural networks and how they are trained, the kernel view of wide networks, a
 description of stochastic optimisation borrowed from statistical physics, and the computational
-limits of learning. We fix notation as we go, following
-\autoref{tab:intro-notation}.
+limits of learning. It begins with the observations that motivate the thesis, and the notation
+used throughout.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Motivation}\label{sec:bg-motivation}
+% ----------------------------------------------------------------------------------------------------
+% Citations: \autocite{key} gives "(Author, year)", and \textcite{key} gives "Author (year)" for
+% when the authors are part of the sentence. Several keys go in one citation, separated by commas.
+% The keys are those of the entries in FrontBackmatter/Bibliography.bib.
+
+Classical statistical learning theory, the theory of \gls{ML} reviewed in this chapter, \autocite{vapnik:1998,shalev:2014} offers a clear account
+of generalisation. In this account, a model chosen by \gls{ERM} generalises when its capacity is
+small compared with the amount of training data, and a model rich enough to fit any labelling of
+its training set should be expected to overfit. Modern practice contradicts this picture.
+\textcite{zhang:2017} showed that standard image classifiers can fit training sets whose labels
+have been replaced by random noise, yet the same networks generalise well when trained on the true
+labels. The capacity of the model alone cannot explain the difference.
+
+A second puzzle concerns the shape of the test error itself. The classical bias--variance trade-off
+predicts a U-shaped curve: test error falls as a model grows, then rises again as it begins to
+overfit. \textcite{belkin:2019} observed that, once a model is large enough to \glslink{interpolation}{interpolate} its
+training data, the test error can fall a second time, a pattern they called \gls{doubledescent}.
+It has since been found across a wide range of models and datasets
+\autocite{nakkiran:2020}. \autoref{fig:bg-double-descent} reproduces it in a small experiment.
+
+% A figure. The image is a PDF in the gfx folder: PDF keeps plots sharp at any size, while PNG or
+% JPG suit photographs. The extension can be left out. [htbp] lets LaTeX put the figure here if
+% it fits, or else at the top or bottom of a page: figures "float", so they may not appear exactly
+% where they are in the source. The text in [square brackets] is the short caption, for the list
+% of figures. The \label goes after the \caption.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.85\linewidth]{gfx/double-descent}
+	\caption[Double descent in random-features regression]{Double descent in random-features
+		regression. The test error of the minimum-norm fit peaks when the number of features $p$
+		equals the number of training points $n$, and falls again beyond it. The code that produced
+		this figure is shown in \autoref{lst:using-python}.}
+	\label{fig:bg-double-descent}
+\end{figure}
+
+These observations suggest that the training algorithm, and not only the model class, decides which
+of the many functions that fit the data is learned. Gradient descent appears to carry an
+\gls{implicitbias} towards solutions that generalise
+\autocite{soudry:2018}, and in some regimes the training of a very wide network can be described
+exactly by a fixed kernel, the \gls{NTK} \autocite{jacot:2018}. Overfitting can even be
+\emph{benign}: a model can interpolate noisy data and still predict
+well \autocite{bartlett:2020}. Each of these results explains part of the picture. What is missing
+is a framework that connects them.
+
+
+% ----------------------------------------------------------------------------------------------------
+\section{Setting and notation}\label{sec:bg-notation}
+% ----------------------------------------------------------------------------------------------------
+% Inline maths goes between $ signs. A displayed, numbered equation goes in an equation
+% environment, with a \label inside it so you can refer to it. Use equation* for a display
+% without a number.
+
+We consider supervised learning from $n$ training examples $(x_i, y_i)$, drawn independently from
+an unknown distribution $\mathcal{D}$. A model $f_\theta$ with parameters $\theta \in \mathbb{R}^p$
+is judged by its \emph{risk}, the expected loss on a new example, but it can only be trained on the
+\emph{empirical risk}:
+\begin{equation}
+	R(\theta) = \mathbb{E}_{(x,y) \sim \mathcal{D}} \bigl[ \ell(f_\theta(x), y) \bigr],
+	\qquad
+	\hat{R}_n(\theta) = \frac{1}{n} \sum_{i=1}^{n} \ell(f_\theta(x_i), y_i).
+	\label{eq:bg-risk}
+\end{equation}
+The \gls{generalisationgap} $R(\theta) - \hat{R}_n(\theta)$ measures how far the second
+quantity in \autoref{eq:bg-risk} can be trusted as an estimate of the first. Most of the models
+in this thesis are trained by gradient descent with step size \gls{eta}, as in
+\autoref{alg:bg-gd}.\footnote{In practice, the full gradient is usually replaced by an
+estimate on a small random batch of examples. This is \gls{SGD}. We return to the difference in
+\autoref{ch:maintopicb}.}
+
+% An algorithm, written in pseudocode with the algpseudocode package. \State starts a line,
+% \For ... \EndFor makes a loop, and \Comment adds a comment on the right.
+\begin{algorithm}[htbp]
+	\caption{Gradient descent on the empirical risk}\label{alg:bg-gd}
+	\begin{algorithmic}[1]
+		\Require training data $(x_i, y_i)_{i=1}^n$, step size $\eta$, number of steps $T$
+		\State $\theta_0 \gets$ random initialisation
+		\For{$t = 0, \dots, T-1$}
+		\State $\theta_{t+1} \gets \theta_t - \eta \, \nabla \hat{R}_n(\theta_t)$
+		\Comment{one step down the gradient}
+		\EndFor
+		\State \Return $\theta_T$
+	\end{algorithmic}
+\end{algorithm}
+
+When the model is linear in its parameters, $f_\theta(x) = \phi(x)^\top \theta$ for a fixed feature
+map $\phi$, and the loss is the squared error, gradient descent started from $\theta_0 = 0$ converges
+to the minimum-norm solution. With $p > n$ features this is the interpolating solution
+% align lines up several equations at the & sign. Each line gets a number; put \nonumber on a
+% line that shouldn't have one.
+\begin{align}
+	\hat{\theta} & = \operatorname*{arg\,min}_{\theta} \bigl\{ \lVert \theta \rVert_2 :
+	\Phi \theta = y \bigr\}                       \nonumber \\
+	             & = \Phi^\top (\Phi \Phi^\top)^{-1} y,
+	\label{eq:bg-minnorm}
+\end{align}
+where $\Phi \in \mathbb{R}^{n \times p}$ stacks the feature vectors of the training points. This is
+the estimator behind \autoref{fig:bg-double-descent}. \autoref{tab:bg-notation} collects the
+notation used throughout the thesis.
+
+% A table. Columns are separated by & and rows end with \\. In tabularx, the X column stretches to
+% fill the width given (here \linewidth); l, c and r columns are left-aligned, centred and
+% right-aligned. \toprule, \midrule and \bottomrule draw the lines; avoid vertical lines.
+% A table caption goes above the table. [htbp] keeps it close to this paragraph where possible.
+\begin{table}[htbp]
+	\centering
+	\caption[Notation]{Notation used throughout the thesis.}
+	\label{tab:bg-notation}
+	\begin{tabularx}{\linewidth}{lX}
+		\toprule
+		Symbol                     & Meaning                                                   \\
+		\midrule
+		$n$, $p$                   & number of training examples; number of parameters         \\
+		$\mathcal{D}$              & the distribution the data are drawn from                  \\
+		$f_\theta$                 & the model, with parameters $\theta \in \mathbb{R}^p$      \\
+		$\ell$                     & the loss function, e.g.\ the squared error                \\
+		$R$, $\hat{R}_n$           & the risk and the empirical risk, \autoref{eq:bg-risk} \\
+		$\eta$, $T$                & step size and number of steps of gradient descent         \\
+		$\Phi$                     & the $n \times p$ matrix of features of the training data  \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
 
 % ----------------------------------------------------------------------------------------------------
 \section{Statistical learning theory}\label{sec:bg-slt}
@@ -111,7 +235,7 @@ class.
 \end{proof}
 
 \autoref{thm:bg-uniform} explains why small classes generalise. It cannot, however, explain the
-observations of \autoref{sec:intro-motivation}: a class rich enough to fit random labels has
+observations of \autoref{sec:bg-motivation}: a class rich enough to fit random labels has
 $\mathrm{Rad}_n(\mathcal{G})$ close to its largest value, and the bound becomes vacuous
 \autocite{zhang:2017}.
 
@@ -305,7 +429,7 @@ $\mathcal{H}_k$. By the representer theorem its solution has the closed form
 \end{equation}
 and as $\lambda \to 0^+$ it tends to the minimum-norm interpolant
 $\hat{f}_0(x) = \mathbf{k}(x)^\top \mathbf{K}^{-1} \mathbf{y}$, the kernel analogue of
-\autoref{eq:intro-minnorm}.
+\autoref{eq:bg-minnorm}.
 
 The link to neural networks comes from linearising a network around its initial parameters
 $\theta_0$. \textcite{jacot:2018} define the \gls{NTK} as the inner product of parameter gradients,

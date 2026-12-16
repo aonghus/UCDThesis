@@ -3,7 +3,7 @@
 %
 % A guide to the template: what each file is for, the settings, how to write the usual parts of a
 % thesis, and how to build the PDF. Read it side by side with the PDF.
-% When you no longer need it, remove its \include line from UCDThesis.tex.
+% In the sample thesis it is Chapter 1, the Introduction. Replace it with your own introduction.
 % ****************************************************************************************************
 
 % \cs{name} prints a LaTeX command such as \chapter in typewriter type. It is only used in this
@@ -11,9 +11,9 @@
 % File names are written with \path{...}, which can break a long name across lines.
 \providecommand{\cs}[1]{\texttt{\textbackslash #1}}
 
-\chapter{Using this Template}\label{ch:using}
+\chapter{Introduction}\label{ch:introduction}
 
-This chapter explains how to write a thesis with the \gls{UCD} thesis template. It is part of the
+This introduction explains how to write a thesis with the \gls{UCD} thesis template. It is part of the
 sample thesis so that you can see the result and the source side by side: open this chapter's
 file in the \path{Chapters/} folder next to the \gls{PDF}. You don't need to know much LaTeX to use
 the template. For most of your thesis you will write plain text in the chapter files, and the
@@ -162,8 +162,9 @@ its \cs{chapter} title and \cs{label}, and add an \cs{include} line for it in
 lines go after \cs{appendix}, and they are numbered A, B, C.
 
 \paragraph{Commands.} Most of a thesis is plain text. \autoref{tab:using-commands} lists the
-commands you will use most, with an example of each in \autoref{ch:introduction}. Open
-\path{Chapters/Introduction.tex} to see them in context: every one is explained in a comment.
+commands you will use most, with an example of each. \autoref{ch:tutorial} shows each of them as
+code and as the result, and \path{Chapters/Background.tex} uses them in a real chapter, with a
+comment on each.
 
 \begin{table}[htbp]
 	\centering
@@ -173,17 +174,17 @@ commands you will use most, with an example of each in \autoref{ch:introduction}
 		\toprule
 		To get                            & Write                           & Example                          \\
 		\midrule
-		a citation in brackets            & \cs{autocite\{key\}}            & \autoref{sec:intro-motivation}   \\
-		a citation in the sentence        & \cs{textcite\{key\}}            & \autoref{sec:intro-motivation}   \\
-		an acronym, spelled out once      & \cs{gls\{ML\}}                  & \autoref{ch:introduction}        \\
-		a link to a chapter, figure\ldots & \cs{autoref\{label\}}           & \autoref{sec:intro-structure}    \\
-		a numbered equation               & \texttt{equation}               & \autoref{eq:intro-risk}          \\
-		equations lined up                & \texttt{align}                  & \autoref{eq:intro-minnorm}       \\
-		a figure                          & \texttt{figure}                 & \autoref{fig:intro-double-descent} \\
-		a table                           & \texttt{table}, \texttt{tabularx} & \autoref{tab:intro-notation}   \\
-		a bulleted or numbered list       & \texttt{itemize}, \texttt{enumerate} & \autoref{sec:intro-questions} \\
-		a footnote                        & \cs{footnote\{text\}}           & \autoref{sec:intro-notation}     \\
-		an algorithm                      & \texttt{algorithm}              & \autoref{alg:intro-gd}           \\
+		a citation in brackets            & \cs{autocite\{key\}}            & \autoref{sec:bg-motivation}   \\
+		a citation in the sentence        & \cs{textcite\{key\}}            & \autoref{sec:bg-motivation}   \\
+		an acronym, spelled out once      & \cs{gls\{ML\}}                  & \autoref{sec:tutorial-glossaries} \\
+		a link to a chapter, figure\ldots & \cs{autoref\{label\}}           & \autoref{sec:tutorial-structure} \\
+		a numbered equation               & \texttt{equation}               & \autoref{eq:bg-risk}          \\
+		equations lined up                & \texttt{align}                  & \autoref{eq:bg-minnorm}       \\
+		a figure                          & \texttt{figure}                 & \autoref{fig:bg-double-descent} \\
+		a table                           & \texttt{table}, \texttt{tabularx} & \autoref{tab:bg-notation}   \\
+		a bulleted or numbered list       & \texttt{itemize}, \texttt{enumerate} & \autoref{sec:tutorial-text} \\
+		a footnote                        & \cs{footnote\{text\}}           & \autoref{sec:bg-notation}     \\
+		an algorithm                      & \texttt{algorithm}              & \autoref{alg:bg-gd}           \\
 		code from a file                  & \cs{lstinputlisting}            & \autoref{lst:using-python}       \\
 		\bottomrule
 	\end{tabularx}
@@ -228,10 +229,10 @@ and you can refer to one of them on its own: \autoref{fig:using-grid-b}.
 \paragraph{Code.} Short pieces of code can be typed into the chapter, as in
 \autoref{lst:using-details}. Longer programs are better kept in their own file, in \path{code/},
 and read in with \cs{lstinputlisting}, so the thesis always shows the code you actually ran.
-\autoref{lst:using-python} is the experiment behind \autoref{fig:intro-double-descent}.
+\autoref{lst:using-python} is the experiment behind \autoref{fig:bg-double-descent}.
 
 \lstinputlisting[float=tbp, language=Python, style=python,
-	caption={[The experiment behind the double descent figure]The experiment behind \autoref{fig:intro-double-descent}, read from
+	caption={[The experiment behind the double descent figure]The experiment behind \autoref{fig:bg-double-descent}, read from
 			\texttt{code/double\_descent.py}.},
 	label=lst:using-python]{code/double_descent.py}
 

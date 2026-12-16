@@ -30,7 +30,7 @@ To refresh these images after changing the template, run `make readme-images` (i
 1. On this GitHub page, click **Code → Download ZIP**.
 2. In Overleaf, click **New Project → Upload Project** and choose the ZIP file.
 3. Open `thesis-details.tex` and fill in your name, title, degree, School, supervisors and date. Click **Recompile**: the title page now shows your details.
-4. Read Chapter 2, *Using this Template*, in the PDF, with `Chapters/UsingTheTemplate.tex` open beside it. It explains how the template works. Chapter 1 is an example introduction for the sample thesis: its source (`Chapters/Introduction.tex`) shows figures, tables, equations, citations, acronyms and an algorithm in use, with a comment on each. Chapter 3, *A Short LaTeX Tutorial*, shows the LaTeX you will use most, each example as code and then as it appears in the PDF.
+4. Read Chapter 1, the *Introduction*, in the PDF, with `Chapters/UsingTheTemplate.tex` open beside it. It explains how the template works. Chapter 2, *A Short LaTeX Tutorial* (`Chapters/LaTeXTutorial.tex`), shows the LaTeX you will use most, each example as code and then as it appears in the PDF. Chapter 3, *Background* (`Chapters/Background.tex`), is an example chapter: it shows figures, tables, equations, citations, acronyms and algorithms in use, with a comment on each.
 5. Write your chapters in the `Chapters` folder, and put your references in `FrontBackmatter/Bibliography.bib`.
 
 **On your own computer**
@@ -44,7 +44,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | set my name, title, degree, School, supervisors, submission date | [`thesis-details.tex`](thesis-details.tex) |
 | write a chapter | the files in [`Chapters/`](Chapters) |
 | add, remove or reorder chapters | the `\include` lines in [`UCDThesis.tex`](UCDThesis.tex) (steps are in the comments there) |
-| see how to add figures, tables, equations, citations, code | [`Chapters/UsingTheTemplate.tex`](Chapters/UsingTheTemplate.tex) (the guide) and [`Chapters/Introduction.tex`](Chapters/Introduction.tex) (an example chapter) |
+| see how to add figures, tables, equations, citations, code | [`Chapters/UsingTheTemplate.tex`](Chapters/UsingTheTemplate.tex) (the guide), [`Chapters/LaTeXTutorial.tex`](Chapters/LaTeXTutorial.tex) (the tutorial) and [`Chapters/Background.tex`](Chapters/Background.tex) (an example chapter) |
 | add images | put them in [`gfx/`](gfx) and use `\includegraphics` |
 | add references | [`FrontBackmatter/Bibliography.bib`](FrontBackmatter/Bibliography.bib) (Zotero, Mendeley and JabRef can export this) |
 | list my own publications | [`FrontBackmatter/MyPublications.bib`](FrontBackmatter/MyPublications.bib) |
@@ -60,7 +60,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 
 - [ ] Check `UCDThesis.tex` has `\thesisdraftfalse` (no line numbers) and `\myOutput` set to `screen`, and that there is no `\includeonly` line left in use.
 - [ ] Check every field in `thesis-details.tex`: the degree, the School(s), the Head of School, all supervisors, and the month and year of submission (also used on the declaration). Add the resubmission date if you are resubmitting.
-- [ ] Remove the `\include{Chapters/UsingTheTemplate}` and `\include{Chapters/LaTeXTutorial}` lines, and replace the example introduction, abstract, acknowledgements and dedication, and any placeholder text left in the chapters.
+- [ ] Replace the `\include{Chapters/UsingTheTemplate}` line (the sample introduction) with your own introduction, remove the `\include{Chapters/LaTeXTutorial}` line, and replace the example background chapter, abstract, acknowledgements and dedication, and any placeholder text left in the chapters.
 - [ ] Leave out the collaborations and publications pages if they don't apply to you.
 - [ ] Check the abstract is about 300 words.
 - [ ] Check the log has no undefined references or citations: they show as **??** or a citation key in bold in the PDF.
