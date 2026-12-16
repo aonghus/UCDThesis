@@ -10,6 +10,8 @@
 
 A LaTeX template for a UCD research thesis (PhD, MD or research Masters), with the title page, front matter and layout that the UCD guidelines ask for. You don't need to be a LaTeX expert to use it: the structure is laid out in a clear way and you mostly just need to add your text to the relevant files.
 
+**[See the sample thesis as a PDF](samples/UCDThesis-libertinus.pdf)**, built from this template in the default font. The [`samples`](samples) folder has it in every other font too.
+
 ## Sample pages
 
 These come from the sample thesis that the template builds. Click a page to see it larger.
