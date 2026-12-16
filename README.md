@@ -252,4 +252,4 @@ Set `\myOutput` to `print`, near the top of [`UCDThesis.tex`](UCDThesis.tex), to
 
 ## Credits
 
-The statement on the use of generative AI, the approach to acronyms, symbols and the glossary (`glossaries-extra`, here sorted by LaTeX itself with `\makenoidxglossaries`, so nothing else needs installing), and the topics of the LaTeX tutorial chapter follow the [NOVAthesis](https://github.com/joaomlourenco/novathesis) template by João M. Lourenço. They were rewritten for this template rather than copied, since NOVAthesis is under the LaTeX Project Public License and this template under the GPL.
+The statement on the use of generative AI, the approach to acronyms, symbols and the glossary (`glossaries-extra`, here sorted by LaTeX itself with `\makenoidxglossaries`, so nothing else needs installing), and the topics of the LaTeX tutorial chapter follow the [NOVAthesis](https://github.com/joaomlourenco/novathesis) template by João M. Lourenço.
