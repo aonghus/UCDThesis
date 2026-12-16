@@ -413,6 +413,15 @@
 %               XeLaTeX the other symbols come from TeX Gyre DejaVu Math)
 %   gillsans    Gillius ADF No2, a free font in the style of Gill Sans; maths letters in Gillius,
 %               symbols from newtxsf (pdfLaTeX) or Fira Math (LuaLaTeX, XeLaTeX)
+%   helvet      Helvetica (URW Nimbus Sans with pdfLaTeX, TeX Gyre Heros with LuaLaTeX and
+%               XeLaTeX); maths letters in Helvetica, symbols as for gillsans
+%   tgheros     TeX Gyre Heros, another Helvetica clone; maths as for helvet
+%   biolinum    Linux Biolinum; maths letters in Libertinus Sans (pdfLaTeX) or Biolinum,
+%               symbols from Libertinus Math
+%   iwona       Iwona, with its own maths (pdfLaTeX); with LuaLaTeX and XeLaTeX, maths letters
+%               in Iwona and symbols from Fira Math
+%   paratype    PT Sans; maths letters in PT Sans, symbols as for gillsans
+%   lato        Lato; maths letters in Lato, symbols as for gillsans
 %   Serif:
 %   bembo       fbb, a free font in the style of Bembo, with newtxmath's Libertine maths
 %               (Libertinus Math with fbb letters with LuaLaTeX and XeLaTeX)
@@ -434,8 +443,9 @@
 \newcommand{\ucdLoadFonts}{%
 \ifcsdef{ucdFont\myFont}{\csuse{ucdFont\myFont}}{%
 	\PackageError{UCDThesis}{Unknown font option '\myFont'}{Set \string\myFont\space in
-		UCDThesis.tex to one of: euler, libertinus, fira, noto, gillsans, bembo, crimson,
-		times, cm. Using crimson for now.}%
+		UCDThesis.tex to one of: euler, libertinus, fira, noto, gillsans, helvet,
+		tgheros, biolinum, iwona, paratype, lato, bembo, crimson, times, cm. Using crimson for
+		now.}%
 	\ucdFontcrimson}}
 \usepackage{amsthm}
 \ifPDFTeX
@@ -462,6 +472,39 @@
 		\usepackage[italic,defaultmathsizes,noparenthesis,nohbar,
 			symbolmisc=false,symbolre=false]{mathastext}
 		\MTfamily{GilliusADFNoTwo-LF}\Mathastext}
+	% \ucdSansMath: sans serif maths symbols and Greek from newtxsf, with the maths letters,
+	% digits and operator names in the sans serif text font (\sfdefault)
+	\newcommand{\ucdSansMath}{%
+		\usepackage{newtxsf}
+		\usepackage[italic,defaultmathsizes,noparenthesis,nohbar,
+			symbolmisc=false,symbolre=false]{mathastext}
+		\expandafter\MTfamily\expandafter{\sfdefault}\Mathastext}
+	\newcommand{\ucdFonthelvet}{%
+		\usepackage{helvet}                 % URW Nimbus Sans, a Helvetica clone
+		\ucdSansMath}
+	\newcommand{\ucdFonttgheros}{%
+		\usepackage{tgheros}
+		\ucdSansMath}
+	\newcommand{\ucdFontbiolinum}{%
+		\usepackage{biolinum}
+		\usepackage[sansmath]{libertinust1math}} % maths letters in Libertinus Sans (Biolinum's successor)
+	\newcommand{\ucdFontiwona}{%
+		\usepackage[math]{iwona}            % Iwona text and maths
+		\renewcommand{\sfdefault}{iwona}
+		\usepackage{amssymb}                % \mathbb and the AMS symbols
+		% Iwona's maths has no double bar (\| and \lVert, as in a norm): take it from Computer Modern
+		\DeclareSymbolFont{ucdcmsy}{OMS}{cmsy}{m}{n}
+		\DeclareMathDelimiter{\Vert}{\mathord}{ucdcmsy}{"6B}{largesymbols}{"0D}
+		\DeclareMathDelimiter{\|}{\mathord}{ucdcmsy}{"6B}{largesymbols}{"0D}
+		\DeclareMathDelimiter{\lVert}{\mathopen}{ucdcmsy}{"6B}{largesymbols}{"0D}
+		\DeclareMathDelimiter{\rVert}{\mathclose}{ucdcmsy}{"6B}{largesymbols}{"0D}
+		\DeclareMathSymbol{\parallel}{\mathrel}{ucdcmsy}{"6B}}
+	\newcommand{\ucdFontparatype}{%
+		\usepackage{PTSans}
+		\ucdSansMath}
+	\newcommand{\ucdFontlato}{%
+		\usepackage{lato}
+		\ucdSansMath}
 	\newcommand{\ucdFontbembo}{%
 		\SerifFonttrue
 		\usepackage{fbb}
@@ -543,6 +586,42 @@
 		\ucdFiraMath{Scale=MatchLowercase}
 		\ucdMathLetters{GilliusADFNo2-Regular.otf}{GilliusADFNo2-Italic.otf}%
 			{GilliusADFNo2-Regular.otf}{RawFeature=-rlig}}
+	\newcommand{\ucdFontheros}{%
+		\setsansfont{texgyreheros}[Extension=.otf,
+			UprightFont=*-regular, BoldFont=*-bold,
+			ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+		\usepackage{unicode-math}
+		\ucdFiraMath{Scale=MatchLowercase}
+		\ucdMathLetters{texgyreheros-regular.otf}{texgyreheros-italic.otf}%
+			{texgyreheros-regular.otf}{}}
+	\let\ucdFonthelvet\ucdFontheros   % Helvetica: TeX Gyre Heros, as there is no OpenType Nimbus Sans
+	\let\ucdFonttgheros\ucdFontheros
+	\newcommand{\ucdFontbiolinum}{%
+		\setsansfont{LinBiolinum}[Extension=.otf,
+			UprightFont=*_R, BoldFont=*_RB, ItalicFont=*_RI, BoldItalicFont=*_RBO]
+		\usepackage{unicode-math}
+		\setmathfont{LibertinusMath-Regular.otf}
+		\ucdMathLetters{LinBiolinum_R.otf}{LinBiolinum_RI.otf}{LinBiolinum_R.otf}{}}
+	\newcommand{\ucdFontiwona}{%
+		\setsansfont{Iwona}[Extension=.otf,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\ucdFiraMath{Scale=MatchLowercase}
+		\ucdMathLetters{Iwona-Regular.otf}{Iwona-Italic.otf}{Iwona-Regular.otf}{}}
+	\newcommand{\ucdFontparatype}{%
+		\setsansfont{PTS55F.ttf}[BoldFont=PTS75F.ttf,
+			ItalicFont=PTS56F.ttf, BoldItalicFont=PTS76F.ttf]
+		\usepackage{unicode-math}
+		\ucdFiraMath{Scale=MatchLowercase}
+		\ucdMathLetters{PTS55F.ttf}{PTS56F.ttf}{PTS55F.ttf}{}}
+	\newcommand{\ucdFontlato}{%
+		\setsansfont{Lato}[Extension=.ttf,
+			UprightFont=*-Regular, BoldFont=*-Bold,
+			ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+		\usepackage{unicode-math}
+		\ucdFiraMath{Scale=MatchLowercase}
+		\ucdMathLetters{Lato-Regular.ttf}{Lato-Italic.ttf}{Lato-Regular.ttf}{}}
 	\newcommand{\ucdFontbembo}{%
 		\SerifFonttrue
 		\setmainfont{fbb}[Extension=.otf,
