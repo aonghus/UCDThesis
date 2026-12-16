@@ -68,26 +68,6 @@ $hash_calc_ignore_pattern{'xml'} = '.*';
 # contents settle (latexmk's default limit is 5).
 $max_repeat = 8;
 
-# The lists of acronyms, symbols and glossary terms are made by bib2gls (the same rule is in
-# latexmkrc, without the dot, for Overleaf), which reads the
-# entries you use (from the .aux file) and writes them to a .glstex file for the next run.
-# This rule tells latexmk to run it, and to rerun it when FrontBackmatter/*.bib changes.
-use File::Basename;
-add_cus_dep('aux', 'glstex', 0, 'run_bib2gls');
-sub run_bib2gls {
-    my ($base, $dir) = fileparse($_[0]);
-    my $ret = system('bib2gls', '--silent', '--group', '--dir', $dir || '.', $base);
-    return $ret if $ret;
-    # tell latexmk which .bib files bib2gls read, so a change to one of them triggers a rerun
-    if (open(my $log, '<', "$_[0].glg")) {
-        while (<$log>) {
-            rdb_ensure_file($rule, $1) if /^Reading\s+(.+\.bib)\s*$/;
-        }
-        close $log;
-    }
-    return 0;
-}
-
 # Extra generated files to remove on `latexmk -c`
-push @generated_exts, qw(synctex.gz run.xml bcf dep lol nav snm vrb xdv glstex glg);
+push @generated_exts, qw(synctex.gz run.xml bcf dep lol nav snm vrb xdv);
 $clean_ext = '_minted-%R/* _minted-%R';

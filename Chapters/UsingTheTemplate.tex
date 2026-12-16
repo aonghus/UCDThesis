@@ -195,13 +195,12 @@ appear in the bibliography. Reference managers such as Zotero, Mendeley and JabR
 \texttt{.bib} file for you. Your own papers go in \path{MyPublications.bib}, in the same folder,
 and are listed on the Publications page.
 
-\paragraph{Acronyms, symbols and the glossary.} Each acronym is an entry in
-\path{Acronyms.bib}, in the \path{FrontBackmatter/} folder, with a key such as \texttt{RSP}. You
-use it with \cs{gls\{RSP\}}: the first time, it is written in full, as in ``\gls{RSP}'', and after
-that only the short form: \gls{RSP}. Symbols go in \path{Symbols.bib} and terms for the glossary
-in \path{Glossary.bib}, and you use them the same way, with \cs{gls\{key\}}. Each list in the front
-matter shows only the entries you use, with the pages where they appear. The lists are made by
-\texttt{bib2gls}, which the build runs for you; it comes with TeX Live and needs Java.
+\paragraph{Acronyms, symbols and the glossary.} Each acronym, symbol and glossary term is
+defined once in \path{Glossary.tex}, in the \path{FrontBackmatter/} folder, with a key such as
+\texttt{RSP}. You use it with \cs{gls\{RSP\}}: the first time, an acronym is written in full, as
+in ``\gls{RSP}'', and after that only the short form: \gls{RSP}. Each list in the front matter
+shows only the entries you use, with the pages where they appear. LaTeX sorts the lists itself,
+so they appear after the second run of a build.
 
 % \subfloat[caption]{image} makes sub-figures (a), (b), ..., each with its own caption.
 % Put a \label inside a sub-figure's caption to refer to it on its own.

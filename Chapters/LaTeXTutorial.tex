@@ -296,15 +296,15 @@ called the pattern double descent.
 \section{Acronyms, symbols and glossary terms}\label{sec:tutorial-glossaries}
 % ----------------------------------------------------------------------------------------------------
 
-Acronyms, symbols and glossary terms are entries in the files \path{Acronyms.bib},
-\path{Symbols.bib} and \path{Glossary.bib}, in the \path{FrontBackmatter/} folder. Each entry
-has a key, and you use it with \cs{gls\{key\}}. An acronym is defined like this:
+Acronyms, symbols and glossary terms are defined in \path{FrontBackmatter/Glossary.tex}. Each
+entry has a key, and you use it with \cs{gls\{key\}}. An acronym and a glossary term are defined
+like this:
 
 \begin{lstlisting}[style=texsource]
-@acronym{APA,
-  short = {APA},
-  long  = {American Psychological Association}
-}
+\newacronym{APA}{APA}{American Psychological Association}
+\newglossaryentry{interpolation}{
+  name={interpolation},
+  description={Fitting the training data exactly}}
 \end{lstlisting}
 
 The first \cs{gls} writes the acronym in full, and later ones only the short form. \cs{glspl}
@@ -318,8 +318,7 @@ is always \glsxtrlong{APA}. In this chapter, the
 symbol \gls{eta} is again the step size.
 \end{texexample}
 
-Symbols and glossary terms are written the same way, with \texttt{@symbol} and \texttt{@entry};
-the comments at the top of each file show the fields. Each list in the front matter shows only
+A symbol is a glossary entry with \texttt{type=symbols}; \path{Glossary.tex} has examples. Each list in the front matter shows only
 the entries you use, with the pages where they appear, so you can keep a long list of entries and
 use only some of them.
 

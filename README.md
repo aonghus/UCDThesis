@@ -49,7 +49,7 @@ You need a recent TeX Live (or MacTeX) installation. Download or clone this repo
 | add references | [`FrontBackmatter/Bibliography.bib`](FrontBackmatter/Bibliography.bib) (Zotero, Mendeley and JabRef can export this) |
 | list my own publications | [`FrontBackmatter/MyPublications.bib`](FrontBackmatter/MyPublications.bib) |
 | write the abstract, acknowledgements, collaborations, dedication | the matching file in [`FrontBackmatter/`](FrontBackmatter) |
-| add acronyms, symbols or glossary terms | [`FrontBackmatter/Acronyms.bib`](FrontBackmatter/Acronyms.bib), [`Symbols.bib`](FrontBackmatter/Symbols.bib) and [`Glossary.bib`](FrontBackmatter/Glossary.bib); use them in the text with `\gls{key}` |
+| add acronyms, symbols or glossary terms | [`FrontBackmatter/Glossary.tex`](FrontBackmatter/Glossary.tex); use them in the text with `\gls{key}` |
 | declare how I used generative AI (optional) | [`FrontBackmatter/AIDisclosure.tex`](FrontBackmatter/AIDisclosure.tex); see [below](#statement-on-the-use-of-generative-ai-optional) |
 | leave out an optional page (collaborations, publications, dedication…) | put a `%` at the start of its `\include` line in [`UCDThesis.tex`](UCDThesis.tex) |
 | show line numbers in drafts | change `\thesisdraftfalse` to `\thesisdrafttrue` near the top of [`UCDThesis.tex`](UCDThesis.tex) |
@@ -127,7 +127,7 @@ The page is set by the [`aidisclose`](https://ctan.org/pkg/aidisclose) package, 
 
 ## Building the thesis
 
-You need a recent TeX Live (or MacTeX) installation, which includes `latexmk`, `biber` and `bib2gls`. `bib2gls`, which makes the lists of acronyms, symbols and glossary terms, is a Java program, so you also need Java: check with `bib2gls --version`. From the top-level folder:
+You need a recent TeX Live (or MacTeX) installation, which includes `latexmk` and `biber`. From the top-level folder:
 
 | Command | What it does |
 |---|---|
@@ -178,7 +178,6 @@ Overleaf's free plan stops any compile that takes longer than 10 seconds, so spe
 - **Compile only what you are working on** with `\includeonly{Chapters/MainTopicA}` in `UCDThesis.tex`. The other chapters keep their page numbers and references from the last full build. Remove it for the final PDF.
 - On Overleaf, *Stop on first error* and *Skip images (draft mode)* in the menu next to *Recompile* also help when a compile is slow.
 - Don't clear Overleaf's cache unless you need to: the cached auxiliary files are what make later compiles fast.
-- Keep the file `latexmkrc` (without a dot) in the project: Overleaf reads it, and it tells Overleaf to run `bib2gls`, which makes the lists of acronyms, symbols and glossary terms. On your own computer `latexmk` reads `.latexmkrc` instead, which has the same rule.
 - Large images slow every pass. Prefer PDF for plots and diagrams, and resize photos before adding them.
 
 ## Title page
@@ -268,4 +267,4 @@ Set `\myOutput` to `print`, near the top of [`UCDThesis.tex`](UCDThesis.tex), to
 
 ## Credits
 
-The statement on the use of generative AI, the approach to acronyms, symbols and the glossary (`glossaries-extra` with `bib2gls`), and the topics of the LaTeX tutorial chapter follow the [NOVAthesis](https://github.com/joaomlourenco/novathesis) template by João M. Lourenço. They were rewritten for this template rather than copied, since NOVAthesis is under the LaTeX Project Public License and this template under the GPL.
+The statement on the use of generative AI, the approach to acronyms, symbols and the glossary (`glossaries-extra`, here sorted by LaTeX itself with `\makenoidxglossaries`, so nothing else needs installing), and the topics of the LaTeX tutorial chapter follow the [NOVAthesis](https://github.com/joaomlourenco/novathesis) template by João M. Lourenço. They were rewritten for this template rather than copied, since NOVAthesis is under the LaTeX Project Public License and this template under the GPL.

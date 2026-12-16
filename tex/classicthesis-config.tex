@@ -660,16 +660,14 @@
 \providecommand*{\theoremautorefname}{Theorem}
 
 % ****************************************************************************************************
-% Acronyms, glossary and symbols (glossaries-extra with bib2gls, the approach of NOVAthesis).
-% The entries are in three files in FrontBackmatter: Acronyms.bib, Glossary.bib and Symbols.bib.
-% Use an entry in the text with \gls{key}; the lists, printed in FrontBackmatter/Contents.tex,
-% show only the entries you use, each with the pages where it appears.
-% The build runs bib2gls (it comes with TeX Live and needs Java; Overleaf has both), set up in
-% .latexmkrc.
+% Acronyms, symbols and glossary terms (glossaries-extra; the approach of NOVAthesis, without
+% bib2gls). The entries are in FrontBackmatter/Glossary.tex. Use an entry in the text with
+% \gls{key}; the lists, printed in FrontBackmatter/Contents.tex, show only the entries you use,
+% each with the pages where it appears. \makenoidxglossaries lets LaTeX sort the lists itself,
+% so no other program (makeindex, xindy, bib2gls) is needed: the lists appear after two runs.
 % glossaries-extra must be loaded after hyperref, which classicthesis loads.
 % ****************************************************************************************************
 \usepackage[
-	record,          % entries come from the .bib files, through bib2gls
 	acronym,         % a list of acronyms
 	symbols,         % a list of symbols
 	nogroupskip,     % no gap between the letters of the alphabet in the lists
@@ -679,14 +677,12 @@
 ]{glossaries-extra}
 \usepackage{needspace} % \needspace in FrontBackmatter/Contents.tex keeps a list's heading with its entries
 \setabbreviationstyle[acronym]{long-short}  % first use: long form (short form)
-% Read the entries you use from each file. loc-prefix writes "p." or "pp." before the page numbers.
-\GlsXtrLoadResources[src={FrontBackmatter/Acronyms}, type=acronym, loc-prefix={p.,pp.}]
-\GlsXtrLoadResources[src={FrontBackmatter/Glossary}, type=main, loc-prefix={p.,pp.}]
-\GlsXtrLoadResources[src={FrontBackmatter/Symbols}, type=symbols, loc-prefix={p.,pp.}]
-% Layout of the lists: the term in bold, then its description, then its pages.
+\makenoidxglossaries
+\input{FrontBackmatter/Glossary}
+% Layout of the lists: the term in bold, then its description, then its pages in brackets.
 \setglossarystyle{long}
 \setlength{\glsdescwidth}{0.55\linewidth}
 \renewcommand*{\glsnamefont}[1]{\textbf{#1}}
-\renewcommand*{\GlsXtrFormatLocationList}[1]{\enspace{\small(#1)}}
+\renewcommand*{\glossaryentrynumbers}[1]{\enspace{\small(#1)}}
 % Running heads of the lists in the style of the rest of the front matter
 \renewcommand*{\glossarymark}[1]{\markboth{\spacedlowsmallcaps{#1}}{\spacedlowsmallcaps{#1}}}
