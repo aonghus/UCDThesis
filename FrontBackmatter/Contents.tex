@@ -64,7 +64,8 @@
     \vspace{8ex}
     \needspace{0.3\textheight} % start the list on a new page if less than this is left
     \pdfbookmark[1]{Symbols}{symbols}
-    \printunsrtglossary[type=symbols, title=Symbols]
+    % (symbols are maths, so their names are not set in bold like the other lists)
+    {\renewcommand*{\glsnamefont}[1]{#1}\printunsrtglossary[type=symbols, title=Symbols]}
 
     \vspace{8ex}
     \needspace{0.3\textheight}

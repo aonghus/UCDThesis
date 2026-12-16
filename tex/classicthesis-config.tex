@@ -242,6 +242,21 @@
 		numbers=left, numberstyle=\tiny
 }
 
+% LaTeX source code, as in the examples of Chapters/LaTeXTutorial.tex: not floating, no line
+% numbers, and $ and other characters printed as they are.
+\lstdefinestyle{texsource}{
+	language=[LaTeX]TeX, basicstyle=\small\ttfamily, keywordstyle=\color{RoyalBlue},
+	commentstyle=\color{commentcolor}, float=false, mathescape=false, escapeinside={},
+	numbers=none, frame=none, columns=fullflexible, keepspaces=true,
+	backgroundcolor=\color{black!4}, xleftmargin=0.5em, framexleftmargin=0.5em,
+	aboveskip=\medskipamount, belowskip=\medskipamount
+}
+% texexample: prints its contents as LaTeX code on a grey background, then typeset below it.
+\usepackage[listings, breakable, skins]{tcolorbox}
+\newtcblisting{texexample}{listing and text, enhanced, breakable, arc=0pt, boxrule=0pt,
+	colback=black!4, colframe=black!4, colbacklower=white, left=0.5em, right=0.5em,
+	segmentation style={black!25}, before skip=\medskipamount, after skip=\medskipamount,
+	listing options={style=texsource, backgroundcolor={}, xleftmargin=0pt, framexleftmargin=0pt}}
 % ****************************************************************************************************
 
 
@@ -660,6 +675,7 @@
 	nogroupskip,     % no gap between the letters of the alphabet in the lists
 	stylemods,       % better list layouts
 	shortcuts=ac,    % \ac, \acs, \acl, \acp, ... still work, as in the acronym package
+	toc=false,       % like the lists of figures and tables, the lists are not in the contents
 ]{glossaries-extra}
 \usepackage{needspace} % \needspace in FrontBackmatter/Contents.tex keeps a list's heading with its entries
 \setabbreviationstyle[acronym]{long-short}  % first use: long form (short form)

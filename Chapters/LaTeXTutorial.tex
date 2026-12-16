@@ -1,0 +1,388 @@
+% ****************************************************************************************************
+% Chapters/LaTeXTutorial.tex
+%
+% A short LaTeX tutorial: each example shows the LaTeX code, then what it produces. The topics
+% follow Chapter 4 of the NOVAthesis template (https://github.com/joaomlourenco/novathesis),
+% rewritten for this template.
+%
+% The texexample environment, defined in tex/classicthesis-config.tex, prints its contents
+% twice: first as code, on a grey background, then typeset. Floats (figures and tables) cannot go
+% inside it, so for those the code is shown with lstlisting and the float follows.
+%
+% Remove the \include line for this chapter in UCDThesis.tex when you no longer need it.
+% ****************************************************************************************************
+% \cs{name} prints a command name with its backslash, as in \textbackslash name
+\providecommand{\cs}[1]{\texttt{\textbackslash #1}}
+
+\chapter{A Short LaTeX Tutorial}\label{ch:tutorial}
+
+This chapter is a quick reference for the LaTeX you will use most while writing a thesis. Each
+example shows the code on a grey background, followed by what it produces, so you can copy the
+code into your own chapters. \autoref{ch:using} explains how this template is organised; this
+chapter is about LaTeX itself. For anything not covered here, the
+\href{https://www.overleaf.com/learn}{Overleaf documentation} and
+\href{https://tex.stackexchange.com}{TeX Stack Exchange} are good places to look.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Chapters, sections and cross-references}\label{sec:tutorial-structure}
+% ----------------------------------------------------------------------------------------------------
+
+Each chapter is a file in the \path{Chapters/} folder, listed with an \cs{include} line in
+\path{UCDThesis.tex}. Inside it, the text is divided with sectioning commands, from
+\cs{chapter} down through \cs{section}, \cs{subsection}, \cs{subsubsection} and
+\cs{paragraph}. Three levels are usually enough; a deeper structure is hard for the reader to
+follow.
+
+\begin{lstlisting}[style=texsource]
+\chapter{Results}\label{ch:results}
+
+\section{The first experiment}\label{sec:results-first}
+
+\subsection{Set-up}
+\end{lstlisting}
+
+A \cs{label} gives a chapter, section, figure, table or equation a name that you can refer to
+from anywhere in the thesis. \cs{autoref} writes the reference with the right word in front, as
+a link, and keeps the numbers right when you add or move things. Put the label just after the
+command it names: after \cs{section}, after \cs{caption}, or inside an equation.
+
+\begin{texexample}
+\autoref{ch:background} reviews the theory, and
+\autoref{sec:tutorial-maths} shows how to write
+equations. \autoref{fig:tutorial-figure} is a plot,
+and \autoref{tab:tutorial-results} a table.
+For the number alone, write Section~\ref{sec:tutorial-maths}.
+\end{texexample}
+
+With \cs{ref}, which gives only the number, put a tilde between the word and the reference, as
+in the last line above. The tilde is a space at which the line can't break, so the word and its
+number always stay together. \cs{autoref} does this for you.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Text}\label{sec:tutorial-text}
+% ----------------------------------------------------------------------------------------------------
+
+\subsection{Emphasis and fonts}
+
+\begin{table}[htbp]
+	\caption{Commands for emphasis and fonts.}
+	\label{tab:tutorial-fonts}
+	\centering
+	\begin{tabular}{lll}
+		\toprule
+		Command                   & Result           & Use it for                             \\
+		\midrule
+		\cs{emph\{text\}}         & \emph{text}      & emphasis, which adapts to its context \\
+		\cs{textbf\{text\}}       & \textbf{text}    & bold, for a word you define            \\
+		\cs{textit\{text\}}       & \textit{text}    & italic                                 \\
+		\cs{textsc\{text\}}       & \textsc{text}    & small capitals                         \\
+		\cs{texttt\{text\}}       & \texttt{text}    & code, file names, commands             \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\autoref{tab:tutorial-fonts} lists the usual commands. To stress a word, use \cs{emph} rather
+than \cs{textit}: inside italic text, such as a theorem, \cs{emph} switches back to upright,
+so the stressed word still stands out.
+
+\begin{texexample}
+This is \emph{important}. Inside italic text,
+\textit{the \emph{important} word is upright}.
+\end{texexample}
+
+\subsection{Quotation marks, dashes and special characters}
+
+LaTeX has its own way of writing some characters. Opening quotation marks are two back-ticks and
+closing ones two apostrophes. A hyphen joins words, an en dash (two hyphens) marks a range, and
+an em dash (three hyphens) sets off a phrase. Ten characters have a special meaning in LaTeX, and
+need a backslash, or a command, to be printed.
+
+\begin{texexample}
+``Double'' and `single' quotation marks.
+A well-known result, pages 10--20, and a
+pause---like this.
+Special characters: \# \$ \% \& \_ \{ \}
+\textbackslash{} \textasciitilde{} \textasciicircum{}
+\end{texexample}
+
+\subsection{Lists}
+
+A list with bullets is an \texttt{itemize} environment, a numbered list an
+\texttt{enumerate}, and a list of terms a \texttt{description}. Lists can be nested inside each other.
+
+\begin{texexample}
+\begin{itemize}
+  \item A bulleted item.
+  \item Another one, with a numbered list inside:
+  \begin{enumerate}
+    \item first,
+    \item second.
+  \end{enumerate}
+\end{itemize}
+\begin{description}
+  \item[Bias] The error from wrong assumptions.
+  \item[Variance] The error from sensitivity to
+    the training data.
+\end{description}
+\end{texexample}
+
+\subsection{Footnotes}
+
+Put \cs{footnote} straight after the word or punctuation mark it belongs to, with no space before
+it.
+
+\begin{texexample}
+The result holds for any loss bounded by one.%
+\footnote{An unbounded loss needs a different proof.}
+\end{texexample}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Mathematics}\label{sec:tutorial-maths}
+% ----------------------------------------------------------------------------------------------------
+
+Maths in the line of text goes between dollar signs. A displayed formula without a number goes
+between \verb|\[| and \verb|\]|, and one with a number in an \texttt{equation} environment, with
+a \cs{label} so you can refer to it. \autoref{ch:background} has many more examples, with a
+comment on each.
+
+\begin{texexample}
+The roots of $ax^2 + bx + c = 0$ are
+\[
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\]
+Euler's identity,
+\begin{equation}
+  e^{i\pi} + 1 = 0,
+  \label{eq:tutorial-euler}
+\end{equation}
+is \autoref{eq:tutorial-euler}.
+\end{texexample}
+
+For a derivation over several lines, use \texttt{align}. The \verb|&| marks the point at which
+the lines are aligned, and \verb|\\| ends a line. Each line gets a number; \cs{nonumber} leaves
+one out, and \texttt{align*} numbers none of them.
+
+\begin{texexample}
+\begin{align}
+  (x + 1)^2 &= (x + 1)(x + 1) \nonumber \\
+            &= x^2 + 2x + 1 .
+  \label{eq:tutorial-square}
+\end{align}
+\end{texexample}
+
+Theorems, lemmas, definitions and proofs have their own environments, numbered within the
+chapter. The template defines seven of them. The text of a \texttt{theorem}, \texttt{lemma},
+\texttt{proposition} or \texttt{corollary} is set in italic, and that of a
+\texttt{definition}, \texttt{example} or \texttt{remark} upright.
+
+\begin{texexample}
+\begin{lemma}[Squares]\label{lem:tutorial-square}
+  For every real $x$, $(x + 1)^2 \ge 0$.
+\end{lemma}
+\begin{proof}
+  The square of a real number is never negative.
+\end{proof}
+\end{texexample}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Tables}\label{sec:tutorial-tables}
+% ----------------------------------------------------------------------------------------------------
+
+Tables are easiest to read with few lines. Use the three rules of the \texttt{booktabs} package,
+\cs{toprule}, \cs{midrule} and \cs{bottomrule}, and no vertical lines. Put the caption above
+the table. In the column specification, \texttt{l}, \texttt{c} and \texttt{r} align a column
+left, centre or right; \verb|&| separates the columns and \verb|\\| ends a row.
+
+\begin{lstlisting}[style=texsource]
+\begin{table}[htbp]
+  \caption{Test error of three models.}
+  \label{tab:tutorial-results}
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Model           & Parameters & Test error \\
+    \midrule
+    Linear          &        100 &      0.231 \\
+    Random features &    10 000 &      0.142 \\
+    Neural network  &  1 000 000 &      0.087 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+
+\begin{table}[htbp]
+	\caption{Test error of three models.}
+	\label{tab:tutorial-results}
+	\centering
+	\begin{tabular}{lrr}
+		\toprule
+		Model           & Parameters  & Test error \\
+		\midrule
+		Linear          & 100         & 0.231      \\
+		Random features & 10\,000     & 0.142      \\
+		Neural network  & 1\,000\,000 & 0.087      \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+When a column holds long text, use \texttt{tabularx}: its \texttt{X} columns share the width
+of the table and wrap their text, as in \autoref{tab:using-commands}. A table too long for one
+page goes in a \texttt{longtable} environment instead, which continues on the next page.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Figures}\label{sec:tutorial-figures}
+% ----------------------------------------------------------------------------------------------------
+
+Put images in the \path{gfx/} folder. Save plots and diagrams as \gls{PDF}, which stays sharp at
+any size; use JPG or PNG only for photographs. Give the width relative to the text, so the figure
+fits whatever the page layout.
+
+\begin{lstlisting}[style=texsource]
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{gfx/double-descent}
+  \caption{A clear caption that says what the figure shows.}
+  \label{fig:tutorial-figure}
+\end{figure}
+\end{lstlisting}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{gfx/double-descent}
+	\caption{A clear caption that says what the figure shows.}
+	\label{fig:tutorial-figure}
+\end{figure}
+
+Figures and tables \emph{float}: LaTeX places them where they fit best, so they may not appear
+exactly where they are in the source. The letters \texttt{[htbp]} allow LaTeX to put the float
+here, at the top or bottom of a page, or on a page of floats. Refer to every figure by its
+number, as in ``see \autoref{fig:tutorial-figure}'', rather than ``the figure below''. To set
+several images side by side, each with its own caption, use \cs{subfloat}; \autoref{fig:using-grid}
+shows how.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Citations}\label{sec:tutorial-citations}
+% ----------------------------------------------------------------------------------------------------
+
+Each reference is an entry in \path{FrontBackmatter/Bibliography.bib}, with a key. You cite it by
+its key, and the bibliography lists only the references you cite. The thesis uses the
+author--year style of the American Psychological Association; \autoref{tab:tutorial-cite} lists the citation commands.
+
+\begin{table}[htbp]
+	\caption{Citation commands.}
+	\label{tab:tutorial-cite}
+	\centering\small\setlength{\tabcolsep}{4pt}
+	\begin{tabular}{ll}
+		\toprule
+		Command                            & Result                                    \\
+		\midrule
+		\cs{autocite\{belkin:2019\}}       & \autocite{belkin:2019}                    \\
+		\cs{textcite\{belkin:2019\}}       & \textcite{belkin:2019}                    \\
+		\cs{autocite\{zhang:2017,belkin:2019\}} & \autocite{zhang:2017,belkin:2019}    \\
+		\cs{autocite[p.~5]\{belkin:2019\}} & \autocite[p.~5]{belkin:2019}              \\
+		\cs{citeauthor\{belkin:2019\}}     & \citeauthor{belkin:2019}                  \\
+		\cs{citeyear\{belkin:2019\}}       & \citeyear{belkin:2019}                    \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{texexample}
+Large models can fit random labels
+\autocite{zhang:2017}. \textcite{belkin:2019}
+called the pattern double descent.
+\end{texexample}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Acronyms, symbols and glossary terms}\label{sec:tutorial-glossaries}
+% ----------------------------------------------------------------------------------------------------
+
+Acronyms, symbols and glossary terms are entries in the files \path{Acronyms.bib},
+\path{Symbols.bib} and \path{Glossary.bib}, in the \path{FrontBackmatter/} folder. Each entry
+has a key, and you use it with \cs{gls\{key\}}. An acronym is defined like this:
+
+\begin{lstlisting}[style=texsource]
+@acronym{APA,
+  short = {APA},
+  long  = {American Psychological Association}
+}
+\end{lstlisting}
+
+The first \cs{gls} writes the acronym in full, and later ones only the short form. \cs{glspl}
+gives the plural, and \cs{Gls} a capital letter at the start of a sentence. \cs{glsxtrlong} and
+\cs{glsxtrshort} always give the long or the short form.
+
+\begin{texexample}
+The citations follow the \gls{APA} style.
+Later uses give only \gls{APA}, and the long form
+is always \glsxtrlong{APA}. In this chapter, the
+symbol \gls{eta} is again the step size.
+\end{texexample}
+
+Symbols and glossary terms are written the same way, with \texttt{@symbol} and \texttt{@entry};
+the comments at the top of each file show the fields. Each list in the front matter shows only
+the entries you use, with the pages where they appear, so you can keep a long list of entries and
+use only some of them.
+
+% ----------------------------------------------------------------------------------------------------
+\section{Code}\label{sec:tutorial-code}
+% ----------------------------------------------------------------------------------------------------
+
+The \texttt{listings} package prints program code. The command \cs{lstinline} puts a little code
+in a line of text, and the \texttt{lstlisting} environment a block of code. To print a whole file,
+use \cs{lstinputlisting}, as in \autoref{lst:using-python}. Give a listing a caption and a label to number it and list it in
+the list of listings.
+
+\begin{texexample}
+The function \lstinline[language=Python]{fib(n)}
+returns the $n$-th Fibonacci number:
+\begin{lstlisting}[language=Python, float=false,
+                   numbers=none, mathescape=false]
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+\end{lstlisting}
+\end{texexample}
+
+% ----------------------------------------------------------------------------------------------------
+\section{Algorithms}\label{sec:tutorial-algorithms}
+% ----------------------------------------------------------------------------------------------------
+
+Pseudocode goes in an \texttt{algorithm} float, which gives it a number and a caption, with an
+\texttt{algorithmic} environment inside. \cs{State} starts a line, and \cs{If}, \cs{For} and
+\cs{While}, each closed by \cs{EndIf}, \cs{EndFor} or \cs{EndWhile}, indent the lines between
+them. \autoref{alg:intro-gd} and \autoref{alg:bg-dpll} are longer examples.
+
+\begin{lstlisting}[style=texsource]
+\begin{algorithm}[htbp]
+  \caption{Euclid's algorithm}\label{alg:tutorial-euclid}
+  \begin{algorithmic}[1]
+    \Require integers $a \ge b \ge 0$, not both zero
+    \While{$b \neq 0$}
+      \State $(a, b) \gets (b, a \bmod b)$
+    \EndWhile
+    \State \Return $a$ \Comment{the greatest common divisor}
+  \end{algorithmic}
+\end{algorithm}
+\end{lstlisting}
+
+\begin{algorithm}[htbp]
+	\caption{Euclid's algorithm}\label{alg:tutorial-euclid}
+	\begin{algorithmic}[1]
+		\Require integers $a \ge b \ge 0$, not both zero
+		\While{$b \neq 0$}
+		\State $(a, b) \gets (b, a \bmod b)$
+		\EndWhile
+		\State \Return $a$ \Comment{the greatest common divisor}
+	\end{algorithmic}
+\end{algorithm}
+
+% ----------------------------------------------------------------------------------------------------
+\section{When something goes wrong}\label{sec:tutorial-errors}
+% ----------------------------------------------------------------------------------------------------
+
+When the build stops with an error, look at the \emph{first} error in the log: later ones are
+often caused by it. The message gives the file and line number. The most common causes are a
+missing closing brace, a special character such as \verb|%|, \verb|&| or \verb|_| written
+without its backslash, and a command misspelled. A \textbf{??} in the \gls{PDF} means a
+\cs{ref} or \cs{autoref} to a label that doesn't exist, and a citation key in bold means a
+reference missing from the \texttt{.bib} file. Both are warnings, not errors, so the \gls{PDF} is
+still built: search the log for ``undefined'' to find them.
