@@ -60,3 +60,45 @@ for f in $fonts; do
 	fi
 	echo "  $OUT/UCDThesis-$f.pdf"
 done
+
+# A comparison sheet, samples/fonts.pdf: the start of section 3.4 ("Neural networks") from
+# each sample, cut from the PDFs above so the text stays sharp at any zoom, with a PNG preview
+# for the README in docs/images/fonts.png (needs poppler; the preview also needs ImageMagick).
+command -v pdftotext >/dev/null || { echo "font-samples: no pdftotext, so no comparison sheet"; exit 0; }
+order="libertinus euler fira noto gillsans helvet tgheros biolinum iwona paratype lato crimson bembo times cm"
+sheet="$WORK/fonts.tex"
+{
+	echo '\documentclass{article}'
+	echo '\usepackage[paperwidth=1330pt,paperheight=1960pt,margin=10pt]{geometry}'
+	echo '\usepackage{graphicx,xcolor}\usepackage[scaled]{FiraSans}\pagestyle{empty}'
+	echo '\setlength{\parindent}{0pt}\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}'
+	echo '\begin{document}\centering'
+	i=0
+	for f in $order; do
+		[ -f "$OUT/UCDThesis-$f.pdf" ] || continue
+		pdf="$OUT/UCDThesis-$f.pdf"
+		pg=""
+		for p in $(seq 30 80); do
+			# (no grep -q in a pipe: with pipefail, its early exit makes the pipe fail)
+			if pdftotext -f "$p" -l "$p" -bbox "$pdf" - 2>/dev/null | grep -c '>feedforward<' >/dev/null; then pg=$p; break; fi
+		done
+		[ -n "$pg" ] || continue
+		y=$(pdftotext -f "$pg" -l "$pg" -bbox "$pdf" - | grep '>feedforward<' | head -1 | sed 's/.*yMin="\([0-9.]*\)".*/\1/')
+		h=$(pdfinfo -f "$pg" -l "$pg" "$pdf" | awk '/Page.*size/{print $6}' | head -1)
+		vp=$(awk -v y="$y" -v h="$h" 'BEGIN{t=y-62; printf "83 %.1f 504 %.1f", h-t-332, h-t}')
+		echo "\\begin{minipage}[t]{421pt}\\centering{\\Large\\texttt{\\textbackslash myFont} = \\texttt{$f}}\\par\\smallskip"
+		echo "\\fcolorbox{lightgray}{white}{\\includegraphics[page=$pg,viewport=$vp,clip]{../../$pdf}}\\end{minipage}"
+		i=$((i + 1))
+		if [ $((i % 3)) -eq 0 ]; then echo '\par\vspace{18pt}'; else echo '\hspace{12pt}'; fi
+	done
+	echo '\end{document}'
+} > "$sheet"
+(cd "$WORK" && pdflatex -interaction=nonstopmode fonts.tex > fonts-sheet.log 2>&1) \
+	|| { echo "font-samples: the comparison sheet failed, see $WORK/fonts-sheet.log" >&2; exit 1; }
+cp "$WORK/fonts.pdf" "$OUT/fonts.pdf"
+echo "  $OUT/fonts.pdf"
+if command -v pdftoppm >/dev/null && command -v magick >/dev/null; then
+	pdftoppm -r 150 -png -singlefile "$OUT/fonts.pdf" "$WORK/fonts"
+	magick "$WORK/fonts.png" -strip -colors 256 PNG8:docs/images/fonts.png
+	echo "  docs/images/fonts.png"
+fi

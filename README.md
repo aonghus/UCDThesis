@@ -220,7 +220,9 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 There are fifteen options in all, each with matching maths and each working with all three engines. [`samples/README.md`](samples/README.md) describes them, and the [`samples`](samples) folder has the sample thesis built with each one.
 
-![The same page of maths in each font option](docs/images/fonts.png)
+[![The same page of maths in each font option](docs/images/fonts.png)](samples/fonts.pdf)
+
+Click the image for a sharp PDF of it, [`samples/fonts.pdf`](samples/fonts.pdf), that you can zoom into.
 
 ## Chapter headings
 

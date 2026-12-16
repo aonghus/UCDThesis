@@ -29,4 +29,6 @@ Bembo, Gill Sans, Helvetica and Times New Roman are commercial fonts that don't 
 - Gillius has no small capitals, so running heads are in lower case.
 - Gillius also lacks a few accented letters, such as ć.
 
-![The same page of maths in each font option](../docs/images/fonts.png)
+[![The same page of maths in each font option](../docs/images/fonts.png)](fonts.pdf)
+
+[`fonts.pdf`](fonts.pdf) is the same comparison as a PDF, cut from the sample PDFs, so it stays sharp at any zoom. `make font-samples` rebuilds it with the samples.
