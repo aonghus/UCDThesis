@@ -218,7 +218,7 @@ Use `oneside` if the thesis will be printed on one side of each sheet, and for a
 
 **Why Libertinus Sans?** It's a lovely sans serif font, as UCD recommends, and it handles maths nicely too, with letters in Libertinus Sans and symbols from Libertinus Math. Check what your School expects, though.
 
-There are fifteen options in all, each with matching maths and each working with all three engines. [`samples/README.md`](samples/README.md) describes them, and the [`samples`](samples) folder has the sample thesis built with each one.
+There are twenty-two options in all, each with matching maths and each working with all three engines. [`samples/README.md`](samples/README.md) describes them, and the [`samples`](samples) folder has the sample thesis built with each one.
 
 [![The same page of maths in each font option](docs/images/fonts.png)](samples/fonts.pdf)
 
