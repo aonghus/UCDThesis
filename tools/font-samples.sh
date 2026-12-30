@@ -65,11 +65,11 @@ done
 # each sample, cut from the PDFs above so the text stays sharp at any zoom, with a PNG preview
 # for the README in docs/images/fonts.png (needs poppler; the preview also needs ImageMagick).
 command -v pdftotext >/dev/null || { echo "font-samples: no pdftotext, so no comparison sheet"; exit 0; }
-order="libertinus euler fira noto gillsans helvet tgheros biolinum iwona paratype lato crimson bembo times cm"
+order="libertinus euler noto gillsans helvet tgheros biolinum iwona paratype lato sourcesans plex frutiger crimson bembo times cm libertinusserif pagella erewhon ebgaramond sourceserif"
 sheet="$WORK/fonts.tex"
 {
 	echo '\documentclass{article}'
-	echo '\usepackage[paperwidth=1330pt,paperheight=1960pt,margin=10pt]{geometry}'
+	echo '\usepackage[paperwidth=1330pt,paperheight=2985pt,margin=10pt]{geometry}'
 	echo '\usepackage{graphicx,xcolor}\usepackage[scaled]{FiraSans}\pagestyle{empty}'
 	echo '\setlength{\parindent}{0pt}\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}'
 	echo '\begin{document}\centering'
